@@ -19,14 +19,13 @@ en:
     - {title: Research, url: /research/}
     - {title: CV, url: /cv/}
   hero:
-    pill: Mathematics × Computer Science
     name: Stanley Chow
     subtitle: Mathematics & Computer Science student at the University of Hong Kong
-    intro: "I build recommender systems and work on inverse problems. My capstone looks at how much a single training example can change a model’s predictions."
+    intro: "I build recommender systems and study inverse problems. My capstone asks how much one training example can change a model’s predictions."
     roles: "Career interests: Data science · ML engineering · Recommender systems · Quant"
-    cv_label: Download CV (EN)
+    cv_label: English CV
     cv_url: /files/CV-EN.pdf
-    explore: Explore my work
+    explore: View projects
     read: Read the blog
     email: Email
     location: Hong Kong
@@ -92,7 +91,7 @@ en:
         tools: Python · PyTorch · LightGBM
         url: /projects/#hm-two-stage-personalized-recommendation-system
         repository: https://github.com/Stanley-Chow/hm-2stage-recommender
-      - category: Search & software engineering
+      - category: Document search
         title: DocuQuest Agent
         body: "I built a C++ search engine that finds relevant passages in a document and passes them to a language model to answer a question."
         fact: Custom index · Offline search tests

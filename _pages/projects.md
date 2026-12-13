@@ -7,7 +7,7 @@ permalink: /projects/
 description: "Selected recommendation, machine-learning, information-retrieval, software-engineering, and applied-mathematics projects by Stanley Chow."
 author_profile: false
 eyebrow: Things I've built
-intro: "I build models and software to answer practical questions. Here are a few projects, what I contributed, and what I learned from testing them."
+intro: "I build systems that recommend products, search documents and make sense of data. Here’s how I tested them."
 detail_type: projects
 sections:
   - {id: recommendation--machine-learning, label: Recommendation & ML}
@@ -25,17 +25,13 @@ sections:
 
 <p class="home-eyebrow">Individual project · Python, PyTorch, LightGBM</p>
 
-How do you choose a handful of useful recommendations from a large product catalogue? I built an offline system that first finds promising items, then ranks them for each customer.
-
-It uses 31.8 million transaction records and combines nine ways of finding candidates, including shopping history, learned models, and text and image features.
+Which 12 items should each customer see next? I used 31.8 million purchases to build a shortlist of up to 500 products per customer. I combined nine ways of finding candidates, from repeat purchases to similarities in product photos and descriptions.
 
 <div class="project-evidence" aria-label="Recommendation system results"><div><strong>0.034479</strong><span>MAP@12 on a later, untouched week</span></div><div><strong>1.37 million</strong><span>customers in the prediction run</span></div></div>
 
 I trained LightGBM LambdaRank on 100,000 customer-week queries, using only information available before each prediction cutoff. For inference, I processed customers in batches to keep memory use bounded.
 
-[Read the project write-up](/blog/hm-recommendation-system-writeup/)
-
-[View repository](https://github.com/Stanley-Chow/hm-2stage-recommender)
+[Read the project write-up](/blog/hm-recommendation-system-writeup/) [View repository](https://github.com/Stanley-Chow/hm-2stage-recommender)
 {: .project-link }
 </article>
 
@@ -148,15 +144,33 @@ I modeled rail routes with constraints on geometry, curvature, feasibility and c
 
 <p class="home-eyebrow">Ongoing · Working research prototype · Python, PyTorch</p>
 
-Can a model recommend a product by spelling out its code? Inspired by [TIGER](https://arxiv.org/abs/2305.05065), I give each product a short code based on its description. A Transformer reads the codes of products someone has reviewed and predicts the next one. I restrict its choices to products in the catalog.
+<div class="tiger-study" markdown="1">
+<div class="tiger-study__copy" markdown="1">
+I built a recommender inspired by [TIGER](https://arxiv.org/abs/2305.05065). It turns each product description into a short code. A Transformer reads the codes of products someone has reviewed and predicts which product they’ll review next.
 
-What if each of the first three parts of the code had 32 possible values instead of 16? On Amazon Beauty 2014, the share of users whose next reviewed item appeared in the top 100 rose from 15.585% to 17.375%. That’s [Recall@100 averaged over three runs](https://github.com/Stanley-Chow/tiger-recommendation/blob/main/docs/m4_results.md) on the same 22,225 test users.
+Would more detailed codes help? I doubled the number of choices for each of the first three parts of the code. I checked how often the next product someone reviewed made the model’s top 100. The longer list of choices helped in all three runs.
 
-In a [separate test on 2023 reviews](https://github.com/Stanley-Chow/tiger-recommendation#temporal-evaluation-on-amazon-2023), I compared the model with SASRec and a list of popular products.
+I also [tested the model on 2023 reviews](https://github.com/Stanley-Chow/tiger-recommendation#temporal-evaluation-on-amazon-2023) against SASRec and a list of popular products.
+</div>
 
-You can try the system on a CPU. The demo trains on synthetic data and serves recommendations through a local API.
+<figure class="tiger-comparison" aria-labelledby="tiger-metric">
+  <figcaption id="tiger-metric">Recall@100 <span>Amazon Beauty 2014</span></figcaption>
+  <div class="tiger-comparison__row">
+    <span>16 choices</span><span aria-hidden="true">15.585%</span>
+    <meter min="0" max="20" value="15.585" aria-label="16 choices, Recall at 100" aria-valuetext="15.585 percent"></meter>
+  </div>
+  <div class="tiger-comparison__row">
+    <span>32 choices</span><span aria-hidden="true">17.375%</span>
+    <meter min="0" max="20" value="17.375" aria-label="32 choices, Recall at 100" aria-valuetext="17.375 percent"></meter>
+  </div>
+  <div class="tiger-comparison__scale" aria-hidden="true"><span>0%</span><span>10%</span><span>20%</span></div>
+  <a href="https://github.com/Stanley-Chow/tiger-recommendation/blob/main/docs/m4_results.md">22,225 test users · Mean of 3 runs</a>
+</figure>
+</div>
 
-[Run the CPU demo](https://github.com/Stanley-Chow/tiger-recommendation#quick-start) · [View repository](https://github.com/Stanley-Chow/tiger-recommendation)
+The CPU demo trains on synthetic data and serves recommendations through a local API.
+
+[Run the CPU demo](https://github.com/Stanley-Chow/tiger-recommendation#quick-start) [View repository](https://github.com/Stanley-Chow/tiger-recommendation)
 {: .project-link }
 </article>
 
