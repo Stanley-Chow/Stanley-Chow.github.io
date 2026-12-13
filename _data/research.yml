@@ -9,12 +9,12 @@ current:
     visual: heat-process
     image_caption: "Source → measured temperature → recovered outline · SRF demo"
   - title: Sharpness-aware optimization
-    status: Current capstone · In progress
-    summary: "I’m exploring sharpness-aware optimization for machine-learning training. This page will follow the capstone as the experiments and findings take shape."
-    topics: Machine learning · Optimization
+    status: HKU capstone · In progress
+    summary: "If two models are equally accurate, is one more sensitive to its training data? I replace one example, retrain and compare predictions. I’m testing how the choice of optimizer affects that sensitivity in linear models and small neural networks."
+    topics: Machine learning · Optimization · Stability
     url: /research/sharpness-aware-optimization/
     id: sharpness-aware-optimization
-    action: View the current project
+    action: See how I test stability
     image: /images/research/sam-landscape-comparison.svg
     image_alt: "Illustrative SGD and SAM solutions on an uneven loss curve: a sharp minimum versus a broad basin, with equal-size parameter neighborhoods."
     image_caption: "Sharp point, broad basin · Illustrative SGD/SAM comparison"

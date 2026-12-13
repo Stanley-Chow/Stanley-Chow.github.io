@@ -4,7 +4,7 @@ portfolio_shell: true
 permalink: /
 lang: en
 title: "Stanley Chow"
-description: "Mathematics and Computer Science at HKU. Scientific computing, inverse problems, sharpness-aware optimization, and machine-learning projects."
+description: "Stanley Chow studies Mathematics and Computer Science at HKU. Explore his recommender systems, research on model stability, and heat source demo."
 author_profile: false
 redirect_from:
   - /about/

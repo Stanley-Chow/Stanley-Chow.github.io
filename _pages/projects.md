@@ -41,6 +41,7 @@ I trained LightGBM LambdaRank on 100,000 customer-week queries, using only infor
 
 <article class="project-entry" id="behavioral-personality-analytics" markdown="1">
 ### Behavioral personality analytics
+{: #behavioral-personality-analytics-title }
 
 <p class="home-eyebrow">Individual project · Python, scikit-learn</p>
 
@@ -77,6 +78,7 @@ The model estimated a last-minute premium of about 157% for Economy and 23% for 
 
 <article class="project-entry" id="docuquest-agent" markdown="1">
 ### DocuQuest Agent
+{: #docuquest-agent-title }
 
 <p class="home-eyebrow">Individual project · C++17, CMake</p>
 
@@ -92,15 +94,13 @@ The search tests run without network access or API credentials, so I can check t
 
 <article class="project-entry" id="lemmings-game-engine" markdown="1">
 ### Lemmings game engine
+{: #lemmings-game-engine-title }
 
 <p class="home-eyebrow">Course project · C++17</p>
 
 I implemented the actor and world logic for a tick-based 2D game. Each update coordinates movement, terrain, hazards, goals and player-assigned skills on a 20 × 20 grid.
 
-Actor classes manage individual behavior and state changes; StudentWorld coordinates the game rules and object lifetimes. My work is in those two components, within the course-supplied framework and assets.
-
-[View repository](https://github.com/Stanley-Chow/lemmings-game-engine)
-{: .project-link }
+I wrote the actor classes that decide what each character does on a turn. I also wrote the StudentWorld component that applies the game rules and keeps track of which objects enter or leave the grid. The course provided the framework and artwork.
 </article>
 
 </div>
@@ -125,6 +125,7 @@ In the letter-A demonstration, the letter-trained POD model reduced the measured
 
 <article class="project-entry" id="urban-rail-network-optimization" markdown="1">
 ### Urban rail network optimization
+{: #urban-rail-network-optimization-title }
 
 <p class="home-eyebrow">Independent research · 2023</p>
 
@@ -147,13 +148,15 @@ I modeled rail routes with constraints on geometry, curvature, feasibility and c
 
 <p class="home-eyebrow">Ongoing · Working research prototype · Python, PyTorch</p>
 
-Can a model recommend a product by generating its code? I turn product descriptions into short semantic IDs, then train a small Transformer to predict the next product code from a customer's history. Catalog-aware search maps the generated codes back to real products.
+Can a model recommend a product by spelling out its code? Inspired by [TIGER](https://arxiv.org/abs/2305.05065), I give each product a short code based on its description. A Transformer reads the codes of products someone has reviewed and predicts the next one. I restrict its choices to products in the catalog.
 
-The project includes learned residual quantization, comparisons with SASRec and popularity across multiple random seeds, and time-based evaluation on Amazon Beauty data. A CLI and HTTP API make the trained pipeline usable on a CPU.
+What if each of the first three parts of the code had 32 possible values instead of 16? On Amazon Beauty 2014, the share of users whose next reviewed item appeared in the top 100 rose from 15.585% to 17.375%. That’s [Recall@100 averaged over three runs](https://github.com/Stanley-Chow/tiger-recommendation/blob/main/docs/m4_results.md) on the same 22,225 test users.
 
-This is my implementation and study of ideas from [TIGER](https://arxiv.org/abs/2305.05065), with further experiments planned.
+In a [separate test on 2023 reviews](https://github.com/Stanley-Chow/tiger-recommendation#temporal-evaluation-on-amazon-2023), I compared the model with SASRec and a list of popular products.
 
-[View repository](https://github.com/Stanley-Chow/tiger-recommendation)
+You can try the system on a CPU. The demo trains on synthetic data and serves recommendations through a local API.
+
+[Run the CPU demo](https://github.com/Stanley-Chow/tiger-recommendation#quick-start) · [View repository](https://github.com/Stanley-Chow/tiger-recommendation)
 {: .project-link }
 </article>
 
@@ -172,4 +175,4 @@ The proposed pipeline uses SDXL Lightning with a vector-style LoRA to generate a
 
 </div>
 
-<p class="portfolio-next-project">Next on the list: a Hull Tactical market-prediction replication, planned for later this semester. Work has not started yet.</p>
+<p class="portfolio-next-project">I plan to test a strategy from a public write-up of the Hull Tactical market prediction challenge. Work has not started yet.</p>

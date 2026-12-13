@@ -46,7 +46,7 @@ Visiting study in Mathematics & Computer Science · International Honors Program
 
 **Current capstone · In progress**
 
-Exploring sharpness-aware optimization for machine-learning training. The work is ongoing; results are not yet published.
+I study how much a model’s predictions change when I replace one training example. I compare sharpness-aware minimization with gradient descent in linear models and small neural networks. [Capstone overview](/research/sharpness-aware-optimization/)
 
 ### HKU Summer Research Fellowship
 
@@ -90,4 +90,4 @@ Collaborative XGBoost study over 300,153 rows; contributed Experiments 1 and 2 c
 **Recommendation & Search:** candidate retrieval, collaborative filtering, two-tower models, LightGCN, LambdaRank, temporal validation<br>
 **Research & Engineering:** Git, CMake, Jupyter, LaTeX, numerical optimization, PDEs, experiment design
 
-*Updated October 2026.*
+*Updated December 2026.*

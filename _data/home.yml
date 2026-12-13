@@ -22,7 +22,7 @@ en:
     pill: Mathematics × Computer Science
     name: Stanley Chow
     subtitle: Mathematics & Computer Science student at the University of Hong Kong
-    intro: "I work on scientific computing and machine learning, with current projects in inverse problems and sharpness-aware optimization."
+    intro: "I build recommender systems and work on inverse problems. My capstone looks at how much a single training example can change a model’s predictions."
     roles: "Career interests: Data science · ML engineering · Recommender systems · Quant"
     cv_label: Download CV (EN)
     cv_url: /files/CV-EN.pdf
@@ -44,10 +44,12 @@ en:
     heading: Research & current work
     overview: Research overview
     items:
-      - title: "Capstone: sharpness-aware optimization"
+      - title: How stable are model predictions?
         period: In progress
-        meta: Current capstone project
-        body: "I’m exploring sharpness-aware optimization for machine-learning training. The work is ongoing; there are no published results yet."
+        meta: HKU capstone · Sharpness-aware optimization
+        body: "I swap one example in the training data and train the model again. I’m testing which training methods keep predictions consistent at a similar level of accuracy."
+        link: How I test stability
+        url: /research/sharpness-aware-optimization/
       - title: HKU Summer Research Fellowship
         period: "2026"
         meta: Faculty of Science · Supervisor Prof. Zhiwen Zhang
@@ -84,26 +86,26 @@ en:
     code: Code
     items:
       - category: Recommendation systems
-        title: Personalized recommendations for H&M
-        body: "A two-stage recommender built from millions of shopping transactions. It combines nine retrieval channels, then uses a learned model to rank the candidates."
-        fact: 31.8 million transaction events
+        title: H&M recommendations
+        body: "I used 31.8 million purchases to build a shortlist for each customer. A ranking model picks 12 items from up to 500 candidates."
+        fact: 1.37 million customers · 9 retrieval methods
         tools: Python · PyTorch · LightGBM
         url: /projects/#hm-two-stage-personalized-recommendation-system
         repository: https://github.com/Stanley-Chow/hm-2stage-recommender
       - category: Search & software engineering
         title: DocuQuest Agent
-        body: "A document question-answering system with a C++ search layer. I built its index and retrieval logic, with deterministic tests that run without API credentials."
-        fact: Custom index · Reproducible tests
+        body: "I built a C++ search engine that finds relevant passages in a document and passes them to a language model to answer a question."
+        fact: Custom index · Offline search tests
         tools: C++17 · CMake · LLM APIs
         url: /projects/#docuquest-agent
         repository: https://github.com/Stanley-Chow/docuquest-agent
-      - category: Machine learning
-        title: Behavioral personality analytics
-        body: "A study of how behavioral features predict personality outcomes, with careful separation of model selection and final evaluation."
-        fact: 381 configurations · Generated-data study
-        tools: Python · scikit-learn · pandas
-        url: /projects/#behavioral-personality-analytics
-        repository: https://github.com/Stanley-Chow/behavioral-personality-analytics
+      - category: Generative recommendation
+        title: TIGER on Amazon Beauty
+        body: "I trained a Transformer to predict the next product someone might review and tested how product codes affect the results."
+        fact: 22,225 test users · CPU demo available
+        tools: Python · PyTorch · HTTP API
+        url: /projects/#amazon-beauty-tiger
+        repository: https://github.com/Stanley-Chow/tiger-recommendation
   writing:
     heading: Blog
     archive: All posts
