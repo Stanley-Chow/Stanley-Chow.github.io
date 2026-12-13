@@ -21,8 +21,8 @@ en:
   hero:
     name: Stanley Chow
     subtitle: Mathematics & Computer Science student at the University of Hong Kong
-    intro: "I build recommender systems and study inverse problems. My capstone asks how much one training example can change a model’s predictions."
-    roles: "Career interests: Data science · ML engineering · Recommender systems · Quant"
+    intro: "I build recommender systems and search tools. My research focuses on optimization and inverse problems. I study how a single observation can shift a prediction and how to recover the shape of a heat source from temperature data."
+    roles: "I’m interested in data science and machine learning engineering roles in search and recommendation, as well as quantitative research."
     cv_label: English CV
     cv_url: /files/CV-EN.pdf
     explore: View projects
@@ -43,11 +43,11 @@ en:
     heading: Research & current work
     overview: Research overview
     items:
-      - title: How stable are model predictions?
+      - title: Early stopping and prediction stability
         period: In progress
         meta: HKU capstone · Sharpness-aware optimization
-        body: "I swap one example in the training data and train the model again. I’m testing which training methods keep predictions consistent at a similar level of accuracy."
-        link: How I test stability
+        body: "Gradient descent and a variant of SAM can reach the same least-squares solution by different paths. I use linear algebra and probability to study how stable their predictions are along the way."
+        link: See the experiment
         url: /research/sharpness-aware-optimization/
       - title: HKU Summer Research Fellowship
         period: "2026"

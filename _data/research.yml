@@ -10,11 +10,11 @@ current:
     image_caption: "Source → measured temperature → recovered outline · SRF demo"
   - title: Sharpness-aware optimization
     status: HKU capstone · In progress
-    summary: "If two models are equally accurate, is one more sensitive to its training data? I replace one example, retrain and compare predictions. I’m testing how the choice of optimizer affects that sensitivity in linear models and small neural networks."
-    topics: Machine learning · Optimization · Stability
+    summary: "I study how the curvature of the loss affects learning in linear regression. In one experiment, unnormalized SAM was 6.3% less sensitive than gradient descent to replacing one observation. Both methods met the same accuracy target."
+    topics: Least squares · Early stopping · Stability
     url: /research/sharpness-aware-optimization/
     id: sharpness-aware-optimization
-    action: See how I test stability
+    action: Explore the experiment and results
     image: /images/research/sam-landscape-comparison.svg
     image_alt: "Illustrative SGD and SAM solutions on an uneven loss curve: a sharp minimum versus a broad basin, with equal-size parameter neighborhoods."
     image_caption: "Sharp point, broad basin · Illustrative SGD/SAM comparison"

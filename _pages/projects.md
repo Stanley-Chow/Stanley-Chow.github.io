@@ -174,6 +174,20 @@ The CPU demo trains on synthetic data and serves recommendations through a local
 {: .project-link }
 </article>
 
+<article class="project-entry" id="hull-tactical-market-prediction" aria-labelledby="hull-tactical-title" markdown="1">
+### Hull Tactical market prediction
+{: #hull-tactical-title }
+
+<p class="home-eyebrow">Ongoing · Quantitative research · Python</p>
+
+Can 94 market indicators improve a forecast based on prices, volume and dividends alone? I tested this on SPY, a fund that tracks the S&P 500. I used ridge regression to forecast its next-day return above cash, with and without the extra indicators.
+
+I compared the two approaches over 1,489 historical decisions, accounting for trading and borrowing costs. I’m now running a 252-decision paper trading test. I fixed the rules before the first forecast and record each prediction before I know the outcome.
+
+[View the Kaggle challenge](https://www.kaggle.com/competitions/hull-tactical-market-prediction) [Read the write-up that inspired the project](https://www.kaggle.com/competitions/hull-tactical-market-prediction/writeups/4th-place-technical-model-no-learning-short-te)
+{: .project-link }
+</article>
+
 <aside class="portfolio-learning-plan" id="drawing-with-llms" aria-labelledby="drawing-plan-title" markdown="1">
 ### Drawing with LLMs: text to SVG
 {: #drawing-plan-title }
@@ -188,5 +202,3 @@ The proposed pipeline uses SDXL Lightning with a vector-style LoRA to generate a
 </aside>
 
 </div>
-
-<p class="portfolio-next-project">I plan to test a strategy from a public write-up of the Hull Tactical market prediction challenge. Work has not started yet.</p>
