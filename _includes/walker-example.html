@@ -1,0 +1,16 @@
+<figure class="blog-visual experiment" data-switch>
+  <div class="experiment-head"><span>Where is the left marker?</span>
+    <div role="group" aria-label="Left marker position" hidden>
+      <button type="button" aria-pressed="true" data-option="same">Same row</button>
+      <button type="button" aria-pressed="false" data-option="up">One row up</button>
+    </div>
+  </div>
+  <div class="walk-grid" aria-hidden="true">
+    {% for cell in (1..18) %}<span>{% case cell %}{% when 5 or 12 or 18 %}<i></i>{% when 14 %}<b></b>{% when 3 %}<i class="upper-marker"></i>{% endcase %}</span>{% endfor %}
+  </div>
+  <div class="example-answer" aria-live="polite">
+    <p data-choice="same">With both markers on the ground, the walker turns left. The closer one is two squares away.</p>
+    <p data-choice="up">With the left marker one row up, the walker faces right. Only the marker four squares away counts.</p>
+  </div>
+  <figcaption>The blue circle is the walker. The orange diamonds are markers. Only the direction decision is shown.</figcaption>
+</figure>

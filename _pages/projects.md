@@ -45,8 +45,7 @@ I used generated behavioral data to test whether a small set of features could p
 
 After comparing 381 configurations, a three-feature Gradient Boosting model reached 0.9651 ROC-AUC on the holdout set.
 
-
-[View repository](https://github.com/Stanley-Chow/behavioral-personality-analytics)
+[Read the project write-up](/blog/three-questions/) [View repository](https://github.com/Stanley-Chow/behavioral-personality-analytics)
 {: .project-link }
 </article>
 
@@ -61,7 +60,7 @@ In Experiment 2, we fitted XGBoost to log prices and used partial-dependence plo
 
 The model estimated a last-minute premium of about 157% for Economy and 23% for Business, comparing the final three days before departure with booking 20–30 days ahead.
 
-[View repository](https://github.com/Stanley-Chow/flight-price-prediction-and-pricing-analysis)
+[Read the project write-up](/blog/last-minute-fares/) [View repository](https://github.com/Stanley-Chow/flight-price-prediction-and-pricing-analysis)
 {: .project-link }
 </article>
 
@@ -84,7 +83,7 @@ The search tests run without network access or API credentials, so I can check t
 
 **Inside the search layer:** an inverted index maps terms to passages, while a custom binary-search-tree multimap manages the index entries. Query groups combine keyword matches before passing the retrieved text to the model.
 
-[View repository](https://github.com/Stanley-Chow/docuquest-agent)
+[Read the project write-up](/blog/docuquest-search-test/) [View repository](https://github.com/Stanley-Chow/docuquest-agent)
 {: .project-link }
 </article>
 
@@ -97,6 +96,9 @@ The search tests run without network access or API credentials, so I can check t
 I implemented the actor and world logic for a tick-based 2D game. Each update coordinates movement, terrain, hazards, goals and player-assigned skills on a 20 × 20 grid.
 
 I wrote the actor classes that decide what each character does on a turn. I also wrote the StudentWorld component that applies the game rules and keeps track of which objects enter or leave the grid. The course provided the framework and artwork.
+
+[Read the project write-up](/blog/a-game-tick/)
+{: .project-link }
 </article>
 
 </div>
@@ -115,7 +117,7 @@ I study how to recover a source from blurred, noisy temperature measurements. I 
 
 In the letter-A demonstration, the letter-trained POD model reduced the measured iterative solve from 5.56 seconds to 48 milliseconds. The research page walks through the models and the recovered shapes.
 
-[Watch the demo and read more](/research/parabolic-inverse-source/#heat-source-demo)
+[Read the project write-up](/blog/finding-a-shape-after-heat-has-spread/) [Watch the demo](/research/parabolic-inverse-source/#heat-source-demo)
 {: .project-link }
 </article>
 
@@ -127,7 +129,7 @@ In the letter-A demonstration, the letter-trained POD model reduced the measured
 
 I modeled rail routes with constraints on geometry, curvature, feasibility and construction cost. I used analytical optimization for simpler layouts and Particle Swarm Optimization for routes with several intersections. The work was recognized in the S.-T. Yau High School Science Award.
 
-[Read about the research](/research/urban-rail-optimization/)
+[Read the project write-up](/blog/rounding-a-railway-bend/) [Research overview](/research/urban-rail-optimization/)
 {: .project-link }
 </article>
 </div>
@@ -170,7 +172,7 @@ I also [tested the model on 2023 reviews](https://github.com/Stanley-Chow/tiger-
 
 The CPU demo trains on synthetic data and serves recommendations through a local API.
 
-[Run the CPU demo](https://github.com/Stanley-Chow/tiger-recommendation#quick-start) [View repository](https://github.com/Stanley-Chow/tiger-recommendation)
+[Read the project write-up](/blog/tiger-product-codes/) [Run the CPU demo](https://github.com/Stanley-Chow/tiger-recommendation#quick-start) [View repository](https://github.com/Stanley-Chow/tiger-recommendation)
 {: .project-link }
 </article>
 
@@ -184,7 +186,7 @@ Can 94 market indicators improve a forecast based on prices, volume and dividend
 
 I compared the two approaches over 1,489 historical decisions, accounting for trading and borrowing costs. I’m now running a 252-decision paper trading test. I fixed the rules before the first forecast and record each prediction before I know the outcome.
 
-[View the Kaggle challenge](https://www.kaggle.com/competitions/hull-tactical-market-prediction) [Read the write-up that inspired the project](https://www.kaggle.com/competitions/hull-tactical-market-prediction/writeups/4th-place-technical-model-no-learning-short-te)
+[Read the project write-up](/blog/hull-tactical-paper-test/) [View the Kaggle challenge](https://www.kaggle.com/competitions/hull-tactical-market-prediction) [Kaggle inspiration](https://www.kaggle.com/competitions/hull-tactical-market-prediction/writeups/4th-place-technical-model-no-learning-short-te)
 {: .project-link }
 </article>
 
@@ -199,6 +201,9 @@ The idea is to turn a written description into an editable SVG drawing. A langua
 The proposed pipeline uses SDXL Lightning with a vector-style LoRA to generate an image, then OpenCV to group colors, trace contours and simplify them into SVG paths. The aim is a recognizable drawing that stays within a file-size budget.
 
 <p class="learning-plan__status">Planned · Not yet implemented</p>
+
+[Read the design sketch](/blog/drawing-a-mug/)
+{: .project-link }
 </aside>
 
 </div>

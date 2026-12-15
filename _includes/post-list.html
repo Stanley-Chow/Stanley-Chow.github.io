@@ -1,0 +1,27 @@
+{% unless include.compact %}
+  {% assign topics = include.posts | map: 'topic' | compact | uniq | sort %}
+  {% if topics.size > 1 %}
+  <div class="post-filters" role="group" aria-label="Filter posts by topic" hidden>
+    <button type="button" aria-pressed="true" data-option="all">All</button>
+    {% for topic in topics %}<button type="button" aria-pressed="false" data-option="{{ topic | escape }}">{{ topic | escape }}</button>{% endfor %}
+    <span aria-live="polite" data-count></span>
+  </div>
+  {% endif %}
+{% endunless %}
+{% assign odd = include.posts.size | modulo: 2 %}
+<div class="{% if include.compact %}home-writing-grid{% else %}post-list{% endif %}">
+  {% for entry in include.posts limit:include.limit %}
+  <article class="home-writing-card{% if entry.art %} illustrated-post{% endif %}{% if forloop.first and odd == 1 and include.compact != true %} post-lead{% endif %}" data-topic="{{ entry.topic | escape }}">
+    {% if entry.art %}{% include post-art.html art=entry.art %}{% endif %}
+    <div class="post-blurb">
+      <p class="home-eyebrow">{{ entry.project_label | default: entry.kind | default: 'Blog' | escape }}{% if entry.kind == 'Design sketch · Planned' %} · Planned{% endif %}</p>
+      <h3><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h3>
+      <p>{{ entry.summary | default: entry.excerpt | strip_html | truncate: 180 | escape }}</p>
+      <div class="post-meta">
+        <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: '%-d %B %Y' }}</time>
+        {% unless include.compact %}<span aria-hidden="true">↗</span>{% endunless %}
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>

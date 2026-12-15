@@ -4,6 +4,11 @@ date: 2026-10-01
 lang: en
 kind: "Research notes"
 summary: "A short introduction to my inverse-problem research: working backwards from temperature measurements to find a hidden heat source."
+topic: "Applied maths"
+art: heat
+project: parabolic-inverse-source-reconstruction
+project_label: "Heat source reconstruction"
+next_post: rounding-a-railway-bend
 published: true
 ---
 

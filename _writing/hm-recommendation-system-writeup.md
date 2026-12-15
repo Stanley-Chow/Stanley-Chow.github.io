@@ -4,6 +4,11 @@ date: 2026-10-14
 lang: en
 kind: "Project write-up"
 summary: "How I built a two-stage recommender from 31.8 million purchases, tested it on a later week, and produced recommendations for 1.37 million customers."
+topic: "Recommendation"
+art: hm
+project: hm-two-stage-personalized-recommendation-system
+project_label: "H&M recommendations"
+next_post: tiger-product-codes
 published: true
 ---
 

@@ -1,0 +1,20 @@
+<figure class="blog-visual experiment" data-switch>
+  <div class="experiment-head"><span>Search the three files</span>
+    <div role="group" aria-label="Choose a search" hidden>
+      <button type="button" aria-pressed="true" data-option="charts">Amber charts</button>
+      <button type="button" aria-pressed="false" data-option="beacon">Amber beacon</button>
+      <button type="button" aria-pressed="false" data-option="both">Two groups</button>
+    </div>
+  </div>
+  <ul class="file-samples">
+    <li data-match="charts both"><span>archive.txt</span>Amber navigation charts</li>
+    <li data-match="both"><span>tower.txt</span>Signal beacon</li>
+    <li><span>unrelated.txt</span>Alpine moss</li>
+  </ul>
+  <div class="example-answer" aria-live="polite">
+    <p data-choice="charts">“Amber charts” matches the archive alone.</p>
+    <p data-choice="beacon">“Amber beacon” has no match. The two words are in different files.</p>
+    <p data-choice="both">“Amber charts” or “signal beacon” returns both the archive and the tower.</p>
+  </div>
+  <figcaption>Three searches from the same little collection. This example uses the words in the files, without calling a language model.</figcaption>
+</figure>

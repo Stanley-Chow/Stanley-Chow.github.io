@@ -9,4 +9,5 @@ layout: home
     {% if page.summary %}<p class="home-section-intro">{{ page.summary | escape }}</p>{% endif %}
   </header>
   <div class="home-article__body">{{ content }}</div>
+  {% include post-footer.html %}
 </article>

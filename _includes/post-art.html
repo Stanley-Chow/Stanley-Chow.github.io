@@ -1,0 +1,66 @@
+{% comment %}Decorative line drawings for the blog. All titles and subjects are in the adjacent card text.{% endcomment %}
+<div class="post-art post-art--{{ include.art | escape }}" aria-hidden="true">
+<svg viewBox="0 0 180 148" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+{% case include.art %}
+{% when 'flight' %}
+  <g stroke-width="1.2" opacity=".22">
+    <ellipse cx="90" cy="74" rx="58" ry="58"/><ellipse cx="90" cy="74" rx="27" ry="58"/>
+    <path d="M32 74H148M39 47Q90 65 141 47M39 101Q90 83 141 101"/>
+  </g>
+  <path d="M19 106Q63 44 161 41" stroke-dasharray="3 5" stroke-width="1.6"/>
+  <circle cx="19" cy="106" r="4" fill="var(--ink2)" stroke="none"/>
+  <circle cx="161" cy="41" r="4" fill="var(--ink2)" stroke="none"/>
+  <g transform="translate(93 71) rotate(-28)" stroke-width="2.8">
+    <path d="M-48 -20L-40 -20L-26 -6H-7L-21 -43L-12 -43L16 -6H40Q55 0 40 6H16L-12 43H-21L-7 6H-26L-40 20H-48L-41 0Z" fill="white"/>
+    <path d="M-18 -43H-12L16 -6H2ZM-18 43H-12L16 6H2Z" stroke="none" fill="var(--ink2)"/>
+    <path d="M-21 0H30" stroke-width="3" stroke-dasharray="1 6"/>
+  </g>
+{% when 'tiger' %}
+  <g fill="white"><path d="M45 35H72V49Q82 55 82 67V116H35V67Q35 55 45 49Z"/><rect x="47" y="25" width="23" height="10" rx="2"/>
+    <path d="M98 47H144L136 106H106Z"/><rect x="106" y="106" width="30" height="10" rx="3"/></g>
+  <path d="M35 70H82V95H35ZM102 70H140L137 95H105Z" fill="var(--ink2)" stroke="none"/>
+  <path d="M48 78H69M48 85H60M113 78H130M113 85H121" stroke="white"/>
+  <path d="M112 24V37M105.5 30.5H118.5M138 18V26M134 22H142" stroke-width="2.5"/>
+{% when 'search' %}
+  <rect x="43" y="34" width="68" height="87" rx="6" fill="var(--ink2)" transform="rotate(-12 77 78)"/>
+  <rect x="54" y="24" width="68" height="87" rx="6" fill="white"/>
+  <path d="M67 42H106M67 56H97M67 70H88M67 84H82" stroke-width="4"/>
+  <circle cx="112" cy="82" r="22" fill="white"/><path d="M128 98L148 118" stroke-width="8"/>
+  <path d="M101 77H122M101 86H114" stroke="var(--ink2)" stroke-width="5"/>
+{% when 'features' %}
+  <rect x="48" y="27" width="84" height="98" rx="6" fill="white"/>
+  <rect x="72" y="19" width="36" height="15" rx="5" fill="var(--ink2)"/>
+  {% for row in (0..2) %}<g transform="translate(62,{{ row | times: 18 | plus: 49 }})"><path d="M0 0L4 4L12 -5"/><path d="M23 0H55" opacity=".6"/></g>{% endfor %}
+  <path d="M60 105H119" stroke-dasharray="3 5"/><circle cx="127" cy="105" r="17" fill="var(--ink2)" stroke="none"/>
+  <path d="M122 100C122 93 134 94 132 100Q131 103 127 105V107M127 113V113.5" stroke="white"/>
+{% when 'rail' %}
+  <path d="M8 102L39 102Q51 102 63 90L110 43Q119 34 130 34H172" stroke-width="9"/>
+  <path d="M43 14V46Q43 58 54 69L96 111Q107 122 122 122H159" stroke="var(--ink2)" stroke-width="9"/>
+  <g fill="white"><circle cx="29" cy="102" r="5"/><circle cx="141" cy="34" r="5"/><circle cx="74" cy="89" r="9"/><circle cx="43" cy="31" r="5"/><circle cx="137" cy="122" r="5"/></g>
+{% when 'hull' %}
+  <rect x="37" y="32" width="106" height="87" rx="9" fill="white"/>
+  <path d="M37 54H143M58 23V40M122 23V40"/>
+  <path d="M53 92L68 80L81 88L103 66" stroke-width="4"/>
+  <circle cx="103" cy="66" r="4" fill="currentColor"/>
+  <circle cx="128" cy="101" r="24" fill="var(--ink2)" stroke="none"/><path d="M128 87V102L139 108" stroke="white" stroke-width="4"/>
+{% when 'walk' %}
+  <g stroke-width="1.3" opacity=".35"><path d="M15 41H165M15 74H165M15 107H165"/><path d="M24 27V121M57 27V121M90 27V121M123 27V121M156 27V121"/></g>
+  <path d="M41 79L52 90L41 101L30 90ZM106 46L117 57L106 68L95 57ZM139 79L150 90L139 101L128 90Z" fill="var(--ink2)" stroke="none"/>
+  <circle cx="106" cy="90" r="12" fill="currentColor"/><path d="M84 90H62L69 83M62 90L69 97"/>
+{% when 'mug' %}
+  <path d="M110 55H125A19 19 0 0 1 125 93H110" stroke="var(--ink2)" stroke-width="10"/>
+  <path d="M43 45H116V98Q116 114 99 114H60Q43 114 43 98Z" fill="var(--ink2)" stroke="none"/>
+  <path d="M61 33Q66 30 62 25T63 16M82 33Q87 30 83 25T84 16M39 121H134"/><path d="M53 57V87" stroke="white" stroke-width="4"/>
+{% when 'hm' %}
+  <path d="M43 33L70 23Q90 41 110 23L137 33L158 62L132 79L122 65V120H58V65L48 79L22 62Z" fill="white"/>
+  <path d="M59 86H121M59 100H121M59 114H121" stroke="var(--ink2)" stroke-width="7"/><path d="M70 23Q90 61 110 23"/>
+  <rect x="93" y="53" width="18" height="18" rx="3" fill="var(--ink2)" stroke-width="2"/>
+{% when 'heat' %}
+  <path d="M43 114L83 29H98L137 114H117L108 94H71L62 114ZM79 77H101L90 51Z" fill="var(--ink2)" fill-rule="evenodd" stroke="none"/>
+  <path d="M32 110L73 23Q90 0 108 23L149 110Q156 132 132 132H116L104 107H77L64 132H43Q24 132 32 110Z" stroke-dasharray="3 5" stroke-width="2"/>
+{% else %}
+  <path d="M22 35Q56 24 90 44Q124 24 158 35V111Q124 100 90 120Q56 100 22 111Z" fill="white"/><path d="M90 44V120M38 56L72 61M38 70L72 75M38 84L60 87M107 61L141 56M107 75L141 70"/>
+  <path d="M119 30V74L129 65L139 71V28Z" fill="var(--ink2)" stroke="none"/>
+{% endcase %}
+</svg>
+</div>

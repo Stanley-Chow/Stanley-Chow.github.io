@@ -1,0 +1,8 @@
+{% assign other_post = nil %}
+{% if page.next_post %}{% assign other_post = site.writing | where: 'slug', page.next_post | where: 'published', true | where: 'lang', page.lang | where_exp: 'entry', 'entry.date <= site.time' | first %}{% endif %}
+{% if page.project or other_post %}
+<nav class="post-footer" aria-label="Related reading">
+  {% if page.project %}<a href="{{ '/projects/' | relative_url }}#{{ page.project | escape }}"><span>Project overview</span>{{ page.project_label | escape }} ↗</a>{% endif %}
+  {% if other_post %}<a href="{{ other_post.url | relative_url }}"><span>Read next</span>{{ other_post.title | escape }} →</a>{% endif %}
+</nav>
+{% endif %}

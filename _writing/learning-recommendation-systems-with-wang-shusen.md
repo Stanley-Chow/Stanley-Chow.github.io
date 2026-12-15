@@ -4,6 +4,9 @@ date: 2026-10-01
 lang: en
 kind: "Study notes"
 summary: "A short guide to Wang Shusen's lectures, with my Chinese study notes to read alongside the course."
+topic: "Recommendation"
+art: notes
+next_post: hm-recommendation-system-writeup
 published: true
 ---
 

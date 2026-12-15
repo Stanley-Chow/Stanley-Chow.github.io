@@ -1,0 +1,21 @@
+<figure class="blog-visual experiment" data-switch>
+  <div class="experiment-head"><span>Extra cost of booking late</span>
+    <div role="group" aria-label="Compare fares by" hidden>
+      <button type="button" aria-pressed="true" data-option="percent">Percent</button>
+      <button type="button" aria-pressed="false" data-option="price">Rupees</button>
+    </div>
+  </div>
+  <div aria-live="polite">
+    <div data-choice="percent">
+      <div class="fare-row"><span>Economy</span><span>+156.6%</span><div><i style="width:97.90%"></i></div></div>
+      <div class="fare-row"><span>Business</span><span>+23.5%</span><div><i style="width:14.68%"></i></div></div>
+      <div class="fare-scale" aria-hidden="true"><span>0%</span><span>80%</span><span>160%</span></div>
+    </div>
+    <div data-choice="price">
+      <div class="fare-row"><span>Economy</span><span>+₹8,002</span><div><i style="width:57.16%"></i></div></div>
+      <div class="fare-row"><span>Business</span><span>+₹12,099</span><div><i style="width:86.42%"></i></div></div>
+      <div class="fare-scale" aria-hidden="true"><span>₹0</span><span>₹7,000</span><span>₹14,000</span></div>
+    </div>
+  </div>
+  <figcaption>Modeled increase from booking 20–30 days ahead to booking in the last three days. The scale starts at zero in both views.</figcaption>
+</figure>
