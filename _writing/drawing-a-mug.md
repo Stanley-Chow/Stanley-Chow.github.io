@@ -1,14 +1,14 @@
 ---
-title: "A mug with a hole in the handle"
+title: "Drawing with LLMs: Can I Repaint the Mug?"
 date: 2026-12-15 11:31:00 +0800
 lang: en
 kind: "Design sketch · Planned"
 topic: "Software"
-art: mug
+status: Planned
 project: drawing-with-llms
 project_label: "Drawing with LLMs"
 next_post: docuquest-search-test
-summary: "My first test for a text-to-SVG idea will be a red mug. Can I change its color and still see the background through the handle?"
+summary: "For my first text-to-SVG test, I want to change the color of a mug and see stripes through the handle."
 published: true
 ---
 

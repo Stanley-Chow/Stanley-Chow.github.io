@@ -3,9 +3,8 @@ title: "HM Recommendations: Find! Then, Rank!"
 date: 2026-10-14
 lang: en
 kind: "Project write-up"
-summary: "How I built a two-stage recommender from 31.8 million purchases, tested it on a later week, and produced recommendations for 1.37 million customers."
+summary: "How I turned 31.8 million purchases into a list of 12 items for each customer."
 topic: "Recommendation"
-art: hm
 project: hm-two-stage-personalized-recommendation-system
 project_label: "H&M recommendations"
 next_post: tiger-product-codes

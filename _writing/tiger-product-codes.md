@@ -1,14 +1,14 @@
 ---
-title: "12,068 products, 4,096 prefixes"
+title: "TIGER on Amazon Beauty: Two Bottles, One Code?"
 date: 2026-12-15 11:37:00 +0800
 lang: en
 kind: "Project write-up"
 topic: "Recommendation"
-art: tiger
+preview: tiger
 project: amazon-beauty-tiger
 project_label: "Amazon Beauty · TIGER"
 next_post: hm-recommendation-system-writeup
-summary: "Shampoo and conditioner can share the first three parts of a product code. I tried giving my recommender more room to tell them apart."
+summary: "I doubled the choices in each part of a product’s code prefix. Did the right bottle make the top 100 more often?"
 published: true
 ---
 

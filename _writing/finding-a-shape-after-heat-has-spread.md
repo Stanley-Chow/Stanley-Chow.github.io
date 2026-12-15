@@ -1,11 +1,10 @@
 ---
-title: "Finding a shape after heat has spread"
+title: "Heat Source Reconstruction: Can You Still See the A?"
 date: 2026-10-01
 lang: en
 kind: "Research notes"
-summary: "A short introduction to my inverse-problem research: working backwards from temperature measurements to find a hidden heat source."
+summary: "Heat blurs the outline of a letter. I tried three ways of working backwards from the temperature."
 topic: "Applied maths"
-art: heat
 project: parabolic-inverse-source-reconstruction
 project_label: "Heat source reconstruction"
 next_post: rounding-a-railway-bend

@@ -20,10 +20,8 @@ document.querySelectorAll('[data-switch]').forEach(function (box) {
       let visible = 0;
       cards.forEach(function (item) {
         item.hidden = value !== 'all' && item.dataset.topic !== value;
-        item.classList.remove('post-lead');
         if (!item.hidden) visible++;
       });
-      if (visible % 2) box.querySelector('[data-topic]:not([hidden])').classList.add('post-lead');
       count.textContent = visible + (visible === 1 ? ' post' : ' posts');
     }
   }

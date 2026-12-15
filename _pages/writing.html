@@ -2,7 +2,9 @@
 layout: home
 portfolio_shell: true
 title: "Blog"
-description: "Stanley Chow’s illustrated project write-ups and study notes on recommendation, data science, software and applied mathematics."
+header:
+  image: flight-prices-sunset.jpg
+description: "Project write-ups and reading notes by Stanley Chow on software, machine learning and applied maths."
 permalink: /blog/
 redirect_from:
   - /writing/
@@ -10,6 +12,6 @@ lang: en
 author_profile: false
 ---
 {% assign copy = site.data.home.en %}
-<header class="home-writing-header"><p class="home-eyebrow">{{ copy.writing.eyebrow }}</p><h1>{{ copy.writing.heading }}<span class="home-hero__dot">.</span></h1><p class="home-section-intro">{{ copy.writing.intro }}</p></header>
+<header class="home-writing-header"><h1>{{ copy.writing.heading }}<span class="home-hero__dot">.</span></h1><p class="home-section-intro">{{ copy.writing.intro }}</p></header>
 <section class="home-section post-archive" data-switch aria-label="{{ copy.ui.writing_entries }}"><h2 class="visually-hidden">All blog posts</h2>{% include writing-cards.html %}</section>
 <p><a class="home-text-link" href="{{ '/' | relative_url }}">← {{ copy.ui.back_home }}</a></p>

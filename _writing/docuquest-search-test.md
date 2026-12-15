@@ -1,14 +1,14 @@
 ---
-title: "Why the moss stays out"
+title: "DocuQuest: Which Files Make the Cut?"
 date: 2026-12-15 11:36:00 +0800
 lang: en
 kind: "Project write-up"
 topic: "Software"
-art: search
+preview: search
 project: docuquest-agent
 project_label: "DocuQuest Agent"
 next_post: three-questions
-summary: "Three tiny documents and a stand-in for a language model let me check which files DocuQuest passes along."
+summary: "Two words can both appear in the index and still turn up no results. Here’s my three-file test."
 published: true
 ---
 

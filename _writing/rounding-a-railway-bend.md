@@ -1,14 +1,13 @@
 ---
-title: "How much room does a bend need?"
+title: "Urban Rail Optimization: Will Both Bends Fit?"
 date: 2026-12-15 11:34:00 +0800
 lang: en
 kind: "Research notes"
 topic: "Applied maths"
-art: rail
 project: urban-rail-network-optimization
 project_label: "Urban rail optimization"
 next_post: finding-a-shape-after-heat-has-spread
-summary: "Bends at opposite ends of a straight can each fit on their own. Put them together and you can run out of track."
+summary: "Two curves can each fit on their own and still run out of room when you put them together."
 published: true
 ---
 

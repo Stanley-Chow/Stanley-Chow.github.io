@@ -1,14 +1,14 @@
 ---
-title: "A forecast with a timestamp"
+title: "Hull Tactical: No Peeking at Tomorrow’s Price"
 date: 2026-12-15 11:33:00 +0800
 lang: en
 kind: "Work in progress"
 topic: "Data"
-art: hull
+status: Ongoing
 project: hull-tactical-market-prediction
 project_label: "Hull Tactical"
 next_post: last-minute-fares
-summary: "I can replay a trading day from 2020. With my new paper test, I have to record each forecast before the next price arrives."
+summary: "I can replay a trading day from 2020. Now I’m logging each forecast before the next price comes in."
 published: true
 ---
 

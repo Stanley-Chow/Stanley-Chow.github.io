@@ -1,14 +1,13 @@
 ---
-title: "Would you ask a fourth question?"
+title: "Personality Analytics: Is a Fourth Question Worth It?"
 date: 2026-12-15 11:35:00 +0800
 lang: en
 kind: "Project write-up"
 topic: "Data"
-art: features
 project: behavioral-personality-analytics
 project_label: "Behavioral personality analytics"
 next_post: last-minute-fares
-summary: "I tried 381 combinations of models and inputs. One extra question improved the score by 0.00006. Was it worth asking?"
+summary: "I tested 381 combinations of models and inputs. Asking about friends improved the score by just 0.00006."
 published: true
 ---
 

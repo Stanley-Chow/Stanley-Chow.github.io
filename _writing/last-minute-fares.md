@@ -1,14 +1,15 @@
 ---
-title: "Which fare jumps more?"
+title: "Flight Prices: Who Pays More for Booking Late?"
 date: 2026-12-15 11:38:00 +0800
 lang: en
 kind: "Project write-up"
 topic: "Data"
-art: flight
+header:
+  image: flight-prices-sunset.jpg
 project: flight-price-prediction
 project_label: "Flight prices"
 next_post: tiger-product-codes
-summary: "Economy or Business? I got two different answers from the same fares, just by changing the units."
+summary: "For a last-minute ticket, the answer changes depending on whether you count rupees or percentages."
 published: true
 ---
 
@@ -39,3 +40,5 @@ We trained XGBoost on log prices, so I converted each prediction back to rupees 
 Those two prices are estimates for a fixed mix of listings. Following a single flight and recording its actual price every morning would answer a different question.
 
 The [two rows of fares](https://github.com/Stanley-Chow/flight-price-prediction-and-pricing-analysis/blob/main/results/pricing_premiums.csv) are at the top of the results file. The [notebook](https://github.com/Stanley-Chow/flight-price-prediction-and-pricing-analysis/blob/main/notebooks/flight_price_analysis.ipynb) shows how we drew the curves.
+
+<p class="post-credit">Cover photograph by <a href="https://commons.wikimedia.org/wiki/File:Sunset_from_a_plane_(Unsplash).jpg">Paul-Vincent Roll</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></p>

@@ -8,20 +8,21 @@
   </div>
   {% endif %}
 {% endunless %}
-{% assign odd = include.posts.size | modulo: 2 %}
-<div class="{% if include.compact %}home-writing-grid{% else %}post-list{% endif %}">
+<div class="post-list{% if include.compact %} home-writing-grid{% endif %}">
   {% for entry in include.posts limit:include.limit %}
-  <article class="home-writing-card{% if entry.art %} illustrated-post{% endif %}{% if forloop.first and odd == 1 and include.compact != true %} post-lead{% endif %}" data-topic="{{ entry.topic | escape }}">
-    {% if entry.art %}{% include post-art.html art=entry.art %}{% endif %}
-    <div class="post-blurb">
-      <p class="home-eyebrow">{{ entry.project_label | default: entry.kind | default: 'Blog' | escape }}{% if entry.kind == 'Design sketch · Planned' %} · Planned{% endif %}</p>
-      <h3><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h3>
-      <p>{{ entry.summary | default: entry.excerpt | strip_html | truncate: 180 | escape }}</p>
-      <div class="post-meta">
-        <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: '%-d %B %Y' }}</time>
-        {% unless include.compact %}<span aria-hidden="true">↗</span>{% endunless %}
+    <article class="home-writing-card{% if forloop.first %} post-lead{% elsif forloop.index <= 3 %} post-side{% else %} post-row{% endif %}" data-topic="{{ entry.topic | default: 'Other' | escape }}">
+      {% if forloop.first and entry.header.image %}<img class="post-photo" src="{{ entry.header.image | prepend: '/images/' | relative_url }}" alt="" width="1280" height="852" {% if include.compact %}loading="lazy"{% else %}fetchpriority="high"{% endif %}>{% endif %}
+      <div class="post-blurb">
+        <div class="post-meta">
+          <span>{{ entry.topic | default: entry.kind | escape }}</span>
+          {% if entry.status %}<span>{{ entry.status | escape }}</span>{% endif %}
+          <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: '%-d %B %Y' }}</time>
+        </div>
+        <h3><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h3>
+        <p class="post-summary">{{ entry.summary | default: entry.excerpt | strip_html | truncate: 180 | escape }}</p>
+        {% if forloop.index <= 3 and entry.preview %}{% include post-art.html preview=entry.preview %}{% endif %}
+        {% if forloop.first %}<span class="post-read" aria-hidden="true">Read the story <span>→</span></span>{% endif %}
       </div>
-    </div>
-  </article>
+    </article>
   {% endfor %}
 </div>

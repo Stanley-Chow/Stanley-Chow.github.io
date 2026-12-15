@@ -180,8 +180,8 @@ html[data-theme="dark"] body.portfolio-shell {
 .home-education__copy { flex: 1; min-width: 0; }
 .home-education .home-education__meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 10px; margin-top: 12px; font-size: 13px; color: var(--home-muted); span { white-space: nowrap; } }
 .home-education__gpa { font-variant-numeric: tabular-nums; }
-.home-project-grid, .home-writing-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.home-project-card, .home-writing-card {
+.home-project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.home-project-card {
   display: flex;
   flex-direction: column;
   padding: 24px;
@@ -192,7 +192,7 @@ html[data-theme="dark"] body.portfolio-shell {
   p { font-size: 15px; }
   time { color: var(--home-muted); font-size: 13px; margin-top: auto; }
 }
-.home-project-card, .home-writing-card {
+.home-project-card {
   position: relative;
   &:hover, &:focus-within { border-color: var(--home-accent); }
   h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
@@ -387,8 +387,8 @@ html[data-theme="dark"] body.portfolio-shell {
   .home-hero { gap: 36px; grid-template-columns: minmax(0, 1fr) 240px; }
   .home-hero .home-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 360px; }
   .home-background { gap: 32px; }
-  .home-project-grid, .home-writing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home-project-card:last-child:nth-child(odd), .home-writing-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .home-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-project-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .home-skills { grid-template-columns: minmax(0, 1fr); }
   .home-feature { gap: 24px; padding: 24px; }
 }
@@ -425,8 +425,8 @@ html[data-theme="dark"] body.portfolio-shell {
   .home-desktop-break { display: none; }
 }
 @media (max-width: 640px) {
-  .home-project-grid, .home-writing-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .home-project-card, .home-writing-card { padding: 20px; }
+  .home-project-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .home-project-card { padding: 20px; }
 }
 @media (max-width: 520px) {
   .portfolio-detail__header h1 { font-size: 36px; letter-spacing: -1px; }

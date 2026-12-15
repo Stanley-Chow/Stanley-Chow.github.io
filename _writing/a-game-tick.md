@@ -1,14 +1,13 @@
 ---
-title: "Which way will it walk?"
+title: "Lemmings: Which Way Will It Walk?"
 date: 2026-12-15 11:32:00 +0800
 lang: en
 kind: "Project write-up"
 topic: "Software"
-art: walk
 project: lemmings-game-engine
 project_label: "Lemmings game engine"
 next_post: docuquest-search-test
-summary: "The closest marker is right overhead. The walker ignores it. A few squares on a grid explain why."
+summary: "The closest marker is right overhead. A few squares on a grid explain why the walker ignores it."
 published: true
 ---
 
