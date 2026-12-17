@@ -25,11 +25,11 @@ sections:
 
 <p class="home-eyebrow">Individual project · Python, PyTorch, LightGBM</p>
 
-Which 12 items should each customer see next? I used 31.8 million purchases to build a shortlist of up to 500 products per customer. I combined nine ways of finding candidates, from repeat purchases to similarities in product photos and descriptions.
+An offline recommender that narrows nine retrieval channels to 500 candidates per customer and ranks 12 items. The case study traces why the first ranker favored the tail of the candidate list and how I changed the training examples to match the lists it would score.
 
 <div class="project-evidence" aria-label="Recommendation system results"><div><strong>0.034479</strong><span>MAP@12 on a later, untouched week</span></div><div><strong>1.37 million</strong><span>customers in the prediction run</span></div></div>
 
-I trained LightGBM LambdaRank on 100,000 customer-week queries, using only information available before each prediction cutoff. For inference, I processed customers in batches to keep memory use bounded.
+I chose settings using rolling development data, then ran the frozen model once on a later week. For the final Kaggle submission, I scored 138 customer shards and saved only the top picks instead of materializing every candidate at once.
 
 [Read the project write-up](/blog/hm-recommendation-system-writeup/) [View repository](https://github.com/Stanley-Chow/hm-2stage-recommender)
 {: .project-link }
@@ -41,9 +41,7 @@ I trained LightGBM LambdaRank on 100,000 customer-week queries, using only infor
 
 <p class="home-eyebrow">Individual project · Python, scikit-learn</p>
 
-I used generated behavioral data to test whether a small set of features could predict personality-related outcomes. I kept model selection separate from the final test.
-
-After comparing 381 configurations, a three-feature Gradient Boosting model reached 0.9651 ROC-AUC on the holdout set.
+I evaluated all 127 nonempty feature subsets across three model families on generated data. A three-feature model came within 0.00006 validation ROC-AUC of the best four-feature model and scored 0.9651 on the separate holdout. The experiment is about feature selection, not measuring real personality.
 
 [Read the project write-up](/blog/three-questions/) [View repository](https://github.com/Stanley-Chow/behavioral-personality-analytics)
 {: .project-link }
@@ -77,11 +75,7 @@ The model estimated a last-minute premium of about 157% for Economy and 23% for 
 
 <p class="home-eyebrow">Individual project · C++17, CMake</p>
 
-A document question-answering tool with a C++ search layer. I built the index and retrieval logic, then connected the retrieved passages to a language-model client.
-
-The search tests run without network access or API credentials, so I can check the core behavior independently of the model service.
-
-**Inside the search layer:** an inverted index maps terms to passages, while a custom binary-search-tree multimap manages the index entries. Query groups combine keyword matches before passing the retrieved text to the model.
+A C++ retrieval engine behind a document question-answering tool. I use an inverted index to intersect terms within a search group and combine the matching documents across groups. The write-up follows a real test fixture from the postings to the answer prompt, using a stand-in model so the checks run offline.
 
 [Read the project write-up](/blog/docuquest-search-test/) [View repository](https://github.com/Stanley-Chow/docuquest-agent)
 {: .project-link }
@@ -113,9 +107,7 @@ I wrote the actor classes that decide what each character does on a turn. I also
 
 <p class="home-eyebrow">Ongoing research · HKU Summer Research Fellowship</p>
 
-I study how to recover a source from blurred, noisy temperature measurements. I compare both the recovered values and the shape, and test when a smaller model can speed up the computation.
-
-In the letter-A demonstration, the letter-trained POD model reduced the measured iterative solve from 5.56 seconds to 48 milliseconds. The research page walks through the models and the recovered shapes.
+I use final-time temperature measurements to reconstruct an unknown heat source. The write-up compares the full solver with two reduced bases on the same letter-A observation and explains why source intensity and reconstructed contour need separate error checks.
 
 [Read the project write-up](/blog/finding-a-shape-after-heat-has-spread/) [Watch the demo](/research/parabolic-inverse-source/#heat-source-demo)
 {: .project-link }
@@ -127,7 +119,7 @@ In the letter-A demonstration, the letter-trained POD model reduced the measured
 
 <p class="home-eyebrow">Independent research · 2023</p>
 
-I modeled rail routes with constraints on geometry, curvature, feasibility and construction cost. I used analytical optimization for simpler layouts and Particle Swarm Optimization for routes with several intersections. The work was recognized in the S.-T. Yau High School Science Award.
+I modeled rail routes with curvature, geometric and construction-cost constraints. The write-up derives a simple feasibility check for two adjacent bends and explains how I used analytical optimization for simpler layouts and Particle Swarm Optimization for larger ones. The work was recognized in the S.-T. Yau High School Science Award.
 
 [Read the project write-up](/blog/rounding-a-railway-bend/) [Research overview](/research/urban-rail-optimization/)
 {: .project-link }
@@ -170,23 +162,9 @@ I also [tested the model on 2023 reviews](https://github.com/Stanley-Chow/tiger-
 </figure>
 </div>
 
-The CPU demo trains on synthetic data and serves recommendations through a local API.
+The CPU demo trains on synthetic data to exercise the local serving path. The Amazon Beauty results come from separate benchmark runs; the write-up explains what the comparison can and cannot isolate.
 
 [Read the project write-up](/blog/tiger-product-codes/) [Run the CPU demo](https://github.com/Stanley-Chow/tiger-recommendation#quick-start) [View repository](https://github.com/Stanley-Chow/tiger-recommendation)
-{: .project-link }
-</article>
-
-<article class="project-entry" id="hull-tactical-market-prediction" aria-labelledby="hull-tactical-title" markdown="1">
-### Hull Tactical market prediction
-{: #hull-tactical-title }
-
-<p class="home-eyebrow">Ongoing · Quantitative research · Python</p>
-
-Can 94 market indicators improve a forecast based on prices, volume and dividends alone? I tested this on SPY, a fund that tracks the S&P 500. I used ridge regression to forecast its next-day return above cash, with and without the extra indicators.
-
-I compared the two approaches over 1,489 historical decisions, accounting for trading and borrowing costs. I’m now running a 252-decision paper trading test. I fixed the rules before the first forecast and record each prediction before I know the outcome.
-
-[Read the project write-up](/blog/hull-tactical-paper-test/) [View the Kaggle challenge](https://www.kaggle.com/competitions/hull-tactical-market-prediction) [Kaggle inspiration](https://www.kaggle.com/competitions/hull-tactical-market-prediction/writeups/4th-place-technical-model-no-learning-short-te)
 {: .project-link }
 </article>
 

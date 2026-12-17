@@ -1,5 +1,5 @@
 ---
-title: "Urban Rail Optimization: Will Both Bends Fit?"
+title: "Urban Rail Optimization: Feasibility of Adjacent Curves"
 date: 2026-12-15 11:34:00 +0800
 lang: en
 kind: "Research notes"
@@ -11,11 +11,9 @@ summary: "Two curves can each fit on their own and still run out of room when yo
 published: true
 ---
 
-Draw three stations on a piece of paper. Put one directly above the second and the third off to its right. Connect them with two straight lines.
+The most revealing part of this route is the bit that looks easiest to draw: the straight line between two bends. Each bend borrows length from that same line. If I check the bends one at a time, both can pass even though there isn't enough room to build them together.
 
-Now try to get a train around that corner.
-
-A pencil can turn on the spot. A train needs room to turn, and some of that room comes out of the straight sections on either side. This was the part of my 2023 rail project I found easiest to explain with a drawing.
+I use two right-angle bends below to show exactly where the overlap appears. The numbers are for the geometry example, not a recommendation for a real alignment.
 
 ## A corner uses up two straights
 
@@ -36,10 +34,23 @@ A quarter circle of radius 30 metres starts turning 30 metres before the corner 
 
 Make both radii 50 metres and the two curves meet. At 60 metres the curves would need an extra 20 metres between them. Assuming the approach tracks extend beyond the sketch, either bend alone would fit on that 100-metre section.
 
+## Turn the drawing into a feasibility check
+
+For an ideal circular fillet with radius R and a heading change θ, the tangent point is R × tan(θ/2) away from the corner along each adjoining straight. If two corners share a segment of length L, subtract their two tangent distances from L. A negative remainder means those idealized bends overlap. A real design can require an additional minimum straight length and transition curves; this check models neither.
+
+| Radii at the two right-angle bends | Shared straight left | Result in this sketch |
+| :--- | ---: | :--- |
+| 30 m and 30 m | 40 m | Both fit |
+| 50 m and 50 m | 0 m | Tangent points meet |
+| 60 m and 60 m | −20 m | Infeasible |
+{: .study-table }
+
+That gives the optimizer something concrete to check before it compares costs. It also makes a good test case: a route evaluator that accepts the last row is checking corners in isolation.
+
 ## From a sketch to a route
 
 In the project, I used geometry to work through simple layouts by hand. Once I had several intersections, moving one could change which bends would fit elsewhere. I used particle swarm optimization to search across candidate routes, checking the geometric constraints and comparing construction costs.
 
-I like the 100-metre example because it tells me exactly where to look when a route seems perfectly reasonable on a map. I’d measure the short stretch between the turns.
+Before comparing costs, I’d want the route evaluator to tell me which segment fails and by how much. A route that misses the requirement by 20 metres gives me something to investigate: which tangent points are using that space, and does changing a corner merely move the problem to the next segment?
 
 I’ve put the [research overview and a Hong Kong network map](/research/urban-rail-optimization/) together on the research page.

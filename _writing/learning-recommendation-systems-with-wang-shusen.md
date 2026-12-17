@@ -1,5 +1,5 @@
 ---
-title: "Wang Shusen’s Recommender Systems: Inside the Feed"
+title: "Notes on Wang Shusen: Recommender Systems Lectures"
 date: 2026-10-01
 lang: en
 kind: "Study notes"

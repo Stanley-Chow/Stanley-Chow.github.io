@@ -1,5 +1,5 @@
 ---
-title: "Flight Prices: Who Pays More for Booking Late?"
+title: "Flight Prices: Estimating the Last-Minute Premium by Cabin Class"
 date: 2026-12-15 11:38:00 +0800
 lang: en
 kind: "Project write-up"
@@ -13,9 +13,9 @@ summary: "For a last-minute ticket, the answer changes depending on whether you 
 published: true
 ---
 
-Say you need to book a flight for the day after tomorrow. How much more would you pay than if you’d booked three weeks ago?
+Our Economy fares rose faster in percentage terms, but the extra rupees were larger in Business. I’d have given two different answers to “Which cabin gets more expensive when you book late?” depending on which column I looked at first.
 
-In our flight project, I compared the last-minute premium in Economy and Business. Try switching the chart to rupees and watch which bar is longer.
+The chart switches between those two ways of reading the same modeled comparison. Neither follows an individual flight’s actual price over time.
 
 {% include fare-comparison.html %}
 
@@ -38,6 +38,22 @@ We used a partial dependence plot. Take an Economy listing, keep its airline, ro
 We trained XGBoost on log prices, so I converted each prediction back to rupees before averaging. I then compared days 20–30 with the final three days, separately for each class.
 
 Those two prices are estimates for a fixed mix of listings. Following a single flight and recording its actual price every morning would answer a different question.
+
+## Follow one estimate from model to rupees
+
+For each listing in a cabin class, copy the observed route, airline and other model inputs. Set the days-to-departure input to a value in the early window and predict log fare. Convert that individual prediction back to rupees before averaging. Repeat over the late window using the same reference listings. This order matters: exponentiating the average log prediction would instead summarize the predictions on a geometric scale.
+
+| Cabin | Modeled early fare | Modeled late fare | Increase in rupees | Increase relative to early fare |
+| :--- | ---: | ---: | ---: | ---: |
+| Economy | 5,108 | 13,110 | about 8,002 | about 157% |
+| Business | 51,521 | 63,619 | about 12,099 | about 23% |
+{: .study-table }
+
+The ranking flips because Business starts from a much higher price. The notebook is useful for seeing how the estimates were constructed; the table is not evidence of what would happen if the same passenger delayed a booking.
+
+## What I would test next
+
+Holding the route mix fixed solves one problem, but it doesn't create observations that weren't in the data. If a particular route has plenty of early listings and almost no late ones, the late estimate relies more heavily on the model. I'd first repeat the calculation on routes with enough observations in both windows, then check whether the reversal holds route by route or mostly comes from averaging them. For forecasting new dates I would also use a chronological split; the project's random-row split answers a different question.
 
 The [two rows of fares](https://github.com/Stanley-Chow/flight-price-prediction-and-pricing-analysis/blob/main/results/pricing_premiums.csv) are at the top of the results file. The [notebook](https://github.com/Stanley-Chow/flight-price-prediction-and-pricing-analysis/blob/main/notebooks/flight_price_analysis.ipynb) shows how we drew the curves.
 

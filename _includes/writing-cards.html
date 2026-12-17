@@ -1,6 +1,11 @@
 {% assign writing_lang = page.lang | default: 'en' %}
 {% if writing_lang == 'zh-CN' %}{% assign writing_copy = site.data.home.zh.writing %}{% else %}{% assign writing_copy = site.data.home.en.writing %}{% endif %}
 {% assign writing_entries = site.writing | where: 'published', true | where: 'lang', writing_lang | where_exp: 'entry', 'entry.date <= site.time' | sort: 'date' | reverse %}
+{% if writing_lang == 'en' %}
+{% assign featured = writing_entries | where: 'kind', 'Case study' | sort: 'feature_order' %}
+{% assign rest = writing_entries | where_exp: 'entry', "entry.kind != 'Case study'" %}
+{% assign writing_entries = featured | concat: rest %}
+{% endif %}
 {% if writing_entries.size > 0 %}
 {% include post-list.html posts=writing_entries limit=include.limit compact=include.compact %}
 {% else %}

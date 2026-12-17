@@ -1,103 +1,79 @@
 ---
-title: "HM Recommendations: Find! Then, Rank!"
+title: "H&M Recommendations: Debugging a Ranker That Failed on Its Own Candidate Pool"
 date: 2026-10-14
 lang: en
-kind: "Project write-up"
-summary: "How I turned 31.8 million purchases into a list of 12 items for each customer."
+kind: "Case study"
 topic: "Recommendation"
+feature_order: 1
 project: hm-two-stage-personalized-recommendation-system
 project_label: "H&M recommendations"
 next_post: tiger-product-codes
+summary: "My first ranker scored 0.002167 MAP@12. I traced the failure to how I sampled training negatives, then checked the rebuilt system on an untouched week."
 published: true
 ---
 
-The H&M dataset contains 31.8 million purchase records and more than 100,000 articles. The task sounds simple: choose 12 items that each customer might buy next.
+My first H&M ranker had 500 items to choose from and room to recommend 12. When I checked where those 12 were coming from, **99.98%** of its picks came from positions 201–500 in the original retrieval order. A ranker should sometimes pull an item up from the bottom; doing it almost every time, with **0.002167 MAP@12**, was worth looking into.
 
-What made the project interesting was connecting the pieces. Shopping history, product similarity and recent demand all tell us something different. I needed a way to bring them together, train on examples that reflected how the system would be used, and run the final model for 1.37 million customers.
+I stopped tuning the trees and looked back at the rows I’d given them. I’d built the training examples one way and asked the model to rank a different mix of items at inference.
 
-The finished system has two stages: find a manageable set of candidates, then rank them. This post walks through the choices behind it. The [code and experiment records are on GitHub](https://github.com/Stanley-Chow/hm-2stage-recommender).
+## The handoff between retrieval and ranking
 
-## Two jobs, with different budgets
+The dataset contains 31.8 million purchase events. At any prediction cutoff, nine retrieval channels give me different recommendations: repeat purchases and popularity provide cheap baselines, while collaborative, learned, and content-based channels surface items those baselines miss. I merge the lists, keep each item's source and rank information, and compress the union to at most 500 items per customer. A LightGBM ranker then selects 12.
 
-Retrieval asks which items are worth considering. Ranking asks which of those items should appear first.
+The two stages answer different questions. Retrieval is responsible for getting the next purchase into the candidate set. Ranking decides where to place it once it gets there. A purchase outside the set cannot be recovered by a better ranking objective, and a retrieval channel can add useful candidates without its source flag being a reliable ranking shortcut.
 
-I kept these jobs separate. Retrieval narrows the catalogue to at most 500 items per customer. A LightGBM model then scores those candidates and returns the top 12. That lets the first stage cover several kinds of shopping intent while the second stage spends more effort comparing a smaller set of choices.
+## What goes into one ranking row
 
-<figure class="blog-visual" aria-labelledby="hm-pipeline-caption">
-  <div class="blog-pipeline">
-    <div class="blog-pipeline__step"><span class="blog-pipeline__number">9</span><h4>Retrieval channels</h4><p>Shopping history, demand, learned models, text and images.</p></div>
-    <div class="blog-pipeline__step"><span class="blog-pipeline__number">500</span><h4>Candidates at most</h4><p>Combine the suggestions and keep track of their sources.</p></div>
-    <div class="blog-pipeline__step"><span class="blog-pipeline__number">12</span><h4>Recommendations</h4><p>LightGBM ranks the candidates into a final short list.</p></div>
-  </div>
-  <figcaption id="hm-pipeline-caption">The finished H&M pipeline: broad retrieval first, then a closer comparison of a much smaller set of items.</figcaption>
-</figure>
+For a customer at cutoff t, the input to the ranker is a set of candidate items and pre-cutoff features. The training label answers a different, forward-looking question: did that customer purchase this candidate in the next week? Here is a simplified trace, with invented IDs and no real customer records:
 
-## Give different kinds of evidence room
+| Candidate | Retrieved by | Purchased next week? | Training treatment |
+| :--- | :--- | :--- | :--- |
+| A | Repurchase and ItemCF | Yes | Keep as a positive |
+| B | Text similarity | No observed purchase | Eligible for negative sampling |
+| C | Two-tower retrieval | No observed purchase | Eligible for negative sampling |
+| D | Not in the 500-item pool | Yes | A retrieval miss; unavailable to the ranker |
+{: .study-table }
 
-I used nine retrieval channels. Two look at popularity over the previous seven and fourteen days. Others look for repeat purchases, items often bought by the same shoppers, and products that tend to be bought close together in time.
+For A, I keep both source signals on one row rather than scoring two copies. D is the important boundary: even a perfect model over the candidate pool cannot put it in the top 12. Development Recall@500 was about 0.324 in the recorded candidate experiment. I track that separately from MAP@12 so a ranking improvement does not get mistaken for better coverage.
 
-The learned channels use a two-tower MMoE model and LightGCN. Text and image similarity add another view: an article can be relevant because of what it is or how it looks, even when purchase history is sparse.
+## What the ranker was learning from
 
-After combining the lists, I remove duplicate items but keep a record of where each candidate came from, its score and its position in each source list. If several channels suggest the same item, the ranker can see that agreement.
+For each customer-week, I could replay the 500 candidates using pre-cutoff data and label the candidates purchased in the next week. The early sampler drew unpurchased candidates under rules tied to their retrieval sources. Balancing the number of negatives by source sounded reasonable, but it changed which kinds of candidates appeared as negatives compared with a complete inference list.
 
-I also reserve space for different channels before filling the remaining places. The point is to give complementary suggestions a chance to reach the ranker, rather than let one large list occupy the entire candidate budget.
+One example from the audit: the two-tower MMoE flag was present on about **48%** of the sampled training rows and **65%** of the full candidate pool. That gap alone doesn't prove the flag caused the failure. Together with the concentration of final picks in the retrieval tail, it gave me a reason to look at how often each source and rank band appeared among positives and negatives.
 
-## Train on the choices the model will actually see
+I rebuilt the training lists using the actual historical candidate pools. I kept purchases that retrieval had captured and drew negatives uniformly from the remaining candidates for that customer-week. An unpurchased item may have been relevant; it is a negative for this prediction task, not a statement about what the customer dislikes.
 
-An important part of this project was how I built the training lists.
+The recovery run kept retrieval, the base features, the binary objective and the tree parameters comparable. It reached **0.033679 development MAP@12**. The recovery setup also selected the checkpoint using customer-level MAP@12, so I wouldn't attribute the entire jump to the sampler in isolation. The distribution audit and the change in ranking behavior were what convinced me to keep the new sampling contract.
 
-For each historical customer-week, I reconstruct the same 500-item candidate pool that the system would have produced at that time. I keep the candidates that were purchased in the following week and sample the other candidates uniformly from that pool.
+## What a move from tenth to second is worth
 
-This connects training to the actual ranking task: compare plausible recommendations for the same customer. It also keeps the mix of candidate sources close to the mix the model will encounter when making predictions.
+Say a customer buys one article that week. If the model puts it tenth, that customer's average precision at 12 is 1/10. If the model moves it to second, the score is 1/2. In both cases the same article made it into the top 12; the difference is how far the customer has to scroll. With multiple purchased articles, each hit contributes the precision at the rank where it appears, and the per-customer scores are averaged. That is why I checked the whole recommendation list rather than taking a better score on sampled rows as proof the ranking had improved.
 
-The ranker uses customer, article and customer–article features, together with the retrieval records. I added six direct affinity features to describe how well a particular article fits a customer's past behaviour. I then used LambdaRank, which trains the model to order items within each customer-week list.
+## Improvements I kept, and ones I didn't
 
-## Keep time in the right order
+| Comparison | Development MAP@12 | Decision |
+| :--- | ---: | :--- |
+| Original full-pool ranker | 0.002167 | Investigate sampling and ranking behavior |
+| Recovery configuration | 0.033679 | Keep sampling from historical inference pools |
+| Add direct customer–item affinity features | 0.034375 | Keep |
+| Add broader category-affinity features to that baseline | 0.033909 | Drop |
+| Compare LambdaRank with the binary objective on the same candidate contract | 0.035475 vs 0.034375 | Keep LambdaRank |
+| Final 100k customer-week configuration | 0.035894 | Freeze |
+{: .study-table }
 
-Each training example uses only information available before its prediction cutoff. Purchases in the following week supply the labels, not the input features.
+The feature tests mattered because a feature can influence the model without improving what customers see in the first 12 positions. I also kept text and image retrieval even after dropping the extra text and image features I tried in the ranker. Whether a channel brings useful items into the pool and whether one of its features helps order that pool are separate experiments.
 
-I trained on four rolling weeks, with 25,000 customer-week groups per week. That gives 100,000 training groups; one customer can appear in more than one week.
+## An untouched week and a disk limit
 
-Once the features, training size and model settings were fixed, I evaluated them once on a later week: 9–15 September 2020. I did not use that week to choose features or tune the model. Its MAP@12 was 0.034479.
+I chose features and settings on development data, then ran the frozen configuration once on September 9–15, 2020. The features came from before the cutoff; purchases in the evaluation week only supplied labels. That week scored **0.034479 MAP@12**, 3.94% below the final development score. One week tells me how this configuration held up in one later period. It doesn't establish that the result will hold across seasons.
 
-## Run it one batch at a time
+The final competition run exposed a different bottleneck: the first attempt ran out of disk when it tried to materialize candidates for the entire population. I split the workload into 138 customer shards. Each shard built candidates, computed features, scored them, wrote the top 12, and discarded intermediates. The final batch produced recommendations for **1,371,980 customers**, including a popularity fallback for people without eligible history. Kaggle reported **0.03117 public / 0.03116 private**; those scores are separate from the offline development and frozen-week results.
 
-The final prediction run covered 1,371,980 customers. I split them into 138 batches and ran retrieval, feature construction and ranking for each batch separately.
+If I were starting over, I’d put a simple report next to the training job: for each retrieval source and rank band, how often does it show up in training, in the full candidate lists and in the final 12? That’s the table I wish I’d had before the first model finished.
 
-Only the final top-12 lists needed to stay on disk. The larger candidate tables could be cleared after each batch. This kept the execution bounded without changing the selected ranking model.
+## Where to inspect the implementation
 
-Customers with an eligible shopping history received personalised ranked lists. For the 9,699 customers without one, the system used recent popularity. The final output passed checks for valid article IDs, duplicate items and exactly 12 recommendations per customer.
+Start at the [sampler](https://github.com/Stanley-Chow/hm-2stage-recommender/blob/main/src/recsys/hm/ranking/sampling.py) to see how a candidate is admitted to training, then compare the [recorded ablations](https://github.com/Stanley-Chow/hm-2stage-recommender/blob/main/results/hm/public_summary/ablation_summary.csv) with the [experiment summary](https://github.com/Stanley-Chow/hm-2stage-recommender/blob/main/docs/hm/experiment_summary.md). That reproduces the logic of the comparison without rerunning the full dataset. The repo includes tests and aggregate artifacts; recreating the large run requires the licensed Kaggle data and the recorded compute workflow.
 
-## Results
-
-MAP@12 measures how well the recommended list matches the items a customer later purchases, giving more credit to relevant items near the top. These are the final recorded scores:
-
-| Evaluation | MAP@12 |
-| --- | ---: |
-| Development period | 0.035894 |
-| Held-out later week | 0.034479 |
-| Kaggle public leaderboard | 0.03117 |
-| Kaggle private leaderboard | 0.03116 |
-{: .blog-results-table }
-
-The offline weeks and the Kaggle leaderboard cover different customer groups and periods, so I report their scores separately. The [saved metrics](https://github.com/Stanley-Chow/hm-2stage-recommender/blob/main/results/hm/public_summary/final_metrics.json) and [experiment summary](https://github.com/Stanley-Chow/hm-2stage-recommender/blob/main/docs/hm/FINAL_PROJECT_SUMMARY.md) give the exact settings and results.
-
-<figure class="blog-visual" aria-labelledby="hm-development-caption">
-  <div class="blog-chart">
-    <p class="blog-chart__heading">Selected development checkpoints · MAP@12</p>
-    <ol class="blog-bars">
-      <li><div class="blog-bars__label"><span>Candidate-pool sampling</span><span class="blog-bars__value">0.033679</span></div><div class="blog-bars__track" aria-hidden="true"><span class="blog-bars__fill" style="width: 84.1973752%"></span></div></li>
-      <li><div class="blog-bars__label"><span>Customer–item affinity</span><span class="blog-bars__value">0.034375</span></div><div class="blog-bars__track" aria-hidden="true"><span class="blog-bars__fill" style="width: 85.9364874%"></span></div></li>
-      <li><div class="blog-bars__label"><span>LambdaRank</span><span class="blog-bars__value">0.035475</span></div><div class="blog-bars__track" aria-hidden="true"><span class="blog-bars__fill" style="width: 88.6871217%"></span></div></li>
-      <li><div class="blog-bars__label"><span>Final 100k-group model</span><span class="blog-bars__value">0.035894</span></div><div class="blog-bars__track" aria-hidden="true"><span class="blog-bars__fill" style="width: 89.7350157%"></span></div></li>
-    </ol>
-    <div class="blog-chart__axis" aria-hidden="true"><span>0.00</span><span>0.02</span><span>0.04</span></div>
-  </div>
-  <figcaption id="hm-development-caption">Selected steps in the build, all evaluated on the complete development set. The axis starts at zero. The values come from the <a href="https://github.com/Stanley-Chow/hm-2stage-recommender/blob/main/results/hm/public_summary/ablation_summary.csv">recorded experiments</a>.</figcaption>
-</figure>
-
-## What I took from the project
-
-I spent as much attention on the connections between stages as on the models themselves: which items reach the ranker, how the training lists are sampled, and which information exists at the prediction cutoff. Those choices make the final scores much easier to interpret.
-
-I am now exploring another way to recommend items in my [Amazon Beauty project](/projects/#amazon-beauty-tiger): a small Transformer generates product codes from a customer's history. It is a different approach to the same practical question—how to turn a large catalogue into a useful short list.
+[Code and reproducibility notes](https://github.com/Stanley-Chow/hm-2stage-recommender) · [Experiment summary](https://github.com/Stanley-Chow/hm-2stage-recommender/blob/main/docs/hm/experiment_summary.md)

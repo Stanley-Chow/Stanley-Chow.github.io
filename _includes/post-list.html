@@ -15,13 +15,14 @@
       <div class="post-blurb">
         <div class="post-meta">
           <span>{{ entry.topic | default: entry.kind | escape }}</span>
+          {% if entry.kind == 'Case study' %}<span>Case study</span>{% endif %}
           {% if entry.status %}<span>{{ entry.status | escape }}</span>{% endif %}
           <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: '%-d %B %Y' }}</time>
         </div>
         <h3><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h3>
         <p class="post-summary">{{ entry.summary | default: entry.excerpt | strip_html | truncate: 180 | escape }}</p>
         {% if forloop.index <= 3 and entry.preview %}{% include post-art.html preview=entry.preview %}{% endif %}
-        {% if forloop.first %}<span class="post-read" aria-hidden="true">Read the story <span>→</span></span>{% endif %}
+        {% if forloop.first %}<span class="post-read" aria-hidden="true">Read the write-up <span>→</span></span>{% endif %}
       </div>
     </article>
   {% endfor %}

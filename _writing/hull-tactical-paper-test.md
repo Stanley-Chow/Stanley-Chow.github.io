@@ -9,7 +9,7 @@ project: hull-tactical-market-prediction
 project_label: "Hull Tactical"
 next_post: last-minute-fares
 summary: "I can replay a trading day from 2020. Now I’m logging each forecast before the next price comes in."
-published: true
+published: false
 ---
 
 It’s easy to write “I would have done this on Monday” when it’s already Friday. I wanted a version of my market project where I couldn’t do that.

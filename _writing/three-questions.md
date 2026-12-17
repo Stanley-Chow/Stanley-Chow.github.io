@@ -1,8 +1,8 @@
 ---
-title: "Personality Analytics: Is a Fourth Question Worth It?"
+title: "Personality Analytics: Testing Feature Value on Generated Data"
 date: 2026-12-15 11:35:00 +0800
 lang: en
-kind: "Project write-up"
+kind: "Technical note"
 topic: "Data"
 project: behavioral-personality-analytics
 project_label: "Behavioral personality analytics"
@@ -11,11 +11,7 @@ summary: "I tested 381 combinations of models and inputs. Asking about friends i
 published: true
 ---
 
-Imagine a short questionnaire. It asks how much time you spend alone, how often you go to social events and how often you go outside. There’s room for one more question.
-
-How many close friends do you have?
-
-In my experiment, adding that question gave me the highest score. I left it out.
+The best model in my validation sweep asked how many close friends a person had. Dropping that question cost 0.00006 in validation ROC-AUC, and I chose to drop it. The decision was less about which line of the table came first and more about whether the difference was large enough to collect another input.
 
 ## How close is close enough?
 
@@ -37,6 +33,21 @@ My rule was to keep the smallest set of inputs within 0.002 of the highest valid
 </figure>
 
 The best pair fell short of the cutoff. Three features cleared it. A fourth improved the score by about 0.00006. The three- and four-question models both used gradient boosting. The only extra input was the size of the person’s circle of friends.
+
+## Follow the decision rule
+
+Think of the feature search as producing one row per model family and nonempty subset. The inputs to selection are the subset size and validation ROC-AUC. My comparison can be summarized as:
+
+~~~text
+best validation score = 0.972377
+minimum acceptable    = 0.972377 - 0.002 = 0.970377
+
+best two-feature score   0.969762  below cutoff
+best three-feature score 0.972317  above cutoff
+best four-feature score  0.972377  above cutoff
+~~~
+
+The rule selects three features because that is the smallest qualifying size. A stricter tolerance of 0.00005 would have rejected it, using the rounded scores shown here. So the choice only makes sense alongside the tolerance; the table alone does not tell me what a new question is worth. It does not say that the fourth feature has exactly zero predictive value. The difference is much smaller than my chosen tolerance, and searching 381 configurations makes the winning validation value easy to overinterpret.
 
 ## One last check
 

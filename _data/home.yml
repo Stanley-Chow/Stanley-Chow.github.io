@@ -110,7 +110,7 @@ en:
     archive: All posts
     url: /blog/
     eyebrow: Notes & observations
-    intro: "Project stories and reading notes."
+    intro: "Case studies on what I built, what failed, and how I tested it. Shorter technical and reading notes follow."
     empty_title: Nothing posted yet.
     empty_body: "I’ll share notes from my projects, things I’m reading, and ideas I’m working through here."
     formats_label: Topics for future posts
