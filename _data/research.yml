@@ -2,31 +2,33 @@ current:
   - title: Recovering a hidden heat source
     status: HKU Summer Research Fellowship · 2026
     affiliation: Faculty of Science
-    supervisor: Prof. Zhiwen Zhang
-    summary: "Heat diffusion blurs a source’s shape. I study how to recover useful shape information from temperature measurements, and when a smaller model can make the computation faster. I was selected as one of the best poster presenters for this work."
+    supervisor: Prof. Zhang, Zhiwen
+    summary: "I tried to recover a letter A from a noisy temperature map. A model trained on letters, including A, recovered both legs of the letter. The model trained on circles produced a loop."
     topics: Inverse problems · Scientific computing · POD
     url: /research/parabolic-inverse-source/
     id: heat-source-demo
-    action: Watch the demo & read the research
+    action: Read the overview
+    demo: "#heat-source-demo"
     visual: heat-process
     image_caption: "Source → measured temperature → recovered outline · SRF demo"
   - title: Early stopping and prediction stability
     status: HKU capstone · Completed in 2026
     affiliation: Faculty of Science
-    supervisor: Prof. Lei Yunwen
-    summary: "I compared gradient descent with unnormalized SAM in linear regression. In one experiment, replacing a training example changed SAM’s predictions less. The mean squared change was 6.3% smaller at the same error target."
+    supervisor: Prof. Lei, Yunwen
+    summary: "In one least-squares experiment, unnormalized SAM was 6.3% less sensitive to replacing a training example than gradient descent. Both fits reached the same error target, using 102 and 12 gradient evaluations respectively."
     topics: Least squares · Early stopping · Stability
     url: /research/sharpness-aware-optimization/
     id: sharpness-aware-optimization
-    action: Explore the experiment and results
-    image: /images/research/sam-landscape-comparison.svg
-    image_alt: "Illustrative SGD and SAM solutions on an uneven loss curve: a sharp minimum versus a broad basin, with equal-size parameter neighborhoods."
-    image_caption: "Sharp point, broad basin · Illustrative SGD/SAM comparison"
+    action: Read the capstone results
+    image: /images/research/sam-sensitivity.svg
+    image_fit: contain
+    image_alt: "Sensitivity reduction rises from about zero at 93% signal in the steeper directions to 6.3% at 97%."
+    image_caption: "Least squares with a 3 to 1 curvature ratio and an excess risk cap of 0.00275"
 earlier:
   - title: Urban rail network optimization
     status: Independent research · 2023
-    supervisor: Prof. Zhou Wei
-    summary: "How can a rail route balance geometry, engineering constraints and construction cost? I combined analytical optimization with Particle Swarm Optimization to study feasible routes."
+    supervisor: Prof. Zhou, Wei
+    summary: "When two bends share a short stretch of track, changing one radius limits the other. I used geometry to rule out impossible layouts and particle swarm optimization to search for lower-cost routes."
     topics: Mathematical modeling · Route design
     url: /research/urban-rail-optimization/
     action: Read the project overview
@@ -35,7 +37,7 @@ earlier:
     image_fit: contain
     image_caption: "Hong Kong rail network · Illustrative context · Emphrase, CC0"
   - title: Mapping Galactic hydrogen
-    status: Earlier astronomy work
+    status: Astronomy · Computational modelling
     summary: "I used 21 cm neutral-hydrogen observations and computational models of Galactic rotation to study the large-scale structure of the Milky Way."
     topics: Astronomy · Computational modeling
     url: /research/galactic-hydrogen/

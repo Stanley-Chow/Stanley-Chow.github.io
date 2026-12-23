@@ -1,17 +1,28 @@
 {% include base_path %}
 {% assign nav_copy = site.data.home.en %}
+{% assign page_section = page.url | split: '/' | slice: 1 | first %}
+{% capture nav_items %}
+  {% for link in nav_copy.nav %}
+    {% assign section = link.url | remove: '/' %}
+    {% assign current = nil %}
+    {% if page.url == link.url %}
+      {% assign current = "page" %}
+    {% elsif section != "" and page_section == section %}
+      {% assign current = "location" %}
+    {% endif %}
+    <li{% if current %} class="selected"{% endif %}><a href="{{ link.url | relative_url }}"{% if current %} aria-current="{{ current }}"{% endif %}>{{ link.title | escape }}</a></li>
+  {% endfor %}
+{% endcapture %}
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       <nav class="portfolio-nav" aria-label="{{ nav_copy.ui.primary | escape }}">
         <a class="portfolio-nav__title {% if page.url == '/' or page.url == '/zh/' %}selected{% endif %}" href="{{ nav_copy.nav.first.url | relative_url }}">{{ nav_copy.ui.brand | escape }}</a>
-        <ul class="portfolio-nav__links">
-          {% for link in nav_copy.nav %}<li class="{% if page.url == link.url %}selected{% endif %}"><a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}{% if page.lang == 'zh-CN' and link.title contains 'EN' %} hreflang="en"{% endif %}>{{ link.title | escape }}</a></li>{% endfor %}
-        </ul>
+        <ul class="portfolio-nav__links">{{ nav_items }}</ul>
         <button type="button" id="theme-toggle" class="portfolio-nav__theme" aria-label="{{ nav_copy.ui.theme | escape }}" title="{{ nav_copy.ui.theme | escape }}"><span id="theme-icon" aria-hidden="true">◐</span></button>
         <details class="portfolio-nav__mobile">
           <summary>{{ nav_copy.ui.menu | escape }}</summary>
-          <ul>{% for link in nav_copy.nav %}<li class="{% if page.url == link.url %}selected{% endif %}"><a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}{% if page.lang == 'zh-CN' and link.title contains 'EN' %} hreflang="en"{% endif %}>{{ link.title | escape }}</a></li>{% endfor %}</ul>
+          <ul>{{ nav_items }}</ul>
         </details>
       </nav>
     </div>

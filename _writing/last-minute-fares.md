@@ -11,79 +11,77 @@ header:
 project: flight-price-prediction
 project_label: "Flight prices"
 next_post: hm-recommendation-system-writeup
-summary: "Booking time alone explained just 1.2% of the variation in fares. So why did our model put the last-minute premium for Economy at 157%?"
+summary: "We looked at 300,153 flight listings in India. The biggest percentage rise and the biggest hit to a passenger’s wallet came in different cabins."
 published: true
+jumps:
+  - [calendar, Booking time]
+  - [premium, The premium]
+  - [accuracy, Prediction errors]
 ---
 
-A flight leaves Delhi for Mumbai in two days. How much should a ticket cost? Before quoting a price, I’d want to know whether the seat is in Economy or Business.
+A week before departure, what should a flight from Delhi to Mumbai cost? Even a rough answer ought to start with a question about the seat. Across the six Indian cities our team studied, the median Business fare was ₹53,164. The median Economy fare was ₹5,772.
 
-Our team studied 300,153 domestic flight listings in India. We asked two questions. How well can we price a ticket from its characteristics? And if we keep those characteristics fixed, how does the estimate change as departure draws closer?
+The gap was so wide that I tried running the problem backwards. I hid the cabin labels and gave a logistic regression just the fare and the length of the journey. It picked the right cabin for 59,786 of the 60,031 listings I’d set aside, an accuracy of 99.6%.
 
-## What separates cheap and expensive tickets?
+I wanted to know how much more a passenger could expect to pay for booking late. Our estimates ranged from a 23.5% increase in Business to 156.6% in Economy. The hard part was working out how much of the rise might simply reflect which seats were still on sale.
 
-The [EaseMyTrip data](https://www.kaggle.com/datasets/shubhambathwal/flight-price-prediction) covered six airlines and 30 directional routes between Delhi, Mumbai, Bangalore, Chennai, Kolkata and Hyderabad. The median Business listing cost ₹53,164, more than nine times the Economy median of ₹5,772.
+## What a calendar can tell you
+{: #calendar }
 
-| Observed median | Nonstop | One stop | Two or more |
-| :--- | ---: | ---: | ---: |
-| Economy | ₹3,531 | ₹5,937 | ₹8,012 |
-| Business | ₹27,864 | ₹54,608 | ₹68,743 |
-{: .study-table }
+Our [EaseMyTrip data](https://www.kaggle.com/datasets/shubhambathwal/flight-price-prediction) covered six airlines and 30 routes, counting the two directions separately. I began by setting most of that information aside. How much could I tell about a fare just from the number of days to departure?
 
-Even within Economy, the median one-stop fare was ₹2,406 higher than the nonstop fare. It would be easy to read that as a fee for a connection. The two columns also contain different routes, carriers and journey lengths. A connection can be a clue that we’re comparing different trips.
+I fitted six curves, from a straight line to a sixth-degree polynomial. I split the training data into five parts and took turns leaving one out to see how well each curve predicted the missing fares. The most flexible curve had the smallest average squared error. On the separate test set, it still explained just 1.2% of the variation in prices.
 
-I first fitted a polynomial regression using only days to departure. It explained 1.2% of the variation in held-out fares. A second regression that also knew the route, airline, cabin and duration explained 93.2%. Those four details changed what the model could tell apart. They let it distinguish a short Economy flight from a long Business itinerary even when both left on the same day.
+Every curve had the same handicap. It had to quote the same fare for every flight leaving in a week. Once I added the route, carrier, cabin and journey time, a simpler quadratic model explained 93.2% of the variation. It could give each cabin a different starting price and let the slope of the price curve vary by cabin too.
 
-## When do fares start to rise?
+Even the number of stops, which I left out of that regression, tells you something about the mix of trips.
+
+{% include fare-observed.html %}
+
+At the median, a one-stop Economy ticket cost ₹2,406 more than a nonstop ticket. It would be odd to call that a fee for changing planes. A passenger on a connecting flight might be going farther, between cities with few direct flights.
+
+The same problem crops up when comparing booking dates. We had 4,571 Economy listings 25 days before departure and only 1,661 the day before. Suppose the cheapest seats sold out overnight. The next morning’s median could be higher even if the airline hadn’t changed any of its fares.
 
 {% include flight-curves.html %}
 
-Look at the two-week mark. From 25 days out to 14 days out, the Economy median went from ₹4,979 to ₹9,178. The Business median barely moved, from ₹52,287 to ₹53,164. Its sharpest rise came closer to departure.
+The striking move came a fortnight before departure. With 16 days to go, the median Economy fare was ₹5,772. With 14 days to go it was ₹9,178, a jump of 59%. The Business median was ₹53,164 on both days.
 
-These are snapshots of tickets on offer. If the cheaper nonstop flights sell out, the median can rise even when no individual fare changes. I wanted to see how much of the pattern remained when the mix of flights stayed the same.
+How much of that rise would we still see if we could price the same list of trips every day?
 
-## Estimating the last-minute premium
+## One list of trips, 49 sets of prices
+{: #premium }
 
-For the second experiment, I fitted an XGBoost model to log fares. It used route, airline, cabin, stops, duration, departure and arrival windows, and days to departure.
+I trained an XGBoost model on the route, carrier, cabin, number of stops, journey time, departure and arrival windows, and days left to book. A tree in the model could split Economy and Business tickets into separate groups, then pick a different threshold for each group. I didn’t have to choose a two-week cut-off in advance.
 
-I took each held-out listing and asked the model to price it 49 times, once for every day from 49 days ahead to the day before departure. Only the number of days changed. I converted each prediction back to rupees before taking the average, so an expensive ticket counted at its full rupee value.
+I fitted the model to the logarithm of the fare. On that scale, doubling a ₹5,000 fare is as big a move as doubling a ₹30,000 one. That kept an error of the same proportion on a pricey Business ticket from dominating the fit.
 
-This is a **partial dependence** calculation. Within each group I averaged the daily estimates over two windows, 20–30 days ahead and the final three days. I divided the difference by the early fare to get the percentage premium.
+There’s a catch when converting back to rupees. Imagine two equally likely fares of ₹4,000 and ₹9,000. Their average is ₹6,500. The average of their logarithms converts back to just ₹6,000, the square root of ₹4,000 times ₹9,000. So I treat the figures below as averages of the model’s quotes. They can fall short of what travellers would pay on average.
+
+Take the 41,316 Economy listings in the test set. I asked the model to price every one of them as if departure were 25 days away. I repeated the exercise for each of the other 48 days, changing only the time left to book. That gave me just over two million quotes for Economy alone.
+
+For each day, I converted the individual quotes back to rupees and averaged them. The resulting curve shows what statisticians call *partial dependence*. It holds the mix of trips steady across the whole curve. It also means asking the model to quote fares on days when some of those trips may have been sold out.
+
+I gave each day equal weight. The 11 daily averages from 20 to 30 days out came to ₹5,108.27. The last three averaged ₹13,110.10. Divide the extra ₹8,001.83 by the early fare and the Economy premium comes to 156.6%.
 
 {% include fare-comparison.html %}
 
-### Cabin changes the answer
+For Business the extra cost was about ₹12,100. That would hurt a travel budget more, but on a starting fare of ₹51,521 it was a rise of just 23.5%.
 
-The estimated Economy fare rose from ₹5,108 to ₹13,110. That’s an extra ₹8,002 on a relatively small base. Business added more in cash, ₹12,099, but its starting price was already ₹51,521. For a travel budget, the larger expense was in Business. For someone comparing the increase with the original ticket price, Economy saw the larger jump.
+Switch to routes and the destination matters too. Among the ten routes with the most listings in our test data, the estimated premium was 58.1% from Bangalore to Delhi and 35.3% from Bangalore to Mumbai.
 
-### Direction matters, even between the same cities
+The airline figures are trickier. AirAsia’s 204.2% increase put its late fare at ₹9,267, still well below Air India’s early fare of ₹22,007. Every AirAsia listing was Economy. Air India also sold Business seats. Holding each airline’s mix fixed over time still leaves you comparing two different baskets of tickets.
 
-Among the ten busiest routes in the sample, Bangalore to Delhi had the largest estimated premium at 58.1%. The reverse journey came in at 55.4%. From the same starting city, Bangalore to Mumbai came in at 35.3%. A single national average would hide that spread.
+## The price of a bad guess
+{: #accuracy }
 
-### The airline comparison mixes different products
+For a separate test, our team asked five models to estimate fares directly in rupees. This time we included the flight code. We used 192,097 listings for training, 48,025 for validation and 60,031 for the final comparison, all from the same collection period.
 
-AirAsia had the largest percentage increase, 204.2%. Its modeled late fare of ₹9,267 was still below Air India’s early fare of ₹22,007. Every AirAsia listing in our sample was Economy, while Air India and Vistara supplied all 93,487 Business listings. Each airline’s mix stays fixed over time, but the mix differs across airlines. A direct comparison of airline pricing policies would need the same cabin and route on both sides.
+{% include fare-models.html %}
 
-## How well could we predict a listed fare?
+If I had to cover every rupee of error, I’d pick the random forest. Its average miss was ₹974, about ₹178 less than XGBoost’s. If a few very large misses were especially costly, I’d pick XGBoost. It did best on root mean squared error, which gives those misses more weight.
 
-In a separate team benchmark we predicted fares directly in rupees and included the flight code. We compared five models on the same 60,031 held-out listings from the collection period. The table reports errors in rupees. Lower values are better for both error measures.
+For a passenger looking at a fare today, the harder question is whether to wait. I’d want to follow the same departures over time, record when seats disappeared and test a booking rule on a later set of flights. A rule that saves money on the tickets still available next week can look excellent until you count the passengers who had to find another flight.
 
-| Model | RMSE | MAE | R² |
-| :--- | ---: | ---: | ---: |
-| XGBoost | ₹2,319 | ₹1,152 | 0.9896 |
-| Random forest | ₹2,433 | ₹974 | 0.9885 |
-| Polynomial PCR | ₹4,865 | ₹3,133 | 0.9541 |
-| Polynomial ridge | ₹6,086 | ₹4,176 | 0.9281 |
-| Linear PCR | ₹6,661 | ₹4,544 | 0.9139 |
-{: .study-table }
-
-The choice depends on what a mistake costs. Random forest had the lowest mean absolute error (MAE), so it missed by fewer rupees on average. XGBoost led on root mean squared error (RMSE), which gives more weight to large misses. Both outperformed the two principal component regression (PCR) models, which compressed the inputs before fitting the regression.
-
-## What booking time tells us
-
-Days to departure told us very little about the price of an arbitrary ticket. Once we knew what kind of ticket we were looking at, the model showed a substantial late premium, especially in Economy. To answer whether a particular passenger would save money by buying today, we’d need to follow the same fare over time.
-
-## Data and calculations
-
-I implemented Experiments 1 and 2 and interpreted the pricing results in Experiment 2. The [analysis notebook](https://github.com/Stanley-Chow/flight-price-prediction-and-pricing-analysis/blob/main/notebooks/flight_price_analysis.ipynb) includes the regressions and partial dependence calculations. The [premium estimates](https://github.com/Stanley-Chow/flight-price-prediction-and-pricing-analysis/blob/main/results/pricing_premiums.csv) and [model comparison](https://github.com/Stanley-Chow/flight-price-prediction-and-pricing-analysis/blob/main/results/model_comparison.csv) contain the unrounded figures.
+I ran the first two experiments on cabin classification and booking time. The [notebook](https://github.com/Stanley-Chow/flight-price-prediction-and-pricing-analysis/blob/main/notebooks/flight_price_analysis.ipynb) includes the calculations. The [premium estimates](https://github.com/Stanley-Chow/flight-price-prediction-and-pricing-analysis/blob/main/results/pricing_premiums.csv) and [team benchmark](https://github.com/Stanley-Chow/flight-price-prediction-and-pricing-analysis/blob/main/results/model_comparison.csv) are available as CSV files.
 
 <p class="post-credit">Cover photograph by <a href="https://commons.wikimedia.org/wiki/File:Sunset_from_a_plane_(Unsplash).jpg">Paul-Vincent Roll</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></p>

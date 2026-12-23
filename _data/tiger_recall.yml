@@ -1,0 +1,4 @@
+# Full test set, docs/m4_numeric_tables.md in tiger-recommendation.
+- {label: Popularity, percent: 5.525}
+- {label: 16 choices, percent: 15.585}
+- {label: 32 choices, percent: 17.375}

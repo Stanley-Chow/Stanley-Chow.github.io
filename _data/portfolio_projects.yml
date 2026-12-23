@@ -1,0 +1,78 @@
+- heading: Machine learning
+  anchor: recommendation--machine-learning
+  projects:
+    - title: H&M recommendations
+      id: hm-two-stage-personalized-recommendation-system
+      legacy_anchor: hm-personalized-recommendations
+      visual: hm
+      meta: Python · PyTorch · LightGBM
+      summary: "For the H&M Kaggle competition, I built a recommender from 31.8 million purchases. Nine searches narrow the catalogue to at most 500 items per shopper. A ranker picks the final 12."
+      results:
+        - {value: "0.034479", label: "MAP@12 on a held-out week"}
+        - {value: "1.37 million", label: "shoppers in the final run"}
+      url: /blog/hm-recommendation-system-writeup/
+      action: Read the case study
+      code: hm-2stage-recommender
+    - title: TIGER on Amazon Beauty
+      id: amazon-beauty-tiger
+      legacy_anchor: amazon-beauty-tiger-style-recommendations
+      visual: tiger
+      meta: Python · PyTorch · Ongoing
+      summary: "I trained a model to predict a product code one token at a time. With 32 choices per step, it made more mistakes on the first token but found more of the right products."
+      url: /blog/tiger-product-codes/
+      action: Read the experiment
+      code: tiger-recommendation
+    - title: Flight price prediction
+      id: flight-price-prediction
+      legacy_anchor: flight-prices-and-pricing-patterns
+      visual: flight
+      meta: Python · XGBoost · Team project
+      summary: "I modelled fares for 300,153 listings in India. For the same mix of flights, the estimated last-minute premium was 157% in Economy and 23% in Business."
+      url: /blog/last-minute-fares/
+      action: Explore the fares
+      code: flight-price-prediction-and-pricing-analysis
+    - title: Personality prediction
+      id: behavioral-personality-analytics
+      visual: personality
+      meta: Python · scikit-learn
+      summary: "I tested 127 combinations of features on synthetic data. Time alone, social events and trips outside predicted the introvert or extrovert label with a test ROC-AUC of 0.9651."
+      url: https://github.com/Stanley-Chow/behavioral-personality-analytics
+      action: Code and results
+- heading: Search & software
+  anchor: information-retrieval--software-systems
+  projects:
+    - title: DocuQuest Agent
+      id: docuquest-agent
+      visual: docuquest
+      meta: C++17 · CMake
+      summary: "My C++ search engine decides which files a language model sees. Try searching for two words that appear in different files and see what reaches the prompt."
+      url: /projects/docuquest/
+      action: Try a search
+      code: docuquest-agent
+    - title: Lemmings game engine
+      id: lemmings-game-engine
+      visual: lemmings
+      meta: C++17 · UCLA CS 32
+      summary: "I wrote the C++ game loop and movement rules. Follow a six-square fall tick by tick to see how the order of two checks can save a lemming."
+      url: /projects/lemmings/
+      action: Trace a fall
+- heading: Applied maths
+  anchor: research--mathematical-computing
+  projects:
+    - title: Finding a hidden heat source
+      id: parabolic-inverse-source-reconstruction
+      legacy_anchor: reconstructing-a-hidden-heat-source
+      visual: heat
+      meta: HKU Summer Research Fellowship
+      summary: I used a noisy temperature map to recover the shape of a heat source. The letter A made it easy to see which details survived as I reduced the model from 961 coefficients to 14.
+      url: /blog/finding-a-shape-after-heat-has-spread/
+      action: Read the research brief
+      extra: /research/parabolic-inverse-source/#heat-source-demo
+      extra_label: Watch demo
+    - title: Urban rail network optimization
+      id: urban-rail-network-optimization
+      visual: rail
+      meta: Independent research · Prof. Zhou, Wei
+      summary: Two bends can each fit on a route yet leave too little straight track between them. I worked out when they fit and searched for lower-cost routes under those constraints.
+      url: /research/urban-rail-optimization/
+      action: See the research

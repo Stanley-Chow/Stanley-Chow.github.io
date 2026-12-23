@@ -7,6 +7,11 @@ layout: home
     <p class="home-eyebrow">{{ page.kind | default: 'Blog post' | escape }} · <time datetime="{{ page.date | date_to_xmlschema }}">{% if page.lang == 'zh-CN' %}{{ page.date | date: '%Y 年 %-m 月 %-d 日' }}{% else %}{{ page.date | date: '%-d %B %Y' }}{% endif %}</time></p>
     <h1>{{ page.title | escape }}</h1>
     {% if page.summary %}<p class="home-section-intro">{{ page.summary | escape }}</p>{% endif %}
+    {% if page.jumps %}
+    <nav class="article-jumps" aria-label="In this article">
+      {% for link in page.jumps %}<a href="#{{ link[0] }}">{{ link[1] | escape }}</a>{% endfor %}
+    </nav>
+    {% endif %}
   </header>
   <div class="home-article__body">{{ content }}</div>
   {% include post-footer.html %}

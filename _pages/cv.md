@@ -46,7 +46,7 @@ Visiting study in Mathematics & Computer Science · International Honors Program
 
 **HKU Mathematics Capstone · MATH3999** · Completed in 2026<br>
 Faculty of Science, The University of Hong Kong<br>
-Supervisor: Prof. Lei Yunwen
+Supervisor: Prof. Lei, Yunwen
 
 I compared gradient descent and unnormalized sharpness-aware minimization in least-squares regression. I measured how much replacing one training example changed each model’s predictions when training stopped early. [Capstone results](/research/sharpness-aware-optimization/)
 
@@ -54,7 +54,7 @@ I compared gradient descent and unnormalized sharpness-aware minimization in lea
 
 **Parabolic Inverse Source Reconstruction: From Raw Error to Visible Geometry** · 2026<br>
 Faculty of Science, The University of Hong Kong<br>
-Supervisor: Prof. Zhiwen Zhang
+Supervisor: Prof. Zhang, Zhiwen
 
 Selected as one of the best poster presenters and invited to present at the HKU Science Undergraduate Research Colloquium (Summer 2026).
 
@@ -66,7 +66,7 @@ Selected as one of the best poster presenters and invited to present at the HKU 
 ### Urban Rail Network Optimization
 
 **Independent research** · 2023<br>
-Supervisor: Prof. Zhou Wei
+Supervisor: Prof. Zhou, Wei
 
 I modeled [rail routes](/research/urban-rail-optimization/) under geometric and engineering constraints using analytical optimization and particle swarm optimization. The work received recognition in the S.-T. Yau High School Science Award.
 

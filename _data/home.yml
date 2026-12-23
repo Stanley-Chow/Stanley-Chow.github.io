@@ -20,8 +20,9 @@ en:
     - {title: CV, url: /cv/}
   hero:
     name: Stanley Chow
-    subtitle: Mathematics & Computer Science student at the University of Hong Kong
-    intro: "I’m interested in how search engines and recommender systems decide what to show people. I also enjoy studying optimization, inverse problems and quantitative finance."
+    subtitle: I study maths and computer science at the University of Hong Kong.
+    intro: "I’m interested in numerical analysis, optimization and scientific computing. I spent the summer at HKU working backwards from a blurry temperature map to figure out the shape of the heat source that produced it."
+    career: "I also build recommendation systems and am exploring careers in data science and quantitative finance."
     cv_label: English CV
     cv_url: /files/CV-EN.pdf
     explore: View projects
@@ -31,10 +32,11 @@ en:
     contacts: Contact and profiles
     portrait_alt: Stanley Chow
   feature:
-    eyebrow: Research in motion · HKU Summer Research Fellowship
-    title: Finding a hidden heat source.
-    question: "Heat spreads and blurs a source’s shape. Can we work backwards from the temperature to find where it came from?"
-    explanation: "Watch three models tackle the same problem. A smaller model can finish quickly, but the examples it learns from affect the shape it recovers."
+    eyebrow: HKU Summer Research Fellowship · 2026
+    meta: Faculty of Science · Supervised by Prof. Zhang, Zhiwen
+    title: Finding a hidden heat source
+    question: "I used a letter A as a heat source. Could I cut the number of unknowns from 961 to 14 and still recover the outline of the letter?"
+    explanation: "I was selected as one of the best poster presenters and invited to present at the HKU Science Undergraduate Research Colloquium."
     watch: Watch the 34-second demo
     image_alt: Three models reconstruct a letter-shaped heat source from temperature measurements
     badge: 34 seconds · No audio
@@ -44,19 +46,19 @@ en:
     items:
       - title: Early stopping and prediction stability
         period: "2026"
-        meta: Faculty of Science · Supervisor Prof. Lei Yunwen
-        body: "For my HKU capstone, I studied how replacing one training example changes a prediction. I compared gradient descent with sharpness-aware minimization when both methods stop early."
+        meta: Faculty of Science · Supervised by Prof. Lei, Yunwen
+        body: "For my HKU capstone, I studied how much replacing one training example changes a prediction. The answer depended on which directions in the data carried the signal and when I stopped training."
         link: Read the capstone results
         url: /research/sharpness-aware-optimization/
-      - title: HKU Summer Research Fellowship
+      - title: HKU Summer Research Fellowship (SRF)
         period: "2026"
-        meta: Faculty of Science · Supervisor Prof. Zhiwen Zhang
-        body: "I study how to reconstruct a hidden heat source, how to judge its recovered shape, and when a reduced model can make the computation faster. I was selected as one of the best poster presenters and invited to present at the HKU Science Undergraduate Research Colloquium (Summer 2026)."
-        link: Explore the research
+        meta: Faculty of Science · Supervised by Prof. Zhang, Zhiwen
+        body: "I compared models for reconstructing a heat source from temperature measurements. In the letter A test, a reduced model trained on letters cut the solve time from 5.56 seconds to 48 milliseconds."
+        link: Read the overview and poster
         url: /research/parabolic-inverse-source/
       - title: Urban rail network optimization
         period: "2023"
-        meta: Independent research · Supervisor Prof. Zhou Wei
+        meta: Independent research · Supervised by Prof. Zhou, Wei
         body: "I studied how track curvature and construction costs shape a rail route. This work received recognition in the S.-T. Yau High School Science Award."
         link: Explore the rail project
         url: /research/urban-rail-optimization/
@@ -85,27 +87,12 @@ en:
     all: All projects
     code: Code
     items:
-      - category: Recommendation systems
-        title: H&M recommendations
-        body: "I used 31.8 million purchases to build a shortlist for each customer. A ranking model picks 12 items from up to 500 candidates."
-        fact: 1.37 million customers · 9 retrieval methods
-        tools: Python · PyTorch · LightGBM
-        url: /projects/#hm-two-stage-personalized-recommendation-system
-        repository: https://github.com/Stanley-Chow/hm-2stage-recommender
-      - category: Document search
-        title: DocuQuest Agent
-        body: "I built a C++ search engine that finds relevant passages in a document and passes them to a language model to answer a question."
-        fact: Custom index · Offline search tests
-        tools: C++17 · CMake · LLM APIs
-        url: /projects/#docuquest-agent
-        repository: https://github.com/Stanley-Chow/docuquest-agent
-      - category: Generative recommendation
-        title: TIGER on Amazon Beauty
-        body: "I trained a Transformer to predict the next product someone might review and tested how product codes affect the results."
-        fact: 22,225 test users · CPU demo available
-        tools: Python · PyTorch · HTTP API
-        url: /projects/#amazon-beauty-tiger
-        repository: https://github.com/Stanley-Chow/tiger-recommendation
+      - id: hm-two-stage-personalized-recommendation-system
+        body: "My first ranker picked almost everything from the bottom of the shortlist. I traced the problem to how I sampled the clothes people didn’t buy."
+      - id: docuquest-agent
+        body: "I built a C++ index for a question-answering tool. A three-file test shows exactly which documents make it into the prompt."
+      - id: amazon-beauty-tiger
+        body: "I trained a Transformer to predict the next product in a review history. Then I shuffled the product codes to see what the model had learned."
   writing:
     heading: Blog
     archive: All posts
@@ -129,9 +116,8 @@ en:
       - title: Mathematics & engineering
         body: "C++, MATLAB, numerical optimization, partial differential equations, experiment design, Git, CMake, Jupyter, and LaTeX."
   contact:
-    eyebrow: Let’s connect
-    title: Have an idea worth exploring?
-    body: "I’m looking for opportunities in data science, machine learning engineering, recommendation systems, and quant. I’m also happy to discuss scientific computing and inverse problems."
+    title: Get in touch
+    body: "I’m looking for opportunities in recommendation algorithms, data science and quantitative finance. I’m also happy to talk about my projects or compare notes on numerical methods."
     button: Email me
 zh:
   ui:
@@ -185,7 +171,7 @@ zh:
         body: "我正在探索机器学习训练中的锐度感知优化。课题仍在进行中，暂未发布实验结果。"
       - title: 香港大学暑期研究计划
         period: "2026"
-        meta: 理学院 · 指导老师：Zhiwen Zhang 教授
+        meta: 理学院 · 指导老师：Prof. Zhang, Zhiwen
         body: "我研究如何从温度观测中重建隐藏热源，怎样判断恢复的形状是否可靠，以及降阶模型能在什么情况下加快计算。"
         link: 阅读研究详情（英文）
         url: /research/parabolic-inverse-source/

@@ -156,7 +156,6 @@ html[data-theme="dark"] .home-page#main .post-list .book-feature {--z-teal:#7bdb
   a { font-weight: 600; font-size: 15px; }
   span { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 400; color: var(--home-muted); }
 }
-.home-page#main .portfolio-learning-plan .project-link { margin-top: 16px; font-weight: 600; font-size: 14px; }
 .portfolio-prose #drawing-with-llms { scroll-margin-top: 96px; }
 /* Small, self-contained examples in the articles */
 .home-page#main .experiment, .feature-fit, .product-code, .paper-log, .mug-pair, .rail-sketch {
@@ -213,41 +212,12 @@ html[data-theme="dark"] .home-page#main .post-list .book-feature {--z-teal:#7bdb
   .mug-pair { gap: 10px; font-size: 13px; }
 }
 
-/* Distinguish observed daily medians from the modeled booking windows. */
-.fare-curves>div {display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-.curve {min-width:0;background:var(--home-panel);padding:14px 10px 4px;border-radius:12px;font-size:16px;}
-.curve strong {margin-left:12px;}
-.curve svg {width:100%;display:block;}
-.curve--economy {color:var(--global-link-color);}
-.curve--business {color:#05786a;}
-html[data-theme="dark"] .curve--business {color:#64d7bf;}
-.home-page#main .fare-report {
-  table {margin:0;font-variant-numeric:tabular-nums;font-size:14px;}
-  td,th {text-align:right;padding:11px 7px;white-space:nowrap;}
-  th:first-child {text-align:left;padding-left:0;}
-  tbody th {font-weight:500;}
-  th:last-child,td:last-child {padding-right:0;width:19%;}
-  td:last-child span {font-weight:600;color:var(--global-link-color);}
-  i,b {display:block;height:6px;border-radius:3px;background:var(--global-border-color);}
-  i {margin-top:5px;}
-  b {background:var(--home-accent);}
-  figcaption {border-top:0;margin-top:14px;padding-top:0;}
-}
 .home-page#main .home-article .study-table {margin:24px 0;line-height:1.5;}
 .home-page#main .post-footer a {max-width:48%;text-wrap:pretty;}
 @media(max-width:740px){
-  .home-page#main .fare-report {
-    thead {position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);}
-    tbody,table {display:block;}
-    tr {display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;padding:12px 0;border-top:1px solid var(--global-border-color);}
-    th:first-child {grid-column:1/-1;font-weight:600;}
-    tbody th,tbody td,td:last-child {padding:0;text-align:left;width:auto;border:none;}
-    td:before {display:block;content:attr(data-label);color:var(--home-muted);font-size:12px;}
-  }
   .home-page#main .home-article .study-table th,.home-page#main .home-article .study-table td {font-size:14px;padding:10px 6px;}
   .home-page#main .post-footer a {max-width:100%;}
 }
-@media(max-width:620px){.fare-curves>div {grid-template-columns:1fr;}}
 @media(max-width:480px){
   .home-page#main .home-article .study-table th,.home-page#main .home-article .study-table td {font-size:13px;padding:10px 4px;overflow-wrap:normal;}
 }
@@ -276,3 +246,6 @@ html[data-theme="dark"] .curve--business {color:#64d7bf;}
     .heat-pair {max-width:210px;margin:6px auto;}
   }
 }
+
+@import "portfolio_editorial";
+@import "fare_editorial";

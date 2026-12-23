@@ -1,0 +1,19 @@
+- id: bare
+  title: Six-square drop onto a bare floor
+  steps:
+    - [21, "Marked dead", "Found the floor below and a fall count greater than five."]
+  result: The world records one death. The character is marked for removal during cleanup.
+- id: net
+  title: Six-square drop with a net in the final cell
+  steps:
+    - [21, "Climbing", "Found a net in the current square and reset the fall count to zero."]
+    - [24, "Climbing", "Moved one square up. The space above the net was clear."]
+    - [27, "Walking", "Found no net at the new height and switched back to walking."]
+  result: The net catches the character before the landing check. The change to walking on tick 27 uses the whole turn.
+- id: bounce
+  title: Six-square drop onto a trampoline
+  steps:
+    - ["18 or 19", "Bouncing", "The trampoline detected the lemming and set the bounce height to 6 − 1 = 5."]
+    - ["21, 24, 27, 30, 33", "Bouncing", "Rose one square per active turn, using all five upward moves."]
+    - [36, "Falling", "Stepped sideways into the clear square and reset the fall count."]
+  result: The bounce ends one square below the starting height. The next downward move begins a new fall.

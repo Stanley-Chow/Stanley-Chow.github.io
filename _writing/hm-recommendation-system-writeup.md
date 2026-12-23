@@ -12,72 +12,107 @@ header:
 project: hm-two-stage-personalized-recommendation-system
 project_label: "H&M recommendations"
 next_post: tiger-product-codes
-summary: "How I chose 12 items from a shortlist of 500, and why the training examples mattered more than I expected."
+summary: "My first model picked almost everything from the bottom of the shortlist. To find out why, I went back to the examples I’d left out of training."
 published: true
+jumps:
+  - [retrieval, Retrieval]
+  - [sampling, Sampling]
+  - [ranking, Ranking]
+  - [inference, Memory and storage]
 ---
 
-My first H&M ranker had 500 items to choose from and room to recommend 12. When I checked where those 12 were coming from, [99.98% of its picks](https://github.com/Stanley-Chow/hm-2stage-recommender#ranking-recovery) came from positions 201–500 in the original retrieval order. An occasional surprise made sense. Almost every pick coming from the bottom of the list, with a MAP@12 of 0.002167, called for a closer look.
+A customer buys a white T-shirt. A week later, would you show them another one? It sounds like a poor recommendation until you consider how often people buy a second copy of something that fits.
 
-I stopped tuning the trees and looked back at the rows I’d given them. I’d built the training examples one way and asked the model to rank a different mix of items at inference.
+The [H&M competition](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations) asked for 12 articles each customer might buy in the next seven days. I had two years of sales, nearly 32 million purchases in all. Yet among customers who bought anything, the median was nine purchases. The catalogue held over 105,000 different items.
 
-## The handoff between retrieval and ranking
+That left an awful lot of blanks. For roughly one in every 5,300 possible pairs of customers and articles, I could point to a sale. For the rest, I couldn’t tell whether the shopper had passed over the item or never seen it.
 
-I started with 31.8 million purchases. Nine methods suggest items for each customer. Some look for repeat purchases and bestsellers. Others use similar shopping histories, product descriptions or images. I merge the lists, keep each item's source and rank information, and compress the union to at most 500 items per customer. A LightGBM ranker then selects 12.
+## Getting onto the shortlist
+{: #retrieval }
 
-I use Recall@500 to check whether the shortlist contains what the customer buys next. Mean average precision at 12 (MAP@12) rewards the system for putting those items near the top of the final list.
+Scoring every possible shopper and article would mean about 145 billion pairs. I could afford to ask an expensive question about 500 shirts and trousers per person if I could first decide which 500 deserved the time.
 
-## What goes into one ranking row
+I gave the T-shirt several ways in. A list of past purchases might bring back the same shirt. A search by image might find a similar cut. Customers with similar baskets might suggest a pair of trousers. If several methods picked the same shirt, I kept one copy and recorded who had suggested it and how high it came.
 
-I give each customer and item one row. The features use the shopping history available at the end of the week. To label that row, I look at what the customer bought the following week.
+<figure class="news-figure hm-flow" aria-labelledby="hm-flow-title">
+  <h3 id="hm-flow-title">From the whole shop to one customer’s list</h3>
+  <ol>
+    <li><b>105,542</b>articles in the catalogue</li>
+    <li><b>Up to 500</b>candidates from nine searches</li>
+    <li><b>12</b>picks after ranking</li>
+  </ol>
+  <figcaption>Each search contributes suggestions. After removing duplicates, I pass the shortlist and its clues about each item to a LightGBM ranker.</figcaption>
+</figure>
 
-| Item | How I found it | What happened next |
-| :--- | :--- | :--- |
-| A | Past purchases and similar items | Bought. Keep as a positive. |
-| B | Text similarity | No purchase. Can sample as a negative. |
-| C | Two-tower model | No purchase. Can sample as a negative. |
-| D | Outside the shortlist | Bought, but the ranker never saw it. |
-{: .study-table }
+I kept the searches on a budget. The [initial allocation](https://github.com/Stanley-Chow/hm-2stage-recommender/blob/main/src/recsys/hm/experiments/crossfit_ranking_candidates.py#L53-L78) reserved 300 places for a two-tower model that matched shoppers with clothes, 130 for items often bought together, 40 for repeat purchases and five apiece for the other six searches. Popularity over seven days and over fourteen days counted as separate searches. A burst of interest this weekend can get lost in a longer average.
 
-These are example items. I keep both signals for A on one row. D shows why I measure retrieval separately. No matter how well I rank the shortlist, I can’t recommend D from it. In the development run, about 32.4% of the next purchases made the shortlist.
+When two searches suggest the same shirt, a place opens up. To [fill those places](https://github.com/Stanley-Chow/hm-2stage-recommender/blob/main/src/recsys/hm/retrieval/compression.py#L295-L378) I gave each item a vote of 1/(60 + rank) from each search that found it. That let me combine signals measured in quite different units. Take three searches with five reserved places each. A shirt ranked tenth in two of them gets 2/70. A jacket ranked sixth in the other gets 1/66. Neither has a reserved place, but the two votes put the shirt first in line for a spare one.
 
-## What the ranker was learning from
+I replayed the process one week at a time. Every search and every feature stopped at the cut-off. The next seven days supplied the labels. On the development data, the shortlists captured 32.4% of the next week’s purchases by the Recall@500 measure. That number set a ceiling on the next stage. Even a perfect ranker couldn’t put a missing shirt in the top 12.
 
-For each customer-week, I could replay the 500 candidates using pre-cutoff data and label the candidates purchased in the next week. The early sampler drew unpurchased candidates under rules tied to their retrieval sources. Balancing the number of negatives by source sounded reasonable, but it changed which kinds of candidates appeared as negatives compared with a complete inference list.
+## The strange appeal of the bottom 300
+{: #sampling }
 
-In the audit, I found that candidates from the two-tower model appeared less often in the training sample than in the full pool. I started counting how often each source and rank range appeared among purchases and non-purchases.
+The first time I looked at the final lists, 99.98% of the picks came from positions 201 to 500 in the original order. I wanted a model that could spot promising items buried down the list. I hadn’t expected it to dismiss almost everything near the top.
 
-I rebuilt the training lists using the actual historical candidate pools. I kept purchases that retrieval had captured and drew negatives uniformly from the remaining candidates for that customer-week. An unpurchased item may have been relevant; it is a negative for this prediction task, not a statement about what the customer dislikes.
+The clue was in how I’d made the training data. For each past week I could reconstruct a shortlist, mark the items bought the following week and draw a sample from the hundreds left over. Those unpurchased items gave the model examples of what to pass over.
 
-The rebuilt ranker reached 0.033679 MAP@12 on the development set. I also started choosing the checkpoint by scoring each customer’s full list, so the sampler alone can’t take credit for the entire gain.
+I’d tried to balance that sample across the nine searches. When I checked the rows, items suggested only by the two-tower model were scarce among the misses. Items found by several searches were overrepresented. The ranker knew which searches had picked an item. I’d accidentally given it a good reason to trust the wrong one.
 
-## What a move from tenth to second is worth
+<figure class="news-figure">
+  <h3>How sampling can reverse the order</h3>
+  <p>A worked example with two searches and 100 suggestions apiece</p>
+  <table aria-label="An illustration of uneven negative sampling">
+    <thead><tr><th>Search</th><th>Sales</th><th>Misses kept</th><th>Original rate</th><th>Sample rate</th></tr></thead>
+    <tbody><tr><th>A</th><td>1</td><td>9 of 99</td><td>1%</td><td>10%</td></tr>
+    <tr><th>B</th><td>4</td><td>76 of 96</td><td>4%</td><td>5%</td></tr></tbody>
+  </table>
+  <figcaption>Illustrative counts. Keep every sale but very different fractions of the misses, and the weaker search appears twice as good.</figcaption>
+</figure>
 
-Say a customer buys one article that week. If the model puts it tenth, that customer's average precision at 12 is 1/10. If the model moves it to second, the score is 1/2. In both cases the same article made it into the top 12; the difference is how far the customer has to scroll. With multiple purchased articles, each hit contributes the precision at the rank where it appears, and the per-customer scores are averaged. That is why I checked the whole recommendation list rather than taking a better score on sampled rows as proof the ranking had improved.
+I rewrote the [sampler](https://github.com/Stanley-Chow/hm-2stage-recommender/blob/main/src/recsys/hm/ranking/sampling.py) to keep every captured purchase and draw up to 100 of the remaining items uniformly from each shopper’s historical shortlist. This still raises the proportion of purchases in training. But within a shortlist a miss from one search is just as likely to survive as a miss from another.
 
-## Improvements I kept, and ones I didn't
+I held the candidate lists, features, tree settings and training size fixed. I also chose the stopping point by checking the complete shortlists. The improvement below reflects the sampling and validation changes together.
 
-| Comparison | Dev. MAP@12 | Decision |
-| :--- | ---: | :--- |
-| Original ranker | 0.002167 | Check sampling |
-| Recovery configuration | 0.033679 | Sample from historical shortlists |
-| Add direct customer–item affinity features | 0.034375 | Keep |
-| Add broader category-affinity features to that baseline | 0.033909 | Drop |
-| LambdaRank vs. binary ranking on the same lists | 0.035475 vs 0.034375 | Keep LambdaRank |
-| Final 100k customer-week configuration | 0.035894 | Freeze |
-{: .study-table }
+<figure class="news-figure hm-results">
+  <h3>What changed the first 12 picks</h3>
+  <p>Development MAP@12, higher is better</p>
+  <div class="score-lines">
+    <div><span>First ranker</span><i style="--bar:5.4175%"></i><b>0.002167</b></div>
+    <div><span>Rebuilt sample and validation</span><i style="--bar:84.1975%"></i><b>0.033679</b></div>
+    <div><span>Added customer–item history</span><i style="--bar:85.9375%"></i><b>0.034375</b></div>
+    <div><span>Switched to LambdaRank</span><i style="--bar:88.6875%"></i><b>0.035475</b></div>
+    <div><span>Trained on 100,000 shopper-weeks</span><i style="--bar:89.735%"></i><b>0.035894</b></div>
+  </div>
+  <figcaption>Source · <a href="https://github.com/Stanley-Chow/hm-2stage-recommender/blob/main/results/hm/public_summary/ablation_summary.csv">H&amp;M development runs</a>. Bars start at zero. Each row carries forward the changes above it.</figcaption>
+</figure>
 
-The feature tests mattered because a feature can influence the model without improving what customers see in the first 12 positions. I also kept text and image retrieval even after dropping the extra text and image features I tried in the ranker. Whether a channel brings useful items into the pool and whether one of its features helps order that pool are separate experiments.
+Mean average precision at 12 (MAP@12) rewards a good guess near the top. If the shopper buys only the T-shirt, putting it second earns ½ for that shopper. Tenth earns ⅒. MAP@12 averages the scores across shoppers.
 
-## An untouched week and a disk limit
+## Which changes earned their place?
+{: #ranking }
 
-I chose features and settings on development data, then ran the frozen configuration once on September 9–15, 2020. The features came from before the cutoff; purchases in the evaluation week only supplied labels. That week scored **0.034479 MAP@12**, 3.94% below the final development score. One week tells me how this configuration held up in one later period. It doesn't establish that the result will hold across seasons.
+I first asked the model a question about the exact article. How much of this shopper’s basket had it accounted for in the previous 30 or 90 days? Six [purchase-history features](https://github.com/Stanley-Chow/hm-2stage-recommender/blob/main/src/recsys/hm/ranking/r3_features.py) lifted the development score from 0.033679 to 0.034375. Broadening the idea to whole categories seemed a natural next step. It brought the score down to 0.033909.
 
-On my first attempt to score the whole population, I ran out of disk space while saving the candidate lists. I split the workload into 138 customer shards. Each shard built candidates, computed features, scored them, wrote the top 12, and discarded intermediates. Across those 138 batches, the system recommended 12 items to each of 1,371,980 customers. For 9,699 customers without enough history, I used recent bestsellers. Kaggle reported **0.03117 public / 0.03116 private**; those scores are separate from the offline development and frozen-week results.
+Image and text similarity gave me a second surprise. I used both to find candidates. Adding their similarity scores to the ranker as extra features took the score to 0.033310 in a separate test. A picture that finds a new shirt can be useful even if it tells me very little about where to put that shirt among 499 alternatives. I kept the searches and dropped the extra ranking features.
 
-If I were starting over, I’d log how often each source and rank range appeared in training, in the full shortlists and in the final 12. That’s the table I wish I’d had before the first model finished.
+The next comparison used identical inputs. My binary model treated each row as its own purchase prediction. LambdaRank grouped all the items for one shopper and week together. It learnt from pairs that were in the wrong order, giving more weight to swaps that mattered near the top. That change moved the score to 0.035475. I still selected the model on MAP@12, the measure I actually cared about.
 
-## Code and results
+I also tried a larger training set. With 120,000 shopper-weeks the score was 0.035801, fractionally below 0.035894 with 100,000. I kept the cheaper run. Then I froze the settings and tried them on a week I’d saved for the end, September 9–15, 2020. The score was 0.034479.
 
-Start at the [sampler](https://github.com/Stanley-Chow/hm-2stage-recommender/blob/main/src/recsys/hm/ranking/sampling.py) to see how a candidate is admitted to training, then compare the [recorded ablations](https://github.com/Stanley-Chow/hm-2stage-recommender/blob/main/results/hm/public_summary/ablation_summary.csv) with the [experiment summary](https://github.com/Stanley-Chow/hm-2stage-recommender/blob/main/docs/hm/experiment_summary.md).
+## When the disk filled up
+{: #inference }
+
+For the competition submission I needed a list for each of 1,371,980 customers. At 500 candidates apiece that meant up to 686 million rows, before adding a single column of shopping history. My first attempt filled the Kaggle disk with intermediate files.
+
+I split the customers into 138 batches of at most 10,000. That put a ceiling of five million rows on any one compressed shortlist table. Even then, adding features made each row much wider. Within each batch I used a hash of the customer ID to split scoring into another 16 groups. Splitting by customer kept all of one person’s candidates together, so I could pick their best 12 immediately.
+
+I wrote those 12 IDs per person to compressed Parquet files and discarded the working tables. During [training](https://github.com/Stanley-Chow/hm-2stage-recommender/blob/main/src/recsys/hm/experiments/final_v2_training.py#L388-L429) the expensive moment was different. LightGBM builds its own dataset, so I released the original table once the model had its copy.
+
+The [completed prediction run](https://github.com/Stanley-Chow/hm-2stage-recommender#7-scalable-final-inference) peaked at 18.5 GiB of RAM. I used recent bestsellers for 9,699 customers who needed a fallback. The submission scored 0.03117 on Kaggle’s public leaderboard and 0.03116 on the private one.
+
+If I ran the project again, the first report I’d print would be a count. For each search, how often did its suggestions appear on the shortlist, in the training sample and in the final 12? I’d check those counts before touching the model.
+
+[Explore the code](https://github.com/Stanley-Chow/hm-2stage-recommender) · [Read the sampler](https://github.com/Stanley-Chow/hm-2stage-recommender/blob/main/src/recsys/hm/ranking/sampling.py) · [Inspect the purchase data](https://github.com/Stanley-Chow/hm-2stage-recommender/blob/main/notebooks/hm/01_eda.ipynb)
 
 <p class="post-credit">Cover photograph of <a href="https://commons.wikimedia.org/wiki/File:H_%26_M_-_Store_%2851396227419%29.jpg">H&amp;M in New York</a> by ajay_suresh · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · Cropped for display</p>

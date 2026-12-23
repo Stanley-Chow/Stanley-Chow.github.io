@@ -1,0 +1,27 @@
+<figure class="fare-graphic" aria-labelledby="model-title">
+  <figcaption>
+    <span id="model-title" class="fare-title">How far off was the estimate?</span>
+    Prediction errors in rupees on 60,031 held-out fares. Lower errors are better.
+  </figcaption>
+  <table aria-labelledby="model-title">
+    <thead>
+      <tr>
+        <th scope="col">Model</th>
+        <th scope="col"><abbr title="Mean absolute error">MAE</abbr></th>
+        <th scope="col"><abbr title="Root mean squared error">RMSE</abbr></th>
+        <th scope="col"><abbr title="Share of variation explained">R²</abbr></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Random forest</th><td class="fare-best">974</td><td>2,433</td><td>0.9885</td></tr>
+      <tr><th scope="row">XGBoost</th><td>1,152</td><td class="fare-best">2,319</td><td class="fare-best">0.9896</td></tr>
+      <tr><th scope="row">Polynomial PCR</th><td>3,133</td><td>4,865</td><td>0.9541</td></tr>
+      <tr><th scope="row">Polynomial ridge</th><td>4,176</td><td>6,086</td><td>0.9281</td></tr>
+      <tr><th scope="row">Linear PCR</th><td>4,544</td><td>6,661</td><td>0.9139</td></tr>
+    </tbody>
+  </table>
+  <div class="fare-source">
+    MAE is the mean absolute error. RMSE gives more weight to large misses. R² is the share of variation explained. PCR stands for principal component regression.
+    <br>Source · <a href="https://github.com/Stanley-Chow/flight-price-prediction-and-pricing-analysis/blob/main/results/model_comparison.csv">Team benchmark</a>
+  </div>
+</figure>

@@ -14,6 +14,8 @@ author_profile: false
 - [Home](/)
 - [Blog](/blog/)
 - [Projects](/projects/)
+- [DocuQuest Agent](/projects/docuquest/)
+- [Lemmings game engine](/projects/lemmings/)
 - [Research](/research/)
 - [Heat-source reconstruction: detailed overview](/research/parabolic-inverse-source/)
 - [Early stopping and prediction stability (2026 capstone)](/research/sharpness-aware-optimization/)

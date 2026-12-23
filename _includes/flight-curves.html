@@ -1,15 +1,47 @@
-<figure class="blog-visual fare-curves">
-  <div><div class="curve curve--economy"><strong>Economy</strong>
-      <svg viewBox="0 0 340 182" role="img" aria-label="Economy median fare, ₹4,979 at 25 days, ₹9,178 at 14 days and ₹14,150 one day before departure">
-        <rect x="159.08" width="55.83" y="22" height="124" fill="currentColor" opacity=".10"/><rect x="309.83" width="11.17" y="22" height="124" fill="currentColor" opacity=".10"/><g fill="var(--home-muted)" font-size="12"><path d="M53 146.0H321" stroke="var(--global-border-color)"/><text x="45" y="150.0" text-anchor="end">₹3k</text><path d="M53 115.0H321" stroke="var(--global-border-color)"/><text x="45" y="119.0" text-anchor="end">₹6k</text><path d="M53 84.0H321" stroke="var(--global-border-color)"/><text x="45" y="88.0" text-anchor="end">₹9k</text><path d="M53 53.0H321" stroke="var(--global-border-color)"/><text x="45" y="57.0" text-anchor="end">₹12k</text><path d="M53 22.0H321" stroke="var(--global-border-color)"/><text x="45" y="26.0" text-anchor="end">₹15k</text><text x="53.00" y="166" text-anchor="middle">49</text><text x="103.25" y="166" text-anchor="middle">40</text><text x="159.08" y="166" text-anchor="middle">30</text><text x="214.92" y="166" text-anchor="middle">20</text><text x="248.42" y="166" text-anchor="middle">14</text><text x="287.50" y="166" text-anchor="middle">7</text><text x="321.00" y="166" text-anchor="middle">1</text></g>
-        <polyline stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" points="53.00,130.24 58.58,130.54 64.17,130.52 69.75,130.89 75.33,129.08 80.92,128.72 86.50,129.89 92.08,129.92 97.67,129.53 103.25,130.50 108.83,128.72 114.42,121.63 120.00,124.50 125.58,125.92 131.17,125.55 136.75,128.11 142.33,130.22 147.92,129.53 153.50,127.12 159.08,123.69 164.67,124.67 170.25,125.57 175.83,126.26 181.42,127.12 187.00,125.55 192.58,122.96 198.17,122.35 203.75,123.50 209.33,124.61 214.92,124.43 220.50,124.27 226.08,123.50 231.67,118.54 237.25,117.36 242.83,96.36 248.42,82.16 254.00,81.14 259.58,81.92 265.17,76.41 270.75,62.00 276.33,61.22 281.92,67.43 287.50,67.39 293.08,68.86 298.67,67.02 304.25,64.44 309.83,47.65 315.42,40.48 321.00,30.78"/><circle cx="187.00" cy="125.55" r="3" fill="currentColor"/><circle cx="248.42" cy="82.16" r="3" fill="currentColor"/><circle cx="321.00" cy="30.78" r="3" fill="currentColor"/>
-      </svg>
+{% assign daily = site.data.flight_medians %}
+{% assign start = daily | where: 'days', '25' | first %}
+<figure class="fare-graphic fare-curves" aria-labelledby="median-title">
+  <figcaption>
+    <span id="median-title" class="fare-title">Economy fares climbed sooner</span>
+    Median listed fares, % change from 25 days before departure
+  </figcaption>
+  <div class="fare-chart" role="img" aria-label="From 25 to 14 days before departure, the median Economy fare rose 84% and Business rose 2%. By the day before departure the increases were 184% and 25% respectively.">
+    <div class="fare-plot">
+      {% comment %}The vertical scale runs from -20% to +200%. One horizontal step is one day. The origin is 49 days before departure.{% endcomment %}
+      {% for tick in (0..4) %}
+        {% assign value = tick | times: 50 %}
+        <span class="fare-grid" style="bottom:{{ value | plus: 20 | divided_by: 2.2 | round: 3 }}%"><span>{% if tick > 0 %}+{% endif %}{{ value }}</span></span>
+      {% endfor %}
+      {% assign days = '49,40,30,25,14,7,1' | split: ',' %}
+      {% for day in days %}
+        <span class="fare-day{% if day == '25' %} fare-baseline{% endif %}" style="left:{{ 49 | minus: day | times: 100.0 | divided_by: 48 | round: 4 }}%">{{ day }}</span>
+      {% endfor %}
+      {% assign cabins = 'economy,business' | split: ',' %}
+      {% for cabin in cabins %}
+        {% assign base = start[cabin] | times: 1.0 %}
+        <svg class="fare-line fare-{{ cabin }}" viewBox="0 0 48 220" preserveAspectRatio="none" aria-hidden="true">
+          <polyline fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"
+            points="{% for point in daily %}{% assign index_price = point[cabin] | times: 100.0 | divided_by: base %}{{ 49 | minus: point.days }},{{ 300 | minus: index_price | round: 3 }} {% endfor %}"/>
+        </svg>
+        {% assign final = daily | last %}
+        {% assign change = final[cabin] | times: 100.0 | divided_by: base | minus: 100 %}
+        <span class="fare-direct fare-{{ cabin }}" style="bottom:{{ change | plus: 20 | divided_by: 2.2 | round: 3 }}%">{{ cabin | capitalize }}<br>+{{ change | round }}%</span>
+      {% endfor %}
+      <span class="fare-annotation">Two weeks out<br>Economy +84%</span>
     </div>
-<div class="curve curve--business"><strong>Business</strong>
-      <svg viewBox="0 0 340 182" role="img" aria-label="Business median fare, ₹52,287 at 25 days, ₹53,164 at 14 days and ₹65,445 one day before departure">
-        <rect x="159.08" width="55.83" y="22" height="124" fill="currentColor" opacity=".10"/><rect x="309.83" width="11.17" y="22" height="124" fill="currentColor" opacity=".10"/><g fill="var(--home-muted)" font-size="12"><path d="M53 146.0H321" stroke="var(--global-border-color)"/><text x="45" y="150.0" text-anchor="end">₹48k</text><path d="M53 115.0H321" stroke="var(--global-border-color)"/><text x="45" y="119.0" text-anchor="end">₹53k</text><path d="M53 84.0H321" stroke="var(--global-border-color)"/><text x="45" y="88.0" text-anchor="end">₹58k</text><path d="M53 53.0H321" stroke="var(--global-border-color)"/><text x="45" y="57.0" text-anchor="end">₹63k</text><path d="M53 22.0H321" stroke="var(--global-border-color)"/><text x="45" y="26.0" text-anchor="end">₹68k</text><text x="53.00" y="166" text-anchor="middle">49</text><text x="103.25" y="166" text-anchor="middle">40</text><text x="159.08" y="166" text-anchor="middle">30</text><text x="214.92" y="166" text-anchor="middle">20</text><text x="248.42" y="166" text-anchor="middle">14</text><text x="287.50" y="166" text-anchor="middle">7</text><text x="321.00" y="166" text-anchor="middle">1</text></g>
-        <polyline stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" points="53.00,118.77 58.58,114.06 64.17,114.06 69.75,116.77 75.33,120.11 80.92,118.77 86.50,113.98 92.08,114.06 97.67,114.06 103.25,119.42 108.83,120.11 114.42,113.98 120.00,117.67 125.58,114.06 131.17,114.06 136.75,115.41 142.33,119.42 147.92,119.42 153.50,113.98 159.08,114.06 164.67,114.06 170.25,113.98 175.83,114.06 181.42,119.42 187.00,119.42 192.58,113.70 198.17,117.96 203.75,114.06 209.33,113.98 214.92,114.06 220.50,116.77 226.08,114.06 231.67,111.70 237.25,113.98 242.83,113.98 248.42,113.98 254.00,114.06 259.58,117.96 265.17,114.06 270.75,105.03 276.33,111.00 281.92,108.50 287.50,105.03 293.08,112.09 298.67,104.56 304.25,99.49 309.83,80.75 315.42,75.59 321.00,37.84"/><circle cx="187.00" cy="119.42" r="3" fill="currentColor"/><circle cx="248.42" cy="113.98" r="3" fill="currentColor"/><circle cx="321.00" cy="37.84" r="3" fill="currentColor"/>
-      </svg>
-    </div></div>
-  <figcaption>Figure 1 · Median listed fares in rupees, from 49 days out on the left to one day out on the right. The vertical scales differ by cabin. Shading marks the two booking windows used below.</figcaption>
+    <div class="fare-axis">Days before departure</div>
+  </div>
+  <div class="fare-source">From 25 days out to one day out, Economy rose from ₹4,979 to ₹14,150 and Business from ₹52,287 to ₹65,445.
+    <br>Source · <a href="https://www.kaggle.com/datasets/shubhambathwal/flight-price-prediction">EaseMyTrip listings</a>, grouped by cabin and day</div>
+  <details class="fare-data">
+    <summary>See daily fares in rupees</summary>
+    <table aria-label="Median listed fares in rupees">
+      <thead><tr><th scope="col">Days left</th><th scope="col">Economy</th><th scope="col">Business</th></tr></thead>
+      <tbody>
+        {% for point in daily %}
+          <tr><th scope="row">{{ point.days }}</th><td>{{ point.economy | round }}</td><td>{{ point.business | round }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </details>
 </figure>

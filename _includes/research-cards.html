@@ -1,8 +1,9 @@
-<div class="portfolio-research-grid">
+<div class="works-grid">
   {% for item in include.items %}
-  <a class="portfolio-research-card" href="{{ item.url | relative_url }}"{% if item.id %} id="{{ item.id }}"{% endif %}>
+  <article class="work-item"{% if item.id %} id="{{ item.id }}"{% endif %}>
+    <figure class="research-art">
     {% if item.visual == 'heat-process' %}
-    <div class="portfolio-research-card__visual research-heat-process">
+    <div class="research-art__visual research-heat-process">
       <div class="research-heat-process__step">
         <span>Hidden source</span>
         <div class="research-heat-process__crop research-heat-process__crop--source"><img src="{{ '/assets/media/srf-heat-demo/thumbnail.jpg' | relative_url }}" alt="The original letter-A heat source from the SRF demo." width="1920" height="1080" loading="lazy" decoding="async"></div>
@@ -19,15 +20,19 @@
       </div>
     </div>
     {% elsif item.image %}
-    <div class="portfolio-research-card__visual{% if item.image_fit == 'contain' %} portfolio-research-card__visual--contain{% endif %}"><img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | escape }}" width="800" height="450" loading="lazy" decoding="async"></div>
+    <div class="research-art__visual{% if item.image_fit == 'contain' %} research-art__visual--contain{% endif %}"><img src="{{ item.image | relative_url }}" alt="{{ item.image_alt | escape }}" width="800" height="450" loading="lazy" decoding="async"></div>
     {% endif %}
-    {% if item.image_caption %}<span class="portfolio-research-card__caption">{{ item.image_caption | escape }}</span>{% endif %}
-    <p class="home-eyebrow">{{ item.status | escape }}</p>
-    <h3>{{ item.title | escape }}</h3>
-    {% if item.supervisor %}<p class="project-status">{% if item.affiliation %}{{ item.affiliation | escape }} · {% endif %}Supervisor: {{ item.supervisor | escape }}</p>{% endif %}
-    <p>{{ item.summary | escape }}</p>
-    <p class="portfolio-research-card__topics">{{ item.topics | escape }}</p>
-    <span class="portfolio-research-card__link">{{ item.action | escape }} <span aria-hidden="true">→</span></span>
-  </a>
+    {% if item.image_caption %}<figcaption>{{ item.image_caption | escape }}</figcaption>{% endif %}
+    </figure>
+    <div class="work-text">
+      <h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
+      <p class="work-tools">{{ item.status | escape }}{% if item.supervisor %}<br>{% if item.affiliation %}{{ item.affiliation | escape }} · {% endif %}Supervised by {{ item.supervisor | escape }}{% endif %}</p>
+      <p>{{ item.summary | escape }}</p>
+      <div class="work-actions">
+        <a href="{{ item.url | relative_url }}">{{ item.action | escape }} <span aria-hidden="true">→</span></a>
+        {% if item.demo %}<a href="{{ item.url | relative_url }}{{ item.demo }}">Watch the demo <span aria-hidden="true">→</span></a>{% endif %}
+      </div>
+    </div>
+  </article>
   {% endfor %}
 </div>

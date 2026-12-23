@@ -12,6 +12,7 @@ layout: compress
   </head>
 
   <body{% if page.portfolio_shell %} class="portfolio-shell"{% endif %}>
+    {% if page.portfolio_shell %}<a class="home-skip-link" href="#main">{{ site.data.home.en.ui.skip | escape }}</a>{% endif %}
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}

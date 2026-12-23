@@ -1,0 +1,22 @@
+{% case include.kind %}
+{% when 'hm' %}
+  <img src="/images/hm-store-new-york.jpg" width="1280" height="960" alt="" class="brand-photo--hm">
+{% when 'tiger' %}
+  <figure class="work-recall">
+    <figcaption id="tiger-metric">Recall@100 <span>Amazon Beauty 2014</span></figcaption>
+    {% for row in site.data.tiger_recall %}
+    <div><span>{{ row.label }}</span><i aria-hidden="true" style="--fill: {{ row.percent | times: 5 }}%"></i><span>{{ row.percent }}%</span></div>
+    {% endfor %}
+    <small>22,225 test users · Mean of three runs</small>
+  </figure>
+{% when 'flight' %}
+  <img src="/images/flight-prices-sunset.jpg" width="1280" height="852" alt="" class="flight-photo" loading="lazy">
+{% when 'heat' %}{% include post-art.html preview="heat" %}
+{% when 'rail' %}{% include rail-turns.html %}
+{% when 'personality' %}
+  <img src="/images/personality-cover.jpg" width="1400" height="933" loading="lazy" alt="">
+{% when 'docuquest' %}
+  <img src="/images/docuquest-cover.jpg" width="1500" height="1000" loading="lazy" alt="">
+{% when 'lemmings' %}
+  <img src="/images/lemmings-cover.jpg" width="1983" height="793" loading="lazy" alt="">
+{% endcase %}

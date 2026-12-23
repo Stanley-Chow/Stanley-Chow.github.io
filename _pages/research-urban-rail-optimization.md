@@ -14,7 +14,7 @@ back_url: /research/
 back_label: All research
 ---
 
-<p class="project-status">Independent research · 2023<br>Supervisor: Prof. Zhou Wei</p>
+<p class="project-status">Independent research · 2023<br>Supervisor: Prof. Zhou, Wei</p>
 
 <figure class="research-topic-figure">
   <img src="{{ '/images/research/hong-kong-mtr.svg' | relative_url }}" alt="Hong Kong MTR route map, with colored lines and interchange stations." width="2000" height="1600" loading="lazy">

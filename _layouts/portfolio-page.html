@@ -1,12 +1,15 @@
 ---
 layout: home
 ---
-<article class="portfolio-detail{% if page.detail_type %} portfolio-detail--{{ page.detail_type }}{% endif %}">
+{% assign is_index = false %}
+{% if page.detail_type == 'projects' or page.detail_type == 'research-index' %}{% assign is_index = true %}{% endif %}
+<article class="portfolio-detail{% if is_index %} portfolio-index{% endif %}{% if page.detail_type %} portfolio-detail--{{ page.detail_type }}{% endif %}">
   <header class="portfolio-detail__header">
     {% if page.back_url %}<a class="portfolio-back home-text-link" href="{{ page.back_url | relative_url }}">← {{ page.back_label | default: 'Back' | escape }}</a>{% endif %}
-    <p class="home-eyebrow">{{ page.eyebrow | default: 'Stanley Chow' | escape }}</p>
+    {% unless is_index %}<p class="home-eyebrow">{{ page.eyebrow | default: 'Stanley Chow' | escape }}</p>{% endunless %}
     <h1>{{ page.display_title | default: page.title | escape }}<span class="home-hero__dot">.</span></h1>
     {% if page.intro %}<p class="portfolio-detail__intro">{{ page.intro | escape }}</p>{% endif %}
+    {% if page.detail_art %}<img class="detail-art" width="1983" height="793" alt="{{ page.detail_art_alt | escape }}" src="{{ page.detail_art | relative_url }}">{% endif %}
     {% if page.cv_downloads %}{% include cv-downloads.html %}{% endif %}
     {% if page.sections %}
     <nav class="portfolio-section-nav" aria-label="On this page">
