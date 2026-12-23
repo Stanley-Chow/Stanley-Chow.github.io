@@ -4,7 +4,7 @@
     <h1>{{ copy.hero.name | escape }}<span class="home-hero__dot">.</span></h1>
     <p class="home-hero__subtitle">{{ copy.hero.subtitle | escape }}</p>
     <p class="home-hero__intro">{{ copy.hero.intro | escape }}</p>
-    <p class="home-hero__roles">{{ copy.hero.roles | escape }}</p>
+    {% if copy.hero.roles %}<p class="home-hero__roles">{{ copy.hero.roles | escape }}</p>{% endif %}
     <div class="home-actions">
       <a class="home-button home-button--primary home-cv-download" href="{{ copy.hero.cv_url | relative_url }}" hreflang="{{ page.lang }}">{{ copy.hero.cv_label | escape }} <span aria-hidden="true">↓</span></a>
       <a class="home-button home-cv-download-zh" href="{{ '/files/CV-ZH.pdf' | relative_url }}" hreflang="zh-CN">Chinese CV <span aria-hidden="true">↓</span></a>

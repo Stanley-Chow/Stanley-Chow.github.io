@@ -2,19 +2,21 @@
 layout: portfolio-page
 portfolio_shell: true
 lang: en
-title: Sharpness-aware optimization
+title: Early stopping and prediction stability
 permalink: /research/sharpness-aware-optimization/
-description: "Stanley Chow’s HKU maths capstone compares early stopping in gradient descent and unnormalized SAM. How much can one training example change a prediction?"
+description: "Stanley Chow’s 2026 HKU capstone on early stopping and prediction stability compared gradient descent and unnormalized SAM in least squares."
 author_profile: false
-eyebrow: HKU capstone · MATH3999 · In progress
+eyebrow: HKU capstone · MATH3999 · Completed in 2026
 intro: "Two methods can reach the same solution. If I stop them early, which one is less sensitive to a change in the training data?"
 back_url: /research/
 back_label: All research
 ---
 
+<p class="project-status">HKU Mathematics Capstone · Faculty of Science, The University of Hong Kong · 2026<br>Supervisor: Prof. Lei Yunwen</p>
+
 Suppose I fit a line to a cloud of points. I replace one point with a new one and fit the line again. At a fixed input, how much does my prediction change?
 
-In my maths capstone with Prof. Yunwen Lei, I study this question for least squares. I compare gradient descent with a version of sharpness-aware minimization called unnormalized SAM.
+In my capstone, I explored this question for least squares. I compared gradient descent with a version of sharpness-aware minimization called unnormalized SAM.
 
 ## Why stop early?
 
@@ -39,9 +41,9 @@ I measured how much a prediction changed when I replaced one training example. W
 
 I tuned the step size and stopping time separately for each method, allowing up to 800 gradient calculations each. At the 97% setting, gradient descent used 12 calculations and unnormalized SAM used 102.
 
-## How I measure stability
+## How I measured stability
 
-I fit a model <var>f</var>, replace one observation with an independent draw, then fit a second model <var>g</var> using the same settings. I compare their predictions at the same new input <var>X</var>. The expectation below averages the squared difference over the training data, the replacement and the new input.
+I fitted a model <var>f</var>, replaced one observation with an independent draw, then fitted a second model <var>g</var> using the same settings. I compared their predictions at the same new input <var>X</var>. The expectation below averages the squared difference over the training data, the replacement and the new input.
 
 <div class="sam-equation tex2jax_ignore">
   <math xmlns="http://www.w3.org/1998/Math/MathML" display="block" aria-label="S equals n over four times the expected value of the squared difference between f of X and g of X">
@@ -50,7 +52,7 @@ I fit a model <var>f</var>, replace one observation with an independent draw, th
   </math>
 </div>
 
-Here <var>n</var> is the number of training examples. A smaller <var>S</var> means a more stable prediction. I use the factor <var>n</var>/4 to compare sensitivity with the contribution of prediction variance to the error under half-squared loss.
+Here <var>n</var> is the number of training examples. A smaller <var>S</var> means a more stable prediction. I used the factor <var>n</var>/4 to compare sensitivity with the contribution of prediction variance to the error under half-squared loss.
 
 ## What does sharpness look like?
 

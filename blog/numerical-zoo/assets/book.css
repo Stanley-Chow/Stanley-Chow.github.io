@@ -70,6 +70,11 @@ footer span{margin-right:auto}
 .toc summary::marker,.onpage summary::marker{color:var(--muted);font-size:.85em}
 .toc a:not(.all){display:flex;align-items:baseline;gap:9px;padding:7px;color:var(--sub);border-radius:4px}
 .toc .all{font-weight:600}
+#contentsDialog .toc{display:grid;grid-template-columns:1fr auto;gap:0 16px}
+#contentsDialog .toc>.all{display:flex;align-items:center;justify-content:center;justify-self:start;min-height:42px;padding:8px 13px;margin-bottom:8px;border-radius:9px;background:var(--pale);color:var(--teal)}
+#contentsDialog .toc>.all:hover,#contentsDialog .toc>.all:focus-visible{text-decoration:underline;text-underline-offset:3px}
+#contentsDialog .toc>details{grid-column:1/-1}
+@media(max-width:460px){#contentsDialog .toc{grid-template-columns:1fr}#contentsDialog .toc>.all{justify-self:stretch}}
 .toc span{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;flex:none}
 .toc a[aria-current]{background:var(--pale);color:var(--teal);font-weight:600}
 .local{font-size:14px;line-height:1.45}

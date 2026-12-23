@@ -1,12 +1,15 @@
 ---
-title: "Notes on Wang Shusen: Recommender Systems Lectures"
+title: "Notes on Wang Shusen’s Recommender Systems Lectures"
 date: 2026-10-01
 lang: en
 kind: "Study notes"
-summary: "I took notes in Chinese on how a recommender finds candidates, ranks them and decides what you see."
+summary: "How does a feed go from millions of items to the handful you see? My notes in Chinese follow the process from retrieval to ranking."
 topic: "Recommendation"
 next_post: hm-recommendation-system-writeup
-published: false
+published: true
+feature_order: 6
+preview: notes
+notes_pdf: /files/blog/stanley-chow-recommendation-system-study-notes-zh.pdf
 ---
 
 When learning recommendation systems, it is easy to spend a lot of time on individual models without seeing how they fit together. How do we find promising items in a large catalogue? Which ones should we rank first? And how do we avoid showing someone the same kind of thing over and over?
@@ -27,8 +30,8 @@ I put together my own notes while studying the course. They cover collaborative 
 
 ## Read along
 
-[Read my study notes (Chinese PDF, 55 pages, 64.8 MB)](/files/blog/stanley-chow-recommendation-system-study-notes-zh.pdf)
+[Read my study notes (Chinese PDF, 55 pages, 64.8 MB)]({{ page.notes_pdf | relative_url }})
 
-If you are starting from scratch, I would begin with the course's overview and recommendation-pipeline videos, then move on to retrieval and ranking. Keep the slides open and use my notes as a companion. The teaching and original course materials are Wang Shusen's; this PDF is my personal study summary.
+If you are starting from scratch, I would begin with the course's overview and recommendation-pipeline videos, then move on to retrieval and ranking. Keep the slides open and use my notes as a companion. The lectures and slides are Wang Shusen’s. The PDF is my own summary.
 
-For a practical example from my own work, I also describe my [H&M recommendation system](/projects/#hm-two-stage-personalized-recommendation-system): finding candidates first, then ranking them for each customer.
+For a practical example from my own work, I also describe my [H&M recommendation system](/blog/hm-recommendation-system-writeup/) and how I chose 12 items for each customer.

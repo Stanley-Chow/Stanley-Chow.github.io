@@ -117,7 +117,7 @@ I use final-time temperature measurements to reconstruct an unknown heat source.
 ### Urban rail network optimization
 {: #urban-rail-network-optimization-title }
 
-<p class="home-eyebrow">Independent research · 2023</p>
+<p class="home-eyebrow">Independent research · 2023 · Supervisor: Prof. Zhou Wei</p>
 
 I modeled rail routes with curvature, geometric and construction-cost constraints. I checked whether adjacent curves could fit on a shared stretch of track, then used analytical optimization for simpler layouts and particle swarm optimization for larger ones. The work was recognized in the S.-T. Yau High School Science Award.
 

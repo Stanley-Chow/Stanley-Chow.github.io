@@ -6,10 +6,13 @@ kind: "Case study"
 topic: "Recommendation"
 feature_order: 5
 preview: tiger
+header:
+  image: tiger-amazon-beauty.png
+  alt: "A cartoon tiger looks into an Amazon box filled with skincare products."
 project: amazon-beauty-tiger
 project_label: "Amazon Beauty · TIGER"
-next_post: hm-recommendation-system-writeup
-summary: "With 12,068 products and only 4,096 possible prefixes, some products had to share. I tested what happened when I doubled the choices at each step."
+next_post: learning-recommendation-systems-with-wang-shusen
+summary: "How do you tell 12,068 products apart with just 4,096 prefixes? I tested what happens when you give TIGER more room."
 published: true
 ---
 

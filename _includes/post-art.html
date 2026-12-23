@@ -10,14 +10,6 @@
   <div class="report-art heat-strip" aria-label="Letter A reconstructed using the full model, letter examples and circle examples" role="img">
     {% for label in site.data.heat_brief %}<div><i class="heat-tile heat-tile--{{ label.id }}"></i><span>{{ label.name }}</span></div>{% endfor %}
   </div>
-{% when 'tiger' %}
-  <div class="report-art tiger-art">
-    <span>Recall@100 · Mean of three runs</span>
-    <div><span>16 entries</span><i><b style="width:77.925%"></b></i><span>15.585%</span></div>
-    <div><span>32 entries</span><i><b style="width:86.875%"></b></i><span>17.375%</span></div>
-  </div>
-{% when 'hm' %}
-  <div class="report-art hm-art">
-    <span><b>31.8M</b>purchases</span><i>→</i><span><b>≤ 500</b>candidates</span><i>→</i><span><b>12</b>picks</span>
-  </div>
+{% when 'tiger', 'hm' %}
+  <img class="report-art brand-photo brand-photo--{{ include.preview }}" src="{{ include.image | prepend: '/images/' | relative_url }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async" {% if include.preview == 'hm' %}width="1280" height="960"{% else %}width="1983" height="793"{% endif %}>
 {% endcase %}

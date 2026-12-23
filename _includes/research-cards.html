@@ -24,6 +24,7 @@
     {% if item.image_caption %}<span class="portfolio-research-card__caption">{{ item.image_caption | escape }}</span>{% endif %}
     <p class="home-eyebrow">{{ item.status | escape }}</p>
     <h3>{{ item.title | escape }}</h3>
+    {% if item.supervisor %}<p class="project-status">{% if item.affiliation %}{{ item.affiliation | escape }} · {% endif %}Supervisor: {{ item.supervisor | escape }}</p>{% endif %}
     <p>{{ item.summary | escape }}</p>
     <p class="portfolio-research-card__topics">{{ item.topics | escape }}</p>
     <span class="portfolio-research-card__link">{{ item.action | escape }} <span aria-hidden="true">→</span></span>

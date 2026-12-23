@@ -21,8 +21,7 @@ en:
   hero:
     name: Stanley Chow
     subtitle: Mathematics & Computer Science student at the University of Hong Kong
-    intro: "I build recommender systems and search tools. My research focuses on optimization and inverse problems. I study how a single observation can shift a prediction and how to recover the shape of a heat source from temperature data."
-    roles: "I’m interested in data science and machine learning engineering roles in search and recommendation, as well as quantitative research."
+    intro: "I’m interested in how search engines and recommender systems decide what to show people. I also enjoy studying optimization, inverse problems and quantitative finance."
     cv_label: English CV
     cv_url: /files/CV-EN.pdf
     explore: View projects
@@ -40,14 +39,14 @@ en:
     image_alt: Three models reconstruct a letter-shaped heat source from temperature measurements
     badge: 34 seconds · No audio
   experience:
-    heading: Research & current work
+    heading: Research
     overview: Research overview
     items:
       - title: Early stopping and prediction stability
-        period: In progress
-        meta: HKU capstone · Sharpness-aware optimization
-        body: "Gradient descent and a variant of SAM can reach the same least-squares solution by different paths. I use linear algebra and probability to study how stable their predictions are along the way."
-        link: See the experiment
+        period: "2026"
+        meta: Faculty of Science · Supervisor Prof. Lei Yunwen
+        body: "For my HKU capstone, I studied how replacing one training example changes a prediction. I compared gradient descent with sharpness-aware minimization when both methods stop early."
+        link: Read the capstone results
         url: /research/sharpness-aware-optimization/
       - title: HKU Summer Research Fellowship
         period: "2026"
@@ -57,8 +56,10 @@ en:
         url: /research/parabolic-inverse-source/
       - title: Urban rail network optimization
         period: "2023"
-        meta: Independent research · S.-T. Yau High School Science Award recognition
-        body: "I modeled rail routes under geometric and engineering constraints, combining analytical optimization with Particle Swarm Optimization."
+        meta: Independent research · Supervisor Prof. Zhou Wei
+        body: "I studied how track curvature and construction costs shape a rail route. This work received recognition in the S.-T. Yau High School Science Award."
+        link: Explore the rail project
+        url: /research/urban-rail-optimization/
   education:
     heading: Education
     items:

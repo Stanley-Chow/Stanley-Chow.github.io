@@ -1,7 +1,7 @@
 <div class="post-list{% if include.compact %} home-writing-grid{% endif %}">
   {% for entry in include.posts limit:include.limit %}
-    <article class="home-writing-card{% if entry.preview == 'zoo' %} book-feature{% endif %}">
-      {% if entry.preview %}{% include post-art.html preview=entry.preview %}{% endif %}
+    <article class="home-writing-card{% if entry.preview == 'zoo' %} book-feature{% elsif entry.preview == 'notes' %} notes-feature{% endif %}">
+      {% if entry.preview %}{% include post-art.html preview=entry.preview image=entry.header.image alt=entry.header.alt %}{% endif %}
       <div class="post-blurb">
         <div class="post-meta">
           <span>{{ entry.kind | default: entry.topic | escape }}</span>
@@ -18,6 +18,12 @@
         </div>
         {% endif %}
       </div>
+      {% if entry.preview == 'notes' %}
+      <a class="notes-download" href="{{ entry.notes_pdf | relative_url }}" download>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+        <span>Chinese PDF <small>55 pages · 64.8 MB</small></span>
+      </a>
+      {% endif %}
     </article>
   {% endfor %}
 </div>

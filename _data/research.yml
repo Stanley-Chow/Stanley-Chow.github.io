@@ -1,6 +1,8 @@
 current:
   - title: Recovering a hidden heat source
     status: HKU Summer Research Fellowship · 2026
+    affiliation: Faculty of Science
+    supervisor: Prof. Zhiwen Zhang
     summary: "Heat diffusion blurs a source’s shape. I study how to recover useful shape information from temperature measurements, and when a smaller model can make the computation faster. I was selected as one of the best poster presenters for this work."
     topics: Inverse problems · Scientific computing · POD
     url: /research/parabolic-inverse-source/
@@ -8,9 +10,11 @@ current:
     action: Watch the demo & read the research
     visual: heat-process
     image_caption: "Source → measured temperature → recovered outline · SRF demo"
-  - title: Sharpness-aware optimization
-    status: HKU capstone · In progress
-    summary: "I study how the curvature of the loss affects learning in linear regression. In one experiment, unnormalized SAM was 6.3% less sensitive than gradient descent to replacing one observation. Both methods met the same accuracy target."
+  - title: Early stopping and prediction stability
+    status: HKU capstone · Completed in 2026
+    affiliation: Faculty of Science
+    supervisor: Prof. Lei Yunwen
+    summary: "I compared gradient descent with unnormalized SAM in linear regression. In one experiment, replacing a training example changed SAM’s predictions less. The mean squared change was 6.3% smaller at the same error target."
     topics: Least squares · Early stopping · Stability
     url: /research/sharpness-aware-optimization/
     id: sharpness-aware-optimization
@@ -21,6 +25,7 @@ current:
 earlier:
   - title: Urban rail network optimization
     status: Independent research · 2023
+    supervisor: Prof. Zhou Wei
     summary: "How can a rail route balance geometry, engineering constraints and construction cost? I combined analytical optimization with Particle Swarm Optimization to study feasible routes."
     topics: Mathematical modeling · Route design
     url: /research/urban-rail-optimization/

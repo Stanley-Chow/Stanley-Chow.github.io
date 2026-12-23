@@ -42,15 +42,18 @@ Visiting study in Mathematics & Computer Science · International Honors Program
 
 ## Research Experience
 
-### Sharpness-aware optimization
+### Early stopping and prediction stability
 
-**Current capstone · In progress**
+**HKU Mathematics Capstone · MATH3999** · Completed in 2026<br>
+Faculty of Science, The University of Hong Kong<br>
+Supervisor: Prof. Lei Yunwen
 
-I study how much a model’s predictions change when I replace one training example. I compare sharpness-aware minimization with gradient descent in linear models and small neural networks. [Capstone overview](/research/sharpness-aware-optimization/)
+I compared gradient descent and unnormalized sharpness-aware minimization in least-squares regression. I measured how much replacing one training example changed each model’s predictions when training stopped early. [Capstone results](/research/sharpness-aware-optimization/)
 
 ### HKU Summer Research Fellowship
 
 **Parabolic Inverse Source Reconstruction: From Raw Error to Visible Geometry** · 2026<br>
+Faculty of Science, The University of Hong Kong<br>
 Supervisor: Prof. Zhiwen Zhang
 
 Selected as one of the best poster presenters and invited to present at the HKU Science Undergraduate Research Colloquium (Summer 2026).
@@ -59,11 +62,13 @@ Selected as one of the best poster presenters and invited to present at the HKU 
 - Compare recovered source values and shapes, and test reduced models that speed up repeated reconstruction.
 
 [Research overview]({{ '/research/parabolic-inverse-source/' | relative_url }}) · [Poster]({{ '/files/research/srf/Stanley_Chow_SRF_A11_Poster.pdf' | relative_url }})
+
 ### Urban Rail Network Optimization
 
-**Independent research** · 2023
+**Independent research** · 2023<br>
+Supervisor: Prof. Zhou Wei
 
-Modeled rail alignment under geometric and engineering constraints using analytical optimization and Particle Swarm Optimization; recognized in the S.-T. Yau High School Science Award.
+I modeled [rail routes](/research/urban-rail-optimization/) under geometric and engineering constraints using analytical optimization and particle swarm optimization. The work received recognition in the S.-T. Yau High School Science Award.
 
 ## Selected Projects
 

@@ -6,6 +6,9 @@ kind: "Case study"
 topic: "Recommendation"
 feature_order: 4
 preview: hm
+header:
+  image: hm-store-new-york.jpg
+  alt: "Red H&M signs on the corner of a New York storefront."
 project: hm-two-stage-personalized-recommendation-system
 project_label: "H&M recommendations"
 next_post: tiger-product-codes
@@ -76,3 +79,5 @@ If I were starting over, I’d log how often each source and rank range appeared
 ## Code and results
 
 Start at the [sampler](https://github.com/Stanley-Chow/hm-2stage-recommender/blob/main/src/recsys/hm/ranking/sampling.py) to see how a candidate is admitted to training, then compare the [recorded ablations](https://github.com/Stanley-Chow/hm-2stage-recommender/blob/main/results/hm/public_summary/ablation_summary.csv) with the [experiment summary](https://github.com/Stanley-Chow/hm-2stage-recommender/blob/main/docs/hm/experiment_summary.md).
+
+<p class="post-credit">Cover photograph of <a href="https://commons.wikimedia.org/wiki/File:H_%26_M_-_Store_%2851396227419%29.jpg">H&amp;M in New York</a> by ajay_suresh · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> · Cropped for display</p>

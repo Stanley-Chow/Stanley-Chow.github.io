@@ -12,7 +12,7 @@
   .post-meta {display:flex;flex-wrap:wrap;gap:3px 12px;font-size:13px;align-items:baseline;color:var(--home-muted);line-height:1.4;}
   .post-meta span {color:var(--global-link-color);font-weight:600;}
   .post-meta time::before {content:"·";margin-right:12px;}
-  h3 {font-size:clamp(21px,2.1vw,25px);margin:9px 0;line-height:1.22;letter-spacing:-.55px;text-wrap:pretty;}
+  h3 {font-size:clamp(21px,2.1vw,23px);margin:9px 0;line-height:1.22;letter-spacing:-.5px;text-wrap:balance;}
   h3 a {color:inherit;}
   .post-summary {font-size:16px;color:var(--home-muted);line-height:1.55;margin:0;}
   article:not(.book-feature) {
@@ -20,6 +20,14 @@
     &:hover h3 a,h3 a:focus-visible {color:var(--global-link-color);text-decoration:none;}
     h3 a:focus-visible {outline:none;}
     h3 a:focus-visible::after {outline:3px solid var(--home-accent);outline-offset:6px;border-radius:14px;}
+  }
+  .notes-feature {
+    grid-column:1/-1;display:flex;align-items:center;gap:20px 32px;padding:clamp(20px,3vw,32px);
+    border-radius:16px;background:var(--home-tint);
+    .post-blurb {flex:1;}
+    .notes-download {display:flex;align-items:center;gap:12px;position:relative;z-index:2;padding:12px 16px;border-radius:10px;
+      background:var(--home-panel);color:var(--global-link-color);font-size:15px;font-weight:600;line-height:1.45;}
+    small {display:block;font-size:13px;font-weight:400;color:var(--home-muted);}
   }
   .book-feature {
     --z-teal:#006a61;--z-ink:#152f36;--z-paper:#f5f6ef;--exact:#b3472a;
@@ -40,16 +48,9 @@
 }
 html[data-theme="dark"] .home-page#main .post-list .book-feature {--z-teal:#7bdbcb;--z-ink:#e8f2e9;--z-paper:#172f32;--exact:#ffab85;}
 .report-art {display:flex;width:100%;height:clamp(154px,17vw,202px);border-radius:14px;align-items:center;justify-content:center;margin:0 0 18px;background:var(--home-panel);overflow:hidden;}
+.report-art.brand-photo {display:block;aspect-ratio:5/2;height:auto;object-fit:cover;}
+.brand-photo--hm {object-position:50% 91%;}
 .flight-photo {object-fit:cover;object-position:50% 54%;}
-.hm-art {gap:5%;color:var(--global-link-color);background:var(--home-tint);text-align:center;font-size:14px;}
-.hm-art b {display:block;letter-spacing:-1px;font-size:clamp(24px,2.7vw,35px);font-weight:650;line-height:1.2;}
-.hm-art i {font-size:22px;font-style:normal;}
-.tiger-art {display:grid;align-content:center;grid-template-columns:1fr;gap:10px;font-size:14px;padding:0 8%;font-variant-numeric:tabular-nums;}
-.tiger-art > span {color:var(--home-muted);font-size:13px;}
-.tiger-art div {display:grid;align-items:center;grid-template-columns:72px 1fr auto;gap:12px;}
-.tiger-art i,.tiger-art b {display:block;height:12px;border-radius:3px;background:var(--global-border-color);}
-.tiger-art b {background:var(--home-accent);}
-.tiger-art div:first-of-type b {background:#7a94bd;}
 .heat-strip {gap:6%;font-size:13px;text-align:center;color:var(--home-muted);}
 .heat-strip > div {width:22%;max-width:112px;}
 .heat-tile {
@@ -84,9 +85,6 @@ html[data-theme="dark"] .home-page#main .post-list .book-feature {--z-teal:#7bdb
     .book-feature .book-links {gap:12px;}
     .book-feature .book-links a:last-child span {display:none;}
   }
-  .hm-art {gap:3%;font-size:13px;}
-  .hm-art b {font-size:24px;}
-  .tiger-art {padding:0 5%;font-size:13px;}
   .heat-cards {gap:10px;}
   .heat-cards>div {padding:10px;}
 }
@@ -94,6 +92,7 @@ html[data-theme="dark"] .home-page#main .post-list .book-feature {--z-teal:#7bdb
   .home-page#main .home-writing-header {display:block;padding-top:26px;h1{margin-bottom:6px;}}
   .home-page#main .post-archive {margin-top:20px;}
   .home-page#main .post-list {grid-template-columns:1fr;
+    .notes-feature {flex-direction:column;align-items:stretch;}
     .book-feature {grid-template-columns:1fr;padding:20px;gap:16px;}
     .book-feature .book-subject {font-size:18px;}
     .book-feature .book-links {font-size:14px;margin-top:16px;gap:10px 16px;}
@@ -112,9 +111,6 @@ html[data-theme="dark"] .home-page#main .post-list .book-feature {--z-teal:#7bdb
   .home-page#main .post-list .book-feature {padding:17px;}
   .home-page#main .post-list .book-feature .book-links {gap:8px;font-size:13px;}
   .home-page#main .post-list .book-feature .book-links a:first-child {padding:7px 9px;}
-  .hm-art {font-size:12px;}
-  .hm-art b {font-size:21px;}
-  .tiger-art div {gap:5px;}
 }
 .experiment-head [role=group] {
   display: flex;

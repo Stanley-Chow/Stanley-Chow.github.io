@@ -4,7 +4,7 @@ portfolio_shell: true
 permalink: /
 lang: en
 title: "Stanley Chow"
-description: "Stanley Chow studies Mathematics and Computer Science at HKU. He builds recommender systems and search tools and studies stability in optimization and inverse problems."
+description: "Stanley Chow studies Mathematics and Computer Science at HKU. His interests include search, recommender systems, optimization, inverse problems and quantitative finance."
 author_profile: false
 redirect_from:
   - /about/

@@ -44,7 +44,7 @@ The public site is English-only. The Chinese homepage and writing page are retai
 
 For replications, include the original paper citation, reproduction setup, code link, results, and discrepancies. Keep conclusions clearly separate from the paper's claims.
 
-The public collection features Numerical Zoo, the flight price report, the HKU SRF research brief and the two recommendation case studies. Retired articles remain unpublished in the writing collection. Their previous URLs redirect to the relevant project, research or blog index. The separate Chinese recommender study PDF is unchanged.
+The public collection features Numerical Zoo, the flight price report, the HKU SRF research brief and two recommendation case studies, followed by the Chinese study notes on Wang Shusen’s lectures. Retired articles remain unpublished in the writing collection. Their previous URLs redirect to the relevant project, research or blog index.
 
 The Numerical Zoo landing page lives in _writing/numerical-zoo.html and uses the standalone book layout. Its 23 HTML chapters, display assets, bundled KaTeX license and 153-page PDF live under blog/numerical-zoo/. Keep the handwritten scans, author’s editorial files and source archives out of the site. The orbit preview shows 32 forward Euler steps of length 0.2 starting at (1, 0) with velocity derivative −x.
 
@@ -52,7 +52,7 @@ The flight report uses daily median fares grouped by cabin and days left from th
 
 ## Research and project pages
 
-`/research/` is a card index driven by `_data/research.yml`. Each topic links to a separate overview under `/research/`; the heat-source video and technical materials live on `/research/parabolic-inverse-source/`. New demo links point directly there. The old `/research/#heat-source-demo` anchor still finds the corresponding card. Capstone work is labelled in progress, and earlier topics retain only documented facts.
+`/research/` is a card index driven by `_data/research.yml`. Each topic links to a separate overview under `/research/`; the heat-source video and technical materials live on `/research/parabolic-inverse-source/`. New demo links point directly there. The old `/research/#heat-source-demo` anchor still finds the corresponding card. The 2026 capstone and the SRF project list their faculty and supervisors. The urban rail overview also credits its supervisor.
 
 Project cards present the problem, approach and results without disclosure widgets or evaluation bullet lists. Grid rows stretch cards to equal heights and keep repository links at the bottom. Ongoing projects groups the Amazon Beauty/TIGER working research prototype with the separate Drawing with LLMs planned exploration; their stages remain explicit. The old `planned-learning` anchor is preserved. A short future-work note identifies the Hull Tactical replication as planned, not started. Do not add these projects to the CV without a new request. Drawing copy describes a proposed text-to-SVG method and explicitly says it is not yet implemented. The supplied pipeline comes from paid tutoring materials; language-model-assisted prompting/checking is a proposed extension, not an implemented feature. Do not publish the tutoring notebook, lesson files or sample outputs, or claim original authorship, results or a competition win.
 
