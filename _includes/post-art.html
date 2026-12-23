@@ -1,14 +1,23 @@
-{% comment %}Working examples from the articles. Keep essential information in each article, too.{% endcomment %}
 {% case include.preview %}
-{% when 'tiger' %}
-  <div class="post-sample post-sample--tiger">
-    <span>Recall@100 · Average of 3 runs</span>
-    <div><span>16 choices</span><i aria-hidden="true"><span style="width:77.925%"></span></i><span>15.585%</span></div>
-    <div><span>32 choices</span><i aria-hidden="true"><span style="width:86.875%"></span></i><span>17.375%</span></div>
+{% when 'zoo' %}
+  <a class="book-plot" href="{{ '/blog/numerical-zoo/systems.html#experiment' | relative_url }}" aria-label="Try the orbit experiment in Chapter 18">
+    {% include numerical-orbit.svg %}
+    <span>Ch. 18 &nbsp;·&nbsp; Try the orbit experiment ↗</span>
+  </a>
+{% when 'flight' %}
+  <img class="report-art flight-photo" src="{{ '/images/flight-prices-sunset.jpg' | relative_url }}" alt="" width="1280" height="852">
+{% when 'heat' %}
+  <div class="report-art heat-strip" aria-label="Letter A reconstructed using the full model, letter examples and circle examples" role="img">
+    {% for label in site.data.heat_brief %}<div><i class="heat-tile heat-tile--{{ label.id }}"></i><span>{{ label.name }}</span></div>{% endfor %}
   </div>
-{% when 'search' %}
-  <div class="post-sample post-sample--search">
-    <div><span>“amber charts”</span><span>archive.txt</span></div>
-    <div><span>“amber beacon”</span><span>no match</span></div>
+{% when 'tiger' %}
+  <div class="report-art tiger-art">
+    <span>Recall@100 · Mean of three runs</span>
+    <div><span>16 entries</span><i><b style="width:77.925%"></b></i><span>15.585%</span></div>
+    <div><span>32 entries</span><i><b style="width:86.875%"></b></i><span>17.375%</span></div>
+  </div>
+{% when 'hm' %}
+  <div class="report-art hm-art">
+    <span><b>31.8M</b>purchases</span><i>→</i><span><b>≤ 500</b>candidates</span><i>→</i><span><b>12</b>picks</span>
   </div>
 {% endcase %}

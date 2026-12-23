@@ -8,7 +8,7 @@ project: urban-rail-network-optimization
 project_label: "Urban rail optimization"
 next_post: finding-a-shape-after-heat-has-spread
 summary: "Two curves can each fit on their own and still run out of room when you put them together."
-published: true
+published: false
 ---
 
 The most revealing part of this route is the bit that looks easiest to draw: the straight line between two bends. Each bend borrows length from that same line. If I check the bends one at a time, both can pass even though there isn't enough room to build them together.

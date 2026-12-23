@@ -8,7 +8,7 @@ project: lemmings-game-engine
 project_label: "Lemmings game engine"
 next_post: docuquest-search-test
 summary: "The closest marker is right overhead. A few squares on a grid explain why the walker ignores it."
-published: true
+published: false
 ---
 
 A walker is standing on a flat stretch of ground, facing right. There’s a marker two squares to the left, another four squares to the right, and a third just one square overhead.

@@ -1,0 +1,13 @@
+<svg viewBox="0 0 400 244" fill="none" aria-hidden="true" focusable="false">
+  <!-- Forward Euler steps for x' = v, v' = -x, h = 0.2, with (x,v) = (1,0) at t = 0. -->
+  <g stroke="currentColor" opacity=".12"><path d="M34 124H366M187 7V238"/><circle cx="187" cy="124" r="100"/><circle cx="187" cy="124" r="33"/></g>
+  <circle cx="187" cy="124" r="67" stroke="var(--exact)" stroke-width="2.4" stroke-dasharray="5 4"/>
+  <polyline stroke="currentColor" stroke-width="2" points="254.0,124.0 254.0,137.4 251.3,150.8 246.0,163.7 238.0,175.5 227.7,185.7 215.4,193.8 201.4,199.5 186.3,202.4 170.7,202.2 155.0,199.0 140.0,192.6 126.3,183.2 114.5,171.1 105.1,156.5 98.5,140.2 95.3,122.5 95.6,104.1 99.6,85.9 107.2,68.4 118.4,52.4 132.7,38.7 149.7,27.8 169.0,20.4 189.7,16.8 211.1,17.3 232.5,22.1 252.9,31.2 271.4,44.4 287.3,61.3 299.9,81.3 308.4,103.9 312.4,128.2"/>
+  <g fill="currentColor"><circle cx="254.0" cy="124.0" r="2.55"/><circle cx="254.0" cy="137.4" r="2.55"/><circle cx="251.3" cy="150.8" r="2.55"/><circle cx="246.0" cy="163.7" r="2.55"/><circle cx="238.0" cy="175.5" r="2.55"/><circle cx="227.7" cy="185.7" r="2.55"/><circle cx="215.4" cy="193.8" r="2.55"/><circle cx="201.4" cy="199.5" r="2.55"/><circle cx="186.3" cy="202.4" r="2.55"/><circle cx="170.7" cy="202.2" r="2.55"/><circle cx="155.0" cy="199.0" r="2.55"/><circle cx="140.0" cy="192.6" r="2.55"/><circle cx="126.3" cy="183.2" r="2.55"/><circle cx="114.5" cy="171.1" r="2.55"/><circle cx="105.1" cy="156.5" r="2.55"/><circle cx="98.5" cy="140.2" r="2.55"/><circle cx="95.3" cy="122.5" r="2.55"/><circle cx="95.6" cy="104.1" r="2.55"/><circle cx="99.6" cy="85.9" r="2.55"/><circle cx="107.2" cy="68.4" r="2.55"/><circle cx="118.4" cy="52.4" r="2.55"/><circle cx="132.7" cy="38.7" r="2.55"/><circle cx="149.7" cy="27.8" r="2.55"/><circle cx="169.0" cy="20.4" r="2.55"/><circle cx="189.7" cy="16.8" r="2.55"/><circle cx="211.1" cy="17.3" r="2.55"/><circle cx="232.5" cy="22.1" r="2.55"/><circle cx="252.9" cy="31.2" r="2.55"/><circle cx="271.4" cy="44.4" r="2.55"/><circle cx="287.3" cy="61.3" r="2.55"/><circle cx="299.9" cy="81.3" r="2.55"/><circle cx="308.4" cy="103.9" r="2.55"/><circle cx="312.4" cy="128.2" r="2.55"/></g>
+  <g font-family="Georgia, serif" font-size="16" font-style="italic">
+    <path d="M131 88L98 46H40" stroke="var(--exact)" stroke-width="1.2"/>
+    <text x="40" y="40" fill="var(--exact)">Exact</text>
+    <path d="M228 186L287 218H373" stroke="currentColor" stroke-width="1.2"/>
+    <text x="287" y="212" fill="currentColor">Euler</text>
+  </g>
+</svg>

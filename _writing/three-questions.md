@@ -8,7 +8,7 @@ project: behavioral-personality-analytics
 project_label: "Behavioral personality analytics"
 next_post: last-minute-fares
 summary: "I tested 381 combinations of models and inputs. Asking about friends improved the score by just 0.00006."
-published: true
+published: false
 ---
 
 The best model in my validation sweep asked how many close friends a person had. Dropping that question cost 0.00006 in validation ROC-AUC, and I chose to drop it. The decision was less about which line of the table came first and more about whether the difference was large enough to collect another input.

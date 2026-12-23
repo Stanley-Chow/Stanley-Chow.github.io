@@ -1,7 +1,7 @@
 ---
 layout: home
 ---
-<article class="home-article">
+<article class="home-article{% if page.brief %} research-brief{% endif %}">
   <a class="home-text-link" href="{% if page.lang == 'zh-CN' %}{{ '/zh/writing/' | relative_url }}{% else %}{{ '/blog/' | relative_url }}{% endif %}">← {% if page.lang == 'zh-CN' %}全部文章{% else %}All posts{% endif %}</a>
   <header>
     <p class="home-eyebrow">{{ page.kind | default: 'Blog post' | escape }} · <time datetime="{{ page.date | date_to_xmlschema }}">{% if page.lang == 'zh-CN' %}{{ page.date | date: '%Y 年 %-m 月 %-d 日' }}{% else %}{{ page.date | date: '%-d %B %Y' }}{% endif %}</time></p>

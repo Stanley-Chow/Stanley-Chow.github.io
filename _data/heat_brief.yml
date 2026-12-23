@@ -1,0 +1,3 @@
+- {id: full, name: Full model, size: 961, overlap: "92.5%", time: "5.56 s"}
+- {id: letter, name: Letter POD, size: 14, overlap: "84.3%", time: "48 ms"}
+- {id: circle, name: Circle POD, size: 13, overlap: "55.4%", time: "56 ms"}

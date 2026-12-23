@@ -1,20 +1,21 @@
 ---
-title: "TIGER on Amazon Beauty: What a Larger Item Codebook Changed"
+title: "TIGER on Amazon Beauty: What Fits in a Code?"
 date: 2026-12-15 11:37:00 +0800
 lang: en
 kind: "Case study"
 topic: "Recommendation"
-feature_order: 2
+feature_order: 5
+preview: tiger
 project: amazon-beauty-tiger
 project_label: "Amazon Beauty · TIGER"
 next_post: hm-recommendation-system-writeup
-summary: "A three-seed comparison of 16- and 32-entry codebooks, with a closer look at prefix collisions, ranking, and the limits of the result."
+summary: "With 12,068 products and only 4,096 possible prefixes, some products had to share. I tested what happened when I doubled the choices at each step."
 published: true
 ---
 
 I had 12,068 products seen in training and only 4,096 possible three-token prefixes. Even if the tokenizer used every available prefix, some products would have to share one. I wanted to know whether the Transformer was still getting enough information to recommend the right item, and what would happen if I gave the tokenizer more room.
 
-The idea comes from TIGER: give each product a short code derived from its description, then ask a Transformer to predict the code of the next product a user reviews.
+Following [TIGER](https://arxiv.org/abs/2305.05065), I gave each product a short code based on its description and trained a Transformer to predict the code of the next product a user would review.
 
 ## Why the first three tokens matter
 
@@ -24,23 +25,23 @@ With 16 entries per round, there are only 4,096 possible prefixes for 12,068 war
 
 ## Follow a code through decoding
 
-Suppose two products both quantize to the prefix [3, 9, 5]. Their full codes could still be [3, 9, 5, 1] and [3, 9, 5, 2]. This is an illustrative pair: the actual index is in the model artifacts. At decoding time, after [3, 9, 5], a catalog-aware search is allowed to continue along valid branches, and the suffix determines which item the generated code resolves to. A prefix collision is therefore a shared decision path, not a duplicate item ID. The model may learn useful similarity from sharing, but it still has to choose the right suffix.
+<figure class="blog-visual"><div class="product-code"><div><span>Shampoo</span><span>3</span><span>9</span><span>5</span><span>1</span></div><div><span>Conditioner</span><span>3</span><span>9</span><span>5</span><span>2</span></div></div><figcaption>Two example products share the first three numbers. The last one tells them apart.</figcaption></figure>
 
-That's why I looked at two outputs: how the codebook actually groups items, and whether held-out next items move up the ranked list. Counting free prefixes alone tells me very little about either.
+Once the model has generated [3, 9, 5], it can only follow branches that lead to a real product. In this example it can finish with 1 for shampoo or 2 for conditioner. Sharing a prefix can be useful if similar products belong together. The model still has to pick the right bottle.
 
 ## The paired comparison
 
-I evaluated the two settings on the same 22,225 test users and used three paired training seeds. The evaluation excludes already-reviewed items. Recall@100 measures how often the held-out next item is in the first 100 generated recommendations; MAP@20 is more sensitive to whether the hit appears near the top.
+I used the 2014 Amazon Beauty reviews. For each of the 22,225 test users, the next product had appeared in training. I excluded products the user had already reviewed and kept the Transformer size and beam width (200) fixed across three paired runs. Recall@100 measures how often the held-out next item is in the first 100 generated recommendations; MAP@20 is more sensitive to whether the hit appears near the top.
 
-| Codebook entries per stage | Recall@20 | Recall@100 | MAP@20 |
+| Entries | Recall@20 | Recall@100 | MAP@20 |
 | :--- | ---: | ---: | ---: |
 | 16 | 6.512% | 15.585% | 1.708% |
 | 32 | 7.396% | 17.375% | 1.991% |
 {: .study-table }
 
-Here are the runs behind that average. Each row compares the two settings at the same seed.
+Each row below compares Recall@100 at the same random seed. Gains are in percentage points (pp).
 
-| Seed | 16-entry Recall@100 | 32-entry Recall@100 | Gain |
+| Seed | 16 entries | 32 entries | Gain |
 | :--- | ---: | ---: | ---: |
 | 42 | 15.469% | 17.449% | +1.980 pp |
 | 43 | 15.654% | 17.530% | +1.876 pp |
@@ -49,14 +50,12 @@ Here are the runs behind that average. Each row compares the two settings at the
 
 The 32-entry setting improved Recall@100 by **1.79 percentage points** on average and did better in all three paired runs. The share of warm products sharing a prefix fell from roughly **94% to 63%**, even though only about 7,000 of the 32,768 possible prefixes were used. That combination is more interesting to me than the theoretical number of codes: most of the new space went unused, yet the codebook change still affected the downstream task.
 
-## What I can conclude
+## Where did the extra choices help?
 
-This is an end-to-end comparison of the two codebook configurations under the recorded split and decoding setup. A larger codebook changes both how product vectors are represented and what the generator has to predict. The experiment doesn't isolate fewer collisions as the cause of the gain, or establish that 64 entries would help again.
+I tried giving the model a head start. For 1,000 validation users, I supplied the correct three-token prefix and asked the model to predict just the final token. Accuracy rose from 36.5% to 65.0%. In a real recommendation, the model has to find the prefix too. Its first choice actually got harder with 32 entries.
 
-The next time I look at a miss, I want to know whether the model could have returned the item at all. I’d count held-out items that the served code mapping can name, then measure how often the model actually brings those reachable items into the top 100. A miss in the first count points to catalog coverage; a miss in the second can still come from generation, decoding or ordering. Those call for different fixes.
+The larger codebook changed both the way the products were grouped and the choices the model had to make. The paired runs tell me which configuration worked better overall. The last-token test helps explain where part of that gain might come from.
 
-## Where to inspect the implementation
+## Code and results
 
-Use the [CPU quick start](https://github.com/Stanley-Chow/tiger-recommendation#quick-start) to inspect how codes become returned product IDs. That demo uses synthetic data; it verifies the serving path and does not reproduce the Amazon benchmark. For the benchmark, the numeric tables below give the per-seed results and collision diagnostics. Start with those before rerunning training.
-
-[Model design](https://github.com/Stanley-Chow/tiger-recommendation/blob/main/docs/model.md) · [Paired runs and diagnostic tables](https://github.com/Stanley-Chow/tiger-recommendation/blob/main/docs/m4_numeric_tables.md)
+The [paired runs and diagnostic tables](https://github.com/Stanley-Chow/tiger-recommendation/blob/main/docs/m4_numeric_tables.md) contain the Amazon Beauty results. The [CPU demo](https://github.com/Stanley-Chow/tiger-recommendation#quick-start) uses synthetic data so you can follow a generated code back to a product ID on a laptop.

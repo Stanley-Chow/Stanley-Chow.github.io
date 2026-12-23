@@ -4,6 +4,11 @@ portfolio_shell: true
 lang: en
 title: "Projects"
 permalink: /projects/
+redirect_from:
+  - /blog/three-questions/
+  - /blog/a-game-tick/
+  - /blog/docuquest-search-test/
+  - /blog/drawing-a-mug/
 description: "Selected recommendation, machine-learning, information-retrieval, software-engineering, and applied-mathematics projects by Stanley Chow."
 author_profile: false
 eyebrow: Things I've built
@@ -43,7 +48,7 @@ I chose settings using rolling development data, then ran the frozen model once 
 
 I evaluated all 127 nonempty feature subsets across three model families on generated data. A three-feature model came within 0.00006 validation ROC-AUC of the best four-feature model and scored 0.9651 on the separate holdout. The experiment is about feature selection, not measuring real personality.
 
-[Read the project write-up](/blog/three-questions/) [View repository](https://github.com/Stanley-Chow/behavioral-personality-analytics)
+[View repository](https://github.com/Stanley-Chow/behavioral-personality-analytics)
 {: .project-link }
 </article>
 
@@ -52,13 +57,11 @@ I evaluated all 127 nonempty feature subsets across three model families on gene
 
 <p class="home-eyebrow">Team project · Python, XGBoost</p>
 
-Our team studied 300,153 domestic flight listings. I wrote the code for Experiments 1 and 2 and interpreted the pricing patterns in Experiment 2.
-
-In Experiment 2, we fitted XGBoost to log prices and used partial-dependence plots (PDPs) to examine how modeled fares change as departure approaches, across ticket classes, airlines and routes.
+Our team studied 300,153 domestic flight listings in India. I wrote the first two experiments and used partial dependence to compare fares as departure approached, keeping the mix of flights fixed within each group.
 
 The model estimated a last-minute premium of about 157% for Economy and 23% for Business, comparing the final three days before departure with booking 20–30 days ahead.
 
-[Read the project write-up](/blog/last-minute-fares/) [View repository](https://github.com/Stanley-Chow/flight-price-prediction-and-pricing-analysis)
+[Read the analysis](/blog/last-minute-fares/) [View repository](https://github.com/Stanley-Chow/flight-price-prediction-and-pricing-analysis)
 {: .project-link }
 </article>
 
@@ -75,9 +78,9 @@ The model estimated a last-minute premium of about 157% for Economy and 23% for 
 
 <p class="home-eyebrow">Individual project · C++17, CMake</p>
 
-A C++ retrieval engine behind a document question-answering tool. I use an inverted index to intersect terms within a search group and combine the matching documents across groups. The write-up follows a real test fixture from the postings to the answer prompt, using a stand-in model so the checks run offline.
+A C++ retrieval engine behind a document question-answering tool. I use an inverted index to intersect terms within a search group and combine the matching documents across groups. I test the full path from the index to the answer prompt offline, using a stand-in for the language model.
 
-[Read the project write-up](/blog/docuquest-search-test/) [View repository](https://github.com/Stanley-Chow/docuquest-agent)
+[View repository](https://github.com/Stanley-Chow/docuquest-agent)
 {: .project-link }
 </article>
 
@@ -90,9 +93,6 @@ A C++ retrieval engine behind a document question-answering tool. I use an inver
 I implemented the actor and world logic for a tick-based 2D game. Each update coordinates movement, terrain, hazards, goals and player-assigned skills on a 20 × 20 grid.
 
 I wrote the actor classes that decide what each character does on a turn. I also wrote the StudentWorld component that applies the game rules and keeps track of which objects enter or leave the grid. The course provided the framework and artwork.
-
-[Read the project write-up](/blog/a-game-tick/)
-{: .project-link }
 </article>
 
 </div>
@@ -107,9 +107,9 @@ I wrote the actor classes that decide what each character does on a turn. I also
 
 <p class="home-eyebrow">Ongoing research · HKU Summer Research Fellowship</p>
 
-I use final-time temperature measurements to reconstruct an unknown heat source. The write-up compares the full solver with two reduced bases on the same letter-A observation and explains why source intensity and reconstructed contour need separate error checks.
+I use final-time temperature measurements to reconstruct an unknown heat source. I tested how much of the letter A each model could recover and timed the three iterative solves on the same temperature data.
 
-[Read the project write-up](/blog/finding-a-shape-after-heat-has-spread/) [Watch the demo](/research/parabolic-inverse-source/#heat-source-demo)
+[Research brief](/blog/finding-a-shape-after-heat-has-spread/) [Watch the demo](/research/parabolic-inverse-source/#heat-source-demo)
 {: .project-link }
 </article>
 
@@ -119,9 +119,9 @@ I use final-time temperature measurements to reconstruct an unknown heat source.
 
 <p class="home-eyebrow">Independent research · 2023</p>
 
-I modeled rail routes with curvature, geometric and construction-cost constraints. The write-up derives a simple feasibility check for two adjacent bends and explains how I used analytical optimization for simpler layouts and Particle Swarm Optimization for larger ones. The work was recognized in the S.-T. Yau High School Science Award.
+I modeled rail routes with curvature, geometric and construction-cost constraints. I checked whether adjacent curves could fit on a shared stretch of track, then used analytical optimization for simpler layouts and particle swarm optimization for larger ones. The work was recognized in the S.-T. Yau High School Science Award.
 
-[Read the project write-up](/blog/rounding-a-railway-bend/) [Research overview](/research/urban-rail-optimization/)
+[Research overview](/research/urban-rail-optimization/)
 {: .project-link }
 </article>
 </div>
@@ -162,7 +162,7 @@ I also [tested the model on 2023 reviews](https://github.com/Stanley-Chow/tiger-
 </figure>
 </div>
 
-The CPU demo trains on synthetic data to exercise the local serving path. The Amazon Beauty results come from separate benchmark runs; the write-up explains what the comparison can and cannot isolate.
+The CPU demo runs on synthetic data. I measured recommendation quality separately using Amazon Beauty reviews.
 
 [Read the project write-up](/blog/tiger-product-codes/) [Run the CPU demo](https://github.com/Stanley-Chow/tiger-recommendation#quick-start) [View repository](https://github.com/Stanley-Chow/tiger-recommendation)
 {: .project-link }
@@ -179,9 +179,6 @@ The idea is to turn a written description into an editable SVG drawing. A langua
 The proposed pipeline uses SDXL Lightning with a vector-style LoRA to generate an image, then OpenCV to group colors, trace contours and simplify them into SVG paths. The aim is a recognizable drawing that stays within a file-size budget.
 
 <p class="learning-plan__status">Planned · Not yet implemented</p>
-
-[Read the design sketch](/blog/drawing-a-mug/)
-{: .project-link }
 </aside>
 
 </div>

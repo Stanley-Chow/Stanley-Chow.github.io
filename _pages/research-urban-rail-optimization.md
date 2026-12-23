@@ -4,6 +4,8 @@ portfolio_shell: true
 lang: en
 title: Urban rail network optimization
 permalink: /research/urban-rail-optimization/
+redirect_from:
+  - /blog/rounding-a-railway-bend/
 description: "Stanley Chow's 2023 research on rail-route design under geometric, engineering and cost constraints."
 author_profile: false
 eyebrow: Independent research · 2023

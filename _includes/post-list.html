@@ -1,28 +1,22 @@
-{% unless include.compact %}
-  {% assign topics = include.posts | map: 'topic' | compact | uniq | sort %}
-  {% if topics.size > 1 %}
-  <div class="post-filters" role="group" aria-label="Filter posts by topic" hidden>
-    <button type="button" aria-pressed="true" data-option="all">All</button>
-    {% for topic in topics %}<button type="button" aria-pressed="false" data-option="{{ topic | escape }}">{{ topic | escape }}</button>{% endfor %}
-    <span aria-live="polite" data-count></span>
-  </div>
-  {% endif %}
-{% endunless %}
 <div class="post-list{% if include.compact %} home-writing-grid{% endif %}">
   {% for entry in include.posts limit:include.limit %}
-    <article class="home-writing-card{% if forloop.first %} post-lead{% elsif forloop.index <= 3 %} post-side{% else %} post-row{% endif %}" data-topic="{{ entry.topic | default: 'Other' | escape }}">
-      {% if forloop.first and entry.header.image %}<img class="post-photo" src="{{ entry.header.image | prepend: '/images/' | relative_url }}" alt="" width="1280" height="852" {% if include.compact %}loading="lazy"{% else %}fetchpriority="high"{% endif %}>{% endif %}
+    <article class="home-writing-card{% if entry.preview == 'zoo' %} book-feature{% endif %}">
+      {% if entry.preview %}{% include post-art.html preview=entry.preview %}{% endif %}
       <div class="post-blurb">
         <div class="post-meta">
-          <span>{{ entry.topic | default: entry.kind | escape }}</span>
-          {% if entry.kind == 'Case study' %}<span>Case study</span>{% endif %}
+          <span>{{ entry.kind | default: entry.topic | escape }}</span>
           {% if entry.status %}<span>{{ entry.status | escape }}</span>{% endif %}
           <time datetime="{{ entry.date | date_to_xmlschema }}">{{ entry.date | date: '%-d %B %Y' }}</time>
         </div>
         <h3><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h3>
-        <p class="post-summary">{{ entry.summary | default: entry.excerpt | strip_html | truncate: 180 | escape }}</p>
-        {% if forloop.index <= 3 and entry.preview %}{% include post-art.html preview=entry.preview %}{% endif %}
-        {% if forloop.first %}<span class="post-read" aria-hidden="true">Read the write-up <span>→</span></span>{% endif %}
+        {% if entry.preview == 'zoo' %}<p class="book-subject">Numerical analysis and scientific computing</p>{% endif %}
+        <p class="post-summary">{{ entry.summary | default: entry.excerpt | strip_html | truncate: 200 | escape }}</p>
+        {% if entry.preview == 'zoo' %}
+        <div class="book-links">
+          <a href="{{ entry.url | relative_url }}">Read online <span aria-hidden="true">→</span></a>
+          <a href="{{ '/blog/numerical-zoo/Numerical-Zoo.pdf' | relative_url }}" download>Download PDF <span>· 153 pages</span></a>
+        </div>
+        {% endif %}
       </div>
     </article>
   {% endfor %}

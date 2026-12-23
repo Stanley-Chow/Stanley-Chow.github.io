@@ -9,7 +9,7 @@ project: docuquest-agent
 project_label: "DocuQuest Agent"
 next_post: three-questions
 summary: "Two words can both appear in the index and still turn up no results. Here’s my three-file test."
-published: true
+published: false
 ---
 
 The query that taught me the most about my search engine was one that should return nothing: “amber beacon.” The index knows both words, but they occur in different files. If I get a result, I know to look at how the postings are combined before I touch the language model.

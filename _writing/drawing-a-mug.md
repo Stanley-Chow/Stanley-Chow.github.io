@@ -9,7 +9,7 @@ project: drawing-with-llms
 project_label: "Drawing with LLMs"
 next_post: docuquest-search-test
 summary: "For my first text-to-SVG test, I want to change the color of a mug and see stripes through the handle."
-published: true
+published: false
 ---
 
 If I ask for a red mug and later decide it should be blue, I want to change one part of the SVG and be done. A drawing can look right on screen and still be surprisingly hard to edit. I’d start with this prompt because it lets me test both appearance and structure.

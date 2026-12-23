@@ -6,7 +6,7 @@ kind: "Study notes"
 summary: "I took notes in Chinese on how a recommender finds candidates, ranks them and decides what you see."
 topic: "Recommendation"
 next_post: hm-recommendation-system-writeup
-published: true
+published: false
 ---
 
 When learning recommendation systems, it is easy to spend a lot of time on individual models without seeing how they fit together. How do we find promising items in a large catalogue? Which ones should we rank first? And how do we avoid showing someone the same kind of thing over and over?

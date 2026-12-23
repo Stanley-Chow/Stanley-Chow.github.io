@@ -4,14 +4,15 @@ portfolio_shell: true
 title: "Blog"
 header:
   image: flight-prices-sunset.jpg
-description: "Technical case studies and notes by Stanley Chow on machine learning, software, and applied mathematics."
+description: "Stanley Chow’s Numerical Zoo, studies of flight prices and recommender systems, and research on heat source reconstruction."
 permalink: /blog/
 redirect_from:
   - /writing/
+  - /blog/learning-recommendation-systems-with-wang-shusen/
 lang: en
 author_profile: false
 ---
 {% assign copy = site.data.home.en %}
 <header class="home-writing-header"><h1>{{ copy.writing.heading }}<span class="home-hero__dot">.</span></h1><p class="home-section-intro">{{ copy.writing.intro }}</p></header>
-<section class="home-section post-archive" data-switch aria-label="{{ copy.ui.writing_entries }}"><h2 class="visually-hidden">All blog posts</h2>{% include writing-cards.html %}</section>
+<section class="home-section post-archive" aria-label="{{ copy.ui.writing_entries }}"><h2 class="visually-hidden">All blog posts</h2>{% include writing-cards.html %}</section>
 <p><a class="home-text-link" href="{{ '/' | relative_url }}">← {{ copy.ui.back_home }}</a></p>

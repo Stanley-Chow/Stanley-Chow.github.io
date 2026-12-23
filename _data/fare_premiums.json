@@ -1,0 +1,146 @@
+[
+  {
+    "id": "class",
+    "title": "Cabin",
+    "rows": [
+      {
+        "name": "Economy",
+        "early": "5,108",
+        "late": "13,110",
+        "delta": "8,002",
+        "pct": "156.6"
+      },
+      {
+        "name": "Business",
+        "early": "51,521",
+        "late": "63,619",
+        "delta": "12,099",
+        "pct": "23.5"
+      }
+    ]
+  },
+  {
+    "id": "route",
+    "title": "Route",
+    "rows": [
+      {
+        "name": "Bangalore → Delhi",
+        "early": "16,042",
+        "late": "25,355",
+        "delta": "9,314",
+        "pct": "58.1"
+      },
+      {
+        "name": "Delhi → Bangalore",
+        "early": "15,897",
+        "late": "24,708",
+        "delta": "8,810",
+        "pct": "55.4"
+      },
+      {
+        "name": "Delhi → Chennai",
+        "early": "17,732",
+        "late": "26,862",
+        "delta": "9,130",
+        "pct": "51.5"
+      },
+      {
+        "name": "Mumbai → Delhi",
+        "early": "17,322",
+        "late": "25,508",
+        "delta": "8,186",
+        "pct": "47.3"
+      },
+      {
+        "name": "Delhi → Mumbai",
+        "early": "18,643",
+        "late": "26,844",
+        "delta": "8,202",
+        "pct": "44.0"
+      },
+      {
+        "name": "Mumbai → Kolkata",
+        "early": "20,979",
+        "late": "29,891",
+        "delta": "8,912",
+        "pct": "42.5"
+      },
+      {
+        "name": "Kolkata → Mumbai",
+        "early": "21,023",
+        "late": "29,797",
+        "delta": "8,774",
+        "pct": "41.7"
+      },
+      {
+        "name": "Delhi → Kolkata",
+        "early": "19,492",
+        "late": "27,302",
+        "delta": "7,810",
+        "pct": "40.1"
+      },
+      {
+        "name": "Mumbai → Bangalore",
+        "early": "22,054",
+        "late": "30,561",
+        "delta": "8,507",
+        "pct": "38.6"
+      },
+      {
+        "name": "Bangalore → Mumbai",
+        "early": "22,015",
+        "late": "29,796",
+        "delta": "7,781",
+        "pct": "35.3"
+      }
+    ]
+  },
+  {
+    "id": "airline",
+    "title": "Airline",
+    "rows": [
+      {
+        "name": "AirAsia",
+        "early": "3,046",
+        "late": "9,267",
+        "delta": "6,221",
+        "pct": "204.2"
+      },
+      {
+        "name": "IndiGo",
+        "early": "4,303",
+        "late": "11,511",
+        "delta": "7,208",
+        "pct": "167.5"
+      },
+      {
+        "name": "SpiceJet",
+        "early": "4,754",
+        "late": "10,301",
+        "delta": "5,547",
+        "pct": "116.7"
+      },
+      {
+        "name": "Go First",
+        "early": "4,912",
+        "late": "10,240",
+        "delta": "5,328",
+        "pct": "108.5"
+      },
+      {
+        "name": "Vistara",
+        "early": "29,030",
+        "late": "41,115",
+        "delta": "12,085",
+        "pct": "41.6"
+      },
+      {
+        "name": "Air India",
+        "early": "22,007",
+        "late": "30,148",
+        "delta": "8,141",
+        "pct": "37.0"
+      }
+    ]
+  }
+]
