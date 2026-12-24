@@ -52,10 +52,12 @@
     - title: Lemmings game engine
       id: lemmings-game-engine
       visual: lemmings
-      meta: C++17 · UCLA CS 32
-      summary: "I wrote the C++ game loop and movement rules. Follow a six-square fall tick by tick to see how the order of two checks can save a lemming."
+      meta: C++17 · Terminal game
+      summary: "The lemmings walk on their own. You place nets, springs and one-way doors to guide them to the exit. Try the four levels on Windows or trace a fall one tick at a time."
       url: /projects/lemmings/
-      action: Trace a fall
+      action: Try the game
+      extra: /projects/lemmings/#six-squares-down
+      extra_label: Trace a fall
 - heading: Applied maths
   anchor: research--mathematical-computing
   projects:

@@ -9,6 +9,14 @@ layout: home
     {% unless is_index %}<p class="home-eyebrow">{{ page.eyebrow | default: 'Stanley Chow' | escape }}</p>{% endunless %}
     <h1>{{ page.display_title | default: page.title | escape }}<span class="home-hero__dot">.</span></h1>
     {% if page.intro %}<p class="portfolio-detail__intro">{{ page.intro | escape }}</p>{% endif %}
+    {% if page.game_download %}
+    <div class="game-download">
+      <a class="home-button home-button--primary" href="{{ page.game_download.url | relative_url }}" download aria-describedby="game-format">Download for Windows <span aria-hidden="true">↓</span></a>
+      <span id="game-format">{{ page.game_download.info | escape }}</span>
+      <a class="home-text-link" href="#how-to-play">How to play <span aria-hidden="true">↓</span></a>
+      <p>Extract the ZIP and open <strong>Lemmings.exe</strong>. Keep the <strong>Assets</strong> folder next to it. No installation needed.</p>
+    </div>
+    {% endif %}
     {% if page.detail_art %}<img class="detail-art" width="1983" height="793" alt="{{ page.detail_art_alt | escape }}" src="{{ page.detail_art | relative_url }}">{% endif %}
     {% if page.cv_downloads %}{% include cv-downloads.html %}{% endif %}
     {% if page.sections %}
