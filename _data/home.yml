@@ -65,18 +65,18 @@ en:
   education:
     heading: Education
     items:
-      - mark: HKU
+      - logo: hku.png
         name: The University of Hong Kong
         degree: BSc · Mathematics & Computer Science
         detail: Minor in Finance
         period: Expected June 2028
         gpa: 3.98 / 4.30
-      - mark: UCLA
+      - logo: ucla.svg
         name: University of California, Los Angeles
         degree: Exchange study · Mathematics & Computer Science
         period: 2025–2026
         gpa: 4.0 / 4.0
-      - mark: STF
+      - logo: stanford.png
         name: Stanford University
         degree: Visiting study · Mathematics & Computer Science
         detail: International Honors Program

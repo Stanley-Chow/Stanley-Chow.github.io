@@ -84,7 +84,13 @@
     <div class="home-education">
       {% for item in copy.education.items %}
       <article>
-        <span class="home-school-mark{% unless forloop.first %} home-school-mark--neutral{% endunless %}" aria-hidden="true">{{ item.mark | escape }}</span>
+        {% if item.logo %}
+        <span class="home-school-mark home-school-mark--{{ item.logo | split: '.' | first | escape }}">
+          <img src="{{ item.logo | prepend: '/images/education/' | relative_url | escape }}" alt="" loading="lazy" decoding="async">
+        </span>
+        {% else %}
+        <span class="home-school-mark" aria-hidden="true">{{ item.mark | escape }}</span>
+        {% endif %}
         <div class="home-education__copy">
           <h3>{{ item.name | escape }}</h3>
           <p>{{ item.degree | escape }}</p>

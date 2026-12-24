@@ -23,6 +23,8 @@ The site uses the Academic Pages / Minimal Mistakes Jekyll foundation and deploy
 
 ## Homepage and blog
 
+The Education panel reads each school’s `logo` filename from `_data/home.yml`. Local copies in `images/education/` come from the universities’ own sites — [HKU shield](https://www.hku.hk/etc.clientlibs/hkucms/clientlibs/clientlib-site/resources/icon-192x192.png), [UCLA campus wordmark](https://www.ucla.edu/img/logo-ucla.svg) and [Stanford block S with tree](https://identity.stanford.edu/wp-content/uploads/sites/3/2020/07/block-s-right.png). The UCLA wordmark is white and uses the blue background from [UCLA’s homepage](https://www.ucla.edu/).
+
 The homepage and blog index use the custom `home` layout. The blog is at `/blog/`; `/writing/` redirects there to preserve older links. The existing research, project, and CV URLs remain unchanged.
 
 To publish a blog post, add a Markdown file such as `_writing/my-project-notes.md` with this front matter, followed by the actual post. The internal collection name remains `writing`, but public post URLs use `/blog/`:
