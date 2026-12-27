@@ -58,6 +58,16 @@
     .heat-strip > div { width: 24%; }
   }
   .works-grid--lead .work-image { aspect-ratio: 2; min-height: 132px; }
+  .drawing-pair {
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    figure { display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); min-height: 0; margin: 0; }
+    img { object-fit: contain; }
+    figure:first-child img { background: #ffca96; }
+    figure:last-child img { background: #cfbeb1; }
+    figcaption { margin: 7px 0; color: var(--global-text-color); font: 13px/1.2 var(--portfolio-sans); text-align: center; }
+  }
   .work-text {
     display: flex;
     flex-direction: column;

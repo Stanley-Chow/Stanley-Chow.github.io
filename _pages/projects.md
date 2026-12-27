@@ -20,7 +20,8 @@ sections:
 {% for section in site.data.portfolio_projects %}
 <section class="works" id="{{ section.anchor }}">
   <h2>{{ section.heading | escape }}</h2>
-  <div class="works-grid{% if section.projects.size >= 3 %} works-grid--lead{% endif %}">
+  {% assign regular_projects = section.projects | where_exp: 'project', 'project.results == nil' %}
+  <div class="works-grid{% if regular_projects.size == 3 %} works-grid--lead{% endif %}">
     {% for item in section.projects %}
     <article id="{{ item.id }}" class="work-item{% if item.results %} work-item--lead{% endif %}">
       {% if item.legacy_anchor %}<span class="work-anchor" id="{{ item.legacy_anchor }}"></span>{% endif %}
@@ -53,10 +54,6 @@ sections:
   <article id="hull-tactical-market-prediction">
     <h3>Hull Tactical <span>In progress</span></h3>
     <p>Can 94 market indicators improve a forecast based on SPY’s own trading history? I’m running a paper trading study over 252 decisions, logging each forecast before I see the next day’s return.</p>
-  </article>
-  <article id="drawing-with-llms">
-    <h3 id="drawing-plan-title">Drawing with LLMs</h3>
-    <p>I want to see how easy it is to edit an SVG that a language model draws from a prompt. My first test is a mug. Can I change its colour and still see a striped background through the handle?</p>
   </article>
   <article id="limit-order-book">
     <h3>Limit order book</h3>
