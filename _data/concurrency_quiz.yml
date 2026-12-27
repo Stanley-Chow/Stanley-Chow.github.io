@@ -1,0 +1,279 @@
+intro:
+  - prompt: "On a single CPU core, A reads a counter, B runs an entire update, then A writes. What does this trace show?"
+    choices:
+      - text: "The updates ran in parallel."
+        why: "The instructions took turns. No two had to run at the same instant."
+      - text: "The updates overlapped even though the CPU switched between them."
+        correct: true
+        why: "B ran after A started and before A finished. That overlap is enough for concurrency."
+      - text: "The updates ran one after the other."
+        why: "For that to happen, A would have to finish its write before B started, or vice versa."
+  - prompt: "A copies the number 7 from a shared counter into a local integer. B changes the counter to 8. What will A find in its local integer?"
+    choices:
+      - text: "7"
+        correct: true
+        why: "A kept a copy of the value it first read. It would have to read the counter again to see a change."
+      - text: "8"
+        why: "B changed the shared counter. A’s own integer lives separately."
+      - text: "Either 7 or 8, depending on when A resumes."
+        why: "The copy already happened. Delaying A can’t change the value it copied."
+  - prompt: "A photo editor can run up to three exports at once. Extra exports should wait until a slot opens. Which tool directly represents those slots?"
+    choices:
+      - text: "A single mutex held for the entire export"
+        why: "Only one export could hold that mutex at a time, leaving two slots idle."
+      - text: "A queue that can hold three waiting photos"
+        why: "The queue limits the backlog. A worker that removes a photo can keep working while someone fills that space again."
+      - text: "A semaphore with three permits"
+        correct: true
+        why: "Each export takes one permit before starting and returns it on exit. The fourth export must wait."
+  - prompt: "A and B each keep a local pointer to the same review. A edits the title through its pointer. After A finishes, B reads the title under the same lock. What does B see?"
+    choices:
+      - text: "The edited title"
+        correct: true
+        why: "The pointers are separate, but both lead to the same review. A changed the title in that shared object."
+      - text: "The title from when B copied the pointer"
+        why: "Copying a pointer saves an address. To keep the old title, B would need to copy the title itself."
+      - text: "The edited title only if B copies the pointer again"
+        why: "The review didn’t move. B’s pointer already leads to the object that A edited."
+  - prompt: "A test sends two votes to a counter starting at 7. It returns 9 a hundred times. Which experiment would best expose a possible lost vote?"
+    choices:
+      - text: "Pause A before its read and let B finish."
+        why: "A will read B’s updated count. This run gives the requests separate turns."
+      - text: "Pause A after its write and let B finish."
+        why: "A has already saved its update, so B can build on it."
+      - text: "Pause A just after its read and let B finish."
+        correct: true
+        why: "A can resume with a stale copy of 7 and overwrite B’s update. A hundred successful runs might have missed that gap."
+  - prompt: "A review service works until a second copy of the server starts handling requests. Before changing the locking code, what would you check?"
+    choices:
+      - text: "Whether both processes run on the same CPU core"
+        why: "Even a single core can switch from one unfinished request to another."
+      - text: "Whether the two requests actually use the same lock"
+        correct: true
+        why: "A lock created separately in each server process lets one request through in each copy at the same time."
+      - text: "Whether both copies use the same variable name for the lock"
+        why: "The same name in two copies of the program can refer to two different locks."
+
+correctness:
+  - prompt: "The counter starts at 7. A and B each load it, then store their own copy plus one. Every load and store is atomic. Which order loses a vote?"
+    choices:
+      - text: "A reads, A writes, B reads, B writes."
+        why: "B sees A’s update to 8, so B writes 9."
+      - text: "B reads, B writes, A reads, A writes."
+        why: "Reversing which thread finishes first still gives the second reader the updated value."
+      - text: "B reads, A reads, A writes, B writes."
+        correct: true
+        why: "Both reads see 7. Both writes store 8. Protecting each individual access still leaves a gap."
+  - prompt: "A browser retries a vote after a timeout. Both requests reach the same server. How can we count this reader only once for the review?"
+    choices:
+      - text: "Use one atomic increment for each request."
+        why: "The increments can both succeed. The counter has no record of who voted."
+      - text: "Insert the reader ID into a set under a lock and count the distinct IDs."
+        correct: true
+        why: "Inserting the same ID twice leaves one entry. Protect the set with the same lock whenever you access it."
+      - text: "Hold a mutex while adding one for each request."
+        why: "The requests now take turns, but each one still adds a vote."
+  - prompt: "Two threads need locks for cars 4 and 9. One moves a review from 4 to 9, the other from 9 to 4. How can both take the locks without forming a cycle?"
+    choices:
+      - text: "Both take lock 4 first."
+        correct: true
+        why: "Whoever waits for lock 4 holds neither lock. The other thread is free to take lock 9 and finish."
+      - text: "Each takes the lock for its starting car first."
+        why: "The threads start on different cars. Each could end up holding the lock the other needs."
+      - text: "Each pauses briefly after taking the first lock."
+        why: "Sleeping leaves the first lock held and gives the other thread time to acquire the second."
+  - prompt: "A vote on a Honda review keeps delaying votes on an unrelated Toyota review. The site currently uses one mutex for all reviews. What change would let these votes proceed independently?"
+    choices:
+      - text: "Give each incoming request its own mutex."
+        why: "Two requests for the same review could then edit its voter set at the same time."
+      - text: "Give each review a mutex shared by all requests for that review."
+        correct: true
+        why: "Requests for the same review still take turns. A Honda vote and a Toyota vote can take different locks."
+      - text: "Give each reader a mutex shared by all of that reader’s votes."
+        why: "Two different readers can still update the same voter set. They would take different locks."
+  - prompt: "Two readers already hold shared locks on a review. A third thread wants to add a vote using a read-write lock. When may it change the voter set?"
+    choices:
+      - text: "Once it has obtained the exclusive lock"
+        correct: true
+        why: "The readers can run together. The writer must wait until all readers have released their shared locks and it has exclusive access."
+      - text: "Once either reader releases its shared lock"
+        why: "One reader could still be examining the set when the new vote changes it."
+      - text: "Once it obtains a third shared lock"
+        why: "A shared lock permits other readers to keep inspecting the set during the proposed update."
+  - prompt: "In C++, a teammate replaces the atomic counter with an ordinary integer. Two threads access it without locks or any other ordering. Can we still say that the only possible final counts are 8 and 9?"
+    choices:
+      - text: "Yes, because the two threads still add one each."
+        why: "That arithmetic assumes every read and write behaves like a separate, well-defined step."
+      - text: "Yes, as long as both threads run on one core."
+        why: "Sharing a core gives the program no guarantee that conflicting accesses are ordered in C++."
+      - text: "No, the change introduces a data race."
+        correct: true
+        why: "The unsynchronised accesses include writes to the same ordinary integer. C++ gives this program undefined behaviour, so the original timeline no longer bounds its outcomes."
+
+coordination:
+  - prompt: "An email job arrives before a worker calls take(). Nobody is waiting when the producer sends its notification. What should the worker do?"
+    choices:
+      - text: "Check the queue under its lock and take the job immediately."
+        correct: true
+        why: "The job stays in the queue. A worker only needs to sleep if it checks and finds no work."
+      - text: "Wait for the next notification before checking the queue."
+        why: "If no more jobs arrive, the worker could sleep forever with work already available."
+      - text: "Wait for the earlier notification to be delivered again."
+        why: "A condition variable doesn’t save a notification for a future waiter."
+  - prompt: "One job arrives. Worker A wakes, but worker B takes that job before A regains the lock. What should A do when it gets the lock?"
+    choices:
+      - text: "Take the front job because it received a notification."
+        why: "A notification reserves nothing. B already took the only job."
+      - text: "Keep the lock and check repeatedly until a job appears."
+        why: "The producer needs that lock to put the next job in the queue."
+      - text: "Check the queue again and wait if it’s still empty."
+        correct: true
+        why: "The condition must be true when A holds the lock. Waiting releases the lock so a producer can add work."
+  - prompt: "A queue holds at most ten jobs and is full. The producer can wait, and every job must be kept. What should happen to job eleven?"
+    choices:
+      - text: "Remove the oldest waiting job to make room."
+        why: "That would discard a job the producer already submitted."
+      - text: "Wait for a worker to remove a job, then enqueue when space is available."
+        correct: true
+        why: "A blocking put slows the producer when the queue fills. This is backpressure."
+      - text: "Add it immediately and let the workers catch up."
+        why: "The queue would exceed its ten-job limit precisely when the workers are behind."
+  - prompt: "Two workers take jobs from a first-in, first-out queue. Job 1 enters before job 2, but job 2 finishes first. What does this tell us?"
+    choices:
+      - text: "The queue handed out job 2 first."
+        why: "The completion time alone can’t tell us which worker took a job first."
+      - text: "Both workers must have taken their jobs simultaneously."
+        why: "A later start can still lead to an earlier finish if the second job is quicker."
+      - text: "The queue could have handed out both jobs in order."
+        correct: true
+        why: "A worker might spend a minute on job 1 while another worker takes and finishes job 2 in a second."
+  - prompt: "Three workers are waiting on an empty queue. The service closes and will accept no more jobs. How can all three workers exit?"
+    choices:
+      - text: "Set a closing flag and wake one worker."
+        why: "The other two could stay asleep. No new job will arrive to wake them."
+      - text: "Set a closing flag under the lock and wake all workers. Let them check for work or closure."
+        correct: true
+        why: "Each worker can see that the queue is closed and empty. A worker that checks later can also see the flag."
+      - text: "Wake all workers and keep waiting for the queue to become nonempty."
+        why: "The queue is still empty. A worker checking only for jobs will go straight back to sleep."
+  - prompt: "An order confirmation must survive a server crash. The customer should get a response before the email is sent. Where would you keep the pending work?"
+    choices:
+      - text: "Save the email job durably with the order and let a worker retry it."
+        correct: true
+        why: "A replacement worker can find the pending job after a restart, even if the original process died before sending."
+      - text: "Put it in a larger in-memory queue before returning the response."
+        why: "More space absorbs a burst, but the process still takes the pending jobs with it when it crashes."
+      - text: "Wait until a worker takes it from the in-memory queue before responding."
+        why: "The worker can crash after taking the job and before sending the email."
+
+scarcity:
+  - prompt: "Two sends are using both permits. One fails and closes its connection. A third worker is waiting. What should the failed send do?"
+    choices:
+      - text: "Keep its permit until a retry succeeds."
+        why: "The connection is already closed. Holding its permit can leave useful capacity idle indefinitely."
+      - text: "Return its permit exactly once during cleanup."
+        correct: true
+        why: "Success and failure both free the connection. A waiting worker can now use the slot."
+      - text: "Return a permit in the error handler and again during cleanup."
+        why: "Returning one permit twice can let too many workers start."
+  - prompt: "A service needs to reuse five open database connections. What does a pool of idle connections give a worker that a semaphore alone doesn’t?"
+    choices:
+      - text: "A specific connection it can use and return."
+        correct: true
+        why: "A permit is permission to proceed. A pool also hands over the resource itself."
+      - text: "A guarantee that every query finishes in order."
+        why: "Even if workers borrow connections in order, queries can take different amounts of time."
+      - text: "A limit of five queries per second."
+        why: "A connection can handle several short queries in a second, or spend longer than a second on one."
+  - prompt: "Two permits are always in use. Every send takes exactly 250 milliseconds and the next starts immediately. How many sends finish per second in steady operation?"
+    choices:
+      - text: "2"
+        why: "Two is the limit on simultaneous sends. A permit can be reused within the same second."
+      - text: "4"
+        why: "One permit supports four sends a second. Both permits are in use."
+      - text: "8"
+        correct: true
+        why: "Each permit supports four sends per second. To cap the rate separately, you’d also need to track time."
+  - prompt: "Three workers have each taken an email. Two are sending and the third is waiting for a permit. A fourth email arrives. Where does it wait?"
+    choices:
+      - text: "In the job queue"
+        correct: true
+        why: "Every worker already holds a job. Email 4 needs a free worker before it can compete for a connection."
+      - text: "At the semaphore alongside email 3"
+        why: "A worker has to take the email out of the queue before it can ask for a permit."
+      - text: "In the queue of idle connections"
+        why: "That queue would hold reusable connection handles. Jobs belong in the work queue."
+  - prompt: "One connection in a pool of two has broken. A worker detects the failure while returning it. What should the pool do to restore capacity?"
+    choices:
+      - text: "Return the handle and give the next borrower a retry."
+        why: "The next borrower would be handed a connection the pool already knows is broken."
+      - text: "Discard the broken handle and arrange a replacement."
+        correct: true
+        why: "Only a usable connection can restore the second slot. Keep the broken handle out of circulation."
+      - text: "Discard the handle and release an extra semaphore permit."
+        why: "A new permit can’t supply the missing connection. There is still only one usable handle."
+  - prompt: "In the experiment, the longest-waiting worker gets the next permit. Can an interviewer rely on the same order from a C++ counting semaphore?"
+    choices:
+      - text: "Yes, if the jobs came from a first-in, first-out queue."
+        why: "The queue decides which job gets taken next. Workers compete for a permit in a separate step."
+      - text: "Yes, if the semaphore has only one permit."
+        why: "One permit limits the number of workers admitted at once. It doesn’t decide which waiting worker goes first."
+      - text: "No, the experiment chose that order to make the steps easy to follow."
+        correct: true
+        why: "The semaphore limits simultaneous use. If waiting order matters, the design needs an explicit rule for choosing the next worker."
+
+carcompare:
+  - prompt: "The reader starts a normal REPEATABLE READ transaction in InnoDB. Review 5 commits before the first ordinary SELECT. How many reviews does that SELECT see?"
+    choices:
+      - text: "Four, because the transaction began earlier."
+        why: "Starting this transaction alone didn’t establish a snapshot."
+      - text: "The writer must wait for the reader to finish."
+        why: "The reader hasn’t locked these rows. The writer can commit before the reader asks for its first snapshot."
+      - text: "Five, because the first consistent read happens after the commit."
+        correct: true
+        why: "The first ordinary SELECT establishes the snapshot here. All five reviews are already committed."
+  - prompt: "Now the count reads four, then another connection commits review 5. Both ordinary SELECTs run in the same READ COMMITTED transaction. How many cards does the list query return?"
+    choices:
+      - text: "Five"
+        correct: true
+        why: "At READ COMMITTED, the second consistent read gets a fresh view. The count and list can disagree."
+      - text: "Four"
+        why: "Keeping the first read’s snapshot across both queries is how REPEATABLE READ works in this example."
+      - text: "The list query must wait for the first transaction to end."
+        why: "The writer has committed. The reader can run another ordinary SELECT in its open transaction."
+  - prompt: "The app now runs in two server processes. Each process has its own mutex for the review page. Why can a writer still commit between a reader’s two queries?"
+    choices:
+      - text: "A mutex loses its protection when a thread pauses."
+        why: "Pausing a thread doesn’t unlock its mutex."
+      - text: "The two processes can each acquire their own lock."
+        correct: true
+        why: "Neither process needs the other’s mutex. A database snapshot can keep the page consistent even while the other process writes."
+      - text: "A mutex can protect only one SQL statement at a time."
+        why: "A thread can hold a lock across several queries. The issue is which callers actually share that lock."
+  - prompt: "A developer tries fetching the cards first and the count last. Each query gets a fresh view. Review 5 commits between those two reads. What does the page show?"
+    choices:
+      - text: "A heading of four and four cards"
+        why: "The later count sees the newly committed fifth review."
+      - text: "A heading of five and five cards"
+        why: "The list query already finished before review 5 arrived. Its result won’t update itself."
+      - text: "A heading of five and four cards"
+        correct: true
+        why: "Moving the count to the end reverses the mismatch. The two reads still describe different moments."
+  - prompt: "A test sees four in the heading and four cards. Which extra check would rule out a writer that never saved review 5?"
+    choices:
+      - text: "Run the same count again in the reader’s original snapshot."
+        why: "That snapshot still sees four whether or not the writer committed later."
+      - text: "Count reviews for the same car in a fresh transaction after the writer finishes."
+        correct: true
+        why: "The fresh read should find five. It confirms that the original page stayed consistent while the database actually changed."
+      - text: "Check that the page issued exactly four queries."
+        why: "The query count tells us how the page was assembled. It says nothing about whether the write succeeded."
+  - prompt: "A test starts the reader and writer at the same time. It passes with four cards and a final database count of five. How would you make sure the commit actually happened between the count and the list?"
+    choices:
+      - text: "Pause after the count, complete the writer’s commit on a second connection, then resume the list query."
+        correct: true
+        why: "This forces the exact order that would expose a fresh read. The list must run after the new review has committed."
+      - text: "Make the writer sleep briefly before saving the new review."
+        why: "The reader might finish the whole page during that pause. The timing will vary across runs."
+      - text: "Start the two requests together more often and compare their results."
+        why: "Repeated runs can all pass with a late writer. The final counts alone can’t tell us when the commit happened."

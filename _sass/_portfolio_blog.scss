@@ -51,6 +51,7 @@ html[data-theme="dark"] .home-page#main .post-list .book-feature {--z-teal:#7bdb
 .report-art.brand-photo {display:block;aspect-ratio:5/2;height:auto;object-fit:cover;}
 .brand-photo--hm {object-position:50% 91%;}
 .flight-photo {object-fit:cover;object-position:50% 54%;}
+.concurrency-plot {object-fit:contain;background:#f2f6fa;}
 .heat-strip {gap:6%;font-size:13px;text-align:center;color:var(--home-muted);}
 .heat-strip > div {width:22%;max-width:112px;}
 .heat-tile {

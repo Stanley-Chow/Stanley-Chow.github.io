@@ -1,0 +1,23 @@
+<div class="lab" id="snapshot-lab" role="group" aria-label="A page load and a concurrent review" hidden>
+  <div class="lab-top">
+    <div class="modes" role="group" aria-label="Reader isolation">
+      <button data-mode="fresh" aria-pressed="true">Fresh reads</button>
+      <button data-mode="snapshot" aria-pressed="false">One snapshot</button>
+    </div>
+    <button data-reset>Reset</button>
+  </div>
+  <div class="db-view">
+    <div><span>Database</span><strong data-db>4</strong></div>
+    <div><span>Page count</span><strong data-total>—</strong></div>
+    <div><span>Review cards</span><strong data-cards>—</strong></div>
+  </div>
+  <ol class="db-log">
+    <li>Read count and averages</li>
+    <li class="writer">Another reader posts review 5</li>
+    <li>Read the list of reviews</li>
+    <li>Fetch their scores</li>
+    <li>Fetch their comments</li>
+  </ol>
+  <div class="lab-actions"><button class="primary" data-next>Next step →</button><button data-back>Back</button></div>
+  <p class="lab-note" role="status"></p>
+</div>

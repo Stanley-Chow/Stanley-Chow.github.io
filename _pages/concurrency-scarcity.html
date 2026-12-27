@@ -1,0 +1,53 @@
+---
+layout: concurrency
+portfolio_shell: true
+notebook: true
+chapter: scarcity
+title: "Concurrency · Scarcity"
+heading: "Scarcity"
+deck: "Three workers are ready to send email. The provider allows two connections. Where does the third worker wait?"
+description: "Three workers are ready to send email. The provider allows two connections. Where does the third worker wait?"
+lang: en
+author_profile: false
+permalink: /blog/concurrency/scarcity/
+---
+<div class="nb-note">Our email provider allows two connections. We already have a queue with two waiting places. <strong>Does that mean we can only send two emails at once?</strong></div>
+<p>Imagine three workers take three jobs as soon as they arrive. The queue is empty. All three workers could be sending at once.</p>
+<p>A place in the queue becomes free when a worker takes a job. A connection only becomes free when the worker finishes using it. We need to count how many connections are in use.</p>
+
+<h2 id="permits">One permit per send</h2>
+<p>A <strong>semaphore</strong> keeps a count of available permits. Start with two. Before opening a connection, a worker takes one permit. When it closes the connection, it returns the permit. If no permits are free, the next worker waits.</p>
+<p>Add four emails with the limit set to two. Before finishing a send, predict which worker will take email 4. Change the limit to one to start a new run.</p>
+{% include concurrency/queue.html %}
+<p>Workers 1 and 2 are sending. Worker 3 has already taken email 3 out of the queue and needs a permit. Email 4 still needs a worker. When worker 1 finishes, worker 3 can use the permit and worker 1 can take email 4.</p>
+<p>This model gives the oldest waiting job the next permit so you can follow the sequence. A <a href="https://eel.is/c++draft/thread.sema.cnt">C++ semaphore</a> doesn’t guarantee that order.</p>
+
+<h2 id="failures">What if a send fails?</h2>
+<p>Assume our application already has a function called <code>send_email</code>. It opens and closes a connection for one message and can throw an exception. Look at the following code and imagine the first two sends both fail.</p>
+{% include concurrency/code.html id="leak" %}
+<p>Neither worker reaches the release. No one is sending, yet the third worker waits forever. We’ve leaked both permits.</p>
+<h3 id="cleanup">Returning a permit</h3>
+<p>Tie the return of a permit to the end of a scope. In C++ the guard acquires a permit when constructed and releases it when destroyed. In Python the <a href="https://docs.python.org/3/library/threading.html#using-locks-conditions-and-semaphores-in-the-with-statement">context manager</a> does that work for us.</p>
+{% include concurrency/code.html id="safe" %}
+<p>Now an exception can still fail the email, but it won’t quietly shrink our capacity. We also need to close the actual connection on failure. A permit only keeps count.</p>
+
+<h2 id="pool">Can we reuse a connection?</h2>
+<p>Say opening a connection takes longer than sending an email. A semaphore can tell a worker that it’s allowed to open a connection. How would we give it one that’s already open?</p>
+<p>Keep two open connections in a blocking queue. A worker borrows one, uses it, then returns it. This is a <strong>connection pool</strong>. If both are in use, the queue is empty and the next worker waits.</p>
+<p>If a connection breaks, discard it and arrange a replacement. Returning a broken connection just passes the failure to the next worker. Forgetting to replace it leaves us running at half capacity.</p>
+<details><summary>Do we also need a semaphore in front of the pool?</summary><p>If the queue is the only way to borrow one of two fixed connections, it already enforces the limit. A second count would be another piece of state to keep in sync. An independent limit can make sense when it covers something else, such as all outgoing requests across several pools.</p></details>
+
+<h2 id="budget">When jobs come in different sizes</h2>
+<p>Suppose drivers can attach photos to their reviews. We’ve set aside 8 MB of memory for resizing images. A thumbnail needs 2 MB of working space and a large photo needs 6 MB. Is it safe to let two jobs run?</p>
+<p>One large photo and one thumbnail fit exactly. Two large photos need 12 MB. On the other hand, we can fit four thumbnails. A fixed limit of two jobs gets both cases wrong.</p>
+<h3 id="weights">Reserve the full amount</h3>
+<p>Give each job a <strong>weight</strong> equal to the memory it needs. Under one lock, wait until the full amount is available, then subtract it from the remaining budget. Release the lock while resizing. When the job finishes or fails, return its memory allowance under the lock and wake the waiters so they can check again.</p>
+<p>Why reserve all 6 MB together? Imagine two large jobs try to claim memory 1 MB at a time. Each gets 4 MB. Both need another 2 MB before they can start, and neither can finish to free up space. We’ve recreated the <a href="{{ '/blog/concurrency/correctness/#deadlock' | relative_url }}">deadlock from the two cars</a>.</p>
+<h3 id="fairness">Who gets the next 2 MB?</h3>
+<p>A large job is waiting for 6 MB. Every time 2 MB becomes free, another thumbnail grabs it. The large job could wait forever. That’s <strong>starvation</strong>. We could give the oldest job priority, at the cost of leaving some memory idle while it waits.</p>
+<details><summary>What would you do with a job that needs 9 MB?</summary><p>Even an empty system can’t admit it. Reject it before it joins the queue, or split the work into smaller pieces if the resizing algorithm allows it. Waiting longer can’t make an 8 MB budget larger.</p></details>
+
+<h2 id="rate">Two at once or two per second?</h2>
+<p>If each send takes a tenth of a second, two busy connections can finish roughly twenty sends per second. If a send takes two seconds, the same connections manage about one per second. The concurrency limit hasn’t changed.</p>
+<p>If the provider instead allows two <em>starts</em> per second, we need a rule that tracks time. I’d ask if a burst is allowed and whether the limit applies to a fixed clock interval or any rolling second.</p>
+<blockquote><strong>How I’d answer in an interview</strong>“What are we running out of, and when do we get it back? I’d use one permit per send, borrow from a pool if connections are expensive to open, and reserve a job’s full memory cost if sizes vary.”</blockquote>

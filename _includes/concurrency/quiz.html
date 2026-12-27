@@ -1,0 +1,34 @@
+{% assign quiz_items = site.data.concurrency_quiz[page.chapter] %}
+{% assign quiz_letters = "A,B,C,D" | split: "," %}
+<div class="lesson-quiz">
+  {% for item in quiz_items %}
+  <div data-quiz-question>
+    <div class="quiz-caption">
+      <span>Question {{ forloop.index }} of {{ forloop.length }}</span>
+      <progress aria-hidden="true" value="{{ forloop.index }}" max="{{ forloop.length }}"></progress>
+    </div>
+    <p class="quiz-prompt" tabindex="-1" id="quiz-prompt-{{ forloop.index }}">{{ item.prompt | escape }}</p>
+    <ol class="quiz-choices" aria-labelledby="quiz-prompt-{{ forloop.index }}">
+      {% for choice in item.choices %}
+      <li{% if choice.correct %} data-correct{% endif %}>
+        <span class="quiz-letter">{{ quiz_letters[forloop.index0] }}</span>
+        <span class="quiz-label">{{ choice.text | escape }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+    <details class="quiz-key">
+      <summary>Check your answer</summary>
+      {% for choice in item.choices %}
+      <p><strong>{{ quiz_letters[forloop.index0] }}{% if choice.correct %} is correct{% endif %}.</strong> <span>{{ choice.why | escape }}</span></p>
+      {% endfor %}
+    </details>
+    <div class="quiz-feedback" role="status" aria-atomic="true"></div>
+  </div>
+  {% endfor %}
+  <button type="button" class="primary" data-quiz-next hidden>Next question →</button>
+  <div data-quiz-result hidden>
+    <p class="quiz-prompt" tabindex="-1"></p>
+    <div class="quiz-review"></div>
+    <button type="button" data-quiz-retry>Try again</button>
+  </div>
+</div>

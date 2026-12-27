@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 224" role="img"
+     aria-labelledby="handoff-title handoff-desc" fill="var(--ink)" stroke-linecap="round"
+     stroke-linejoin="round" font-family="'Segoe Print', 'Chalkboard SE', 'Comic Sans MS', monospace"
+     font-size="19" text-anchor="middle">
+  <title id="handoff-title">One email queue feeds two workers</title>
+  <desc id="handoff-desc">A producer adds email jobs to the left of the queue. Job 5 is the newest, followed by job 4 and then job 3 at the head on the right. The next free worker takes job 3. Only one worker gets it.</desc>
+  <defs>
+    <pattern id="handoff-hatch" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="var(--apricot)"/>
+      <path d="M-1 11L11 -1M-1 1L1 -1M9 11L11 9M-1 0L10 11" stroke="var(--rust)" stroke-opacity=".16"/>
+    </pattern>
+  </defs>
+  <!-- Incoming email and the request that puts it on the queue. -->
+  <g stroke="var(--blue)" fill="var(--home-tint)" stroke-width="2">
+    <path d="M37 39L73 37Q77 37 77 41L79 63Q79 66 75 66L39 68Q35 68 35 64L33 43Q33 39 37 39Z"/>
+    <path d="M34 41L56 55L76 39M37 66L51 52M62 51L77 64" fill="none"/>
+    <path d="M14 87Q57 85 102 87Q110 87 110 96L111 128Q112 138 101 138Q59 136 14 139Q6 139 6 130L5 98Q5 88 14 87Z"/>
+  </g>
+  <text x="58" y="119" fill="var(--blue)">Producer</text>
+  <path d="M118 113Q132 114 151 112M141 105L152 112L141 119" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+  <!-- Oldest job at the right. Each slot belongs to a single email. -->
+  <text x="234" y="54">Email queue</text>
+  <g stroke="var(--ink)" stroke-width="2" fill="none">
+    <path d="M159 81Q220 79 311 81M159 145Q221 146 310 144"/>
+    <path d="M166 91L205 90L206 135L165 135ZM217 91L255 90L256 134L216 135Z" stroke-opacity=".7"/>
+    <path d="M267 90Q286 91 305 89L306 134L266 135Z" fill="url(#handoff-hatch)" stroke="var(--rust)"/>
+  </g>
+  <g font-size="20">
+    <text x="185" y="120">5</text>
+    <text x="236" y="120">4</text>
+    <text x="286" y="120" fill="var(--rust)" font-weight="bold">3</text>
+  </g>
+  <path d="M185 152L184 169" stroke="var(--home-muted)" stroke-width="1.6"/>
+  <path d="M286 152L287 169" stroke="var(--rust)" stroke-width="1.8"/>
+  <text x="185" y="193" fill="var(--home-muted)">tail</text>
+  <text x="287" y="193" fill="var(--rust)">head</text>
+  <!-- A choice of workers, never a broadcast. -->
+  <g stroke="var(--ink)" fill="none" stroke-width="2.2">
+    <path d="M313 112C339 111 317 48 369 47M358 40L370 47L359 54"/>
+    <path d="M313 112C340 114 321 177 369 177M359 170L370 177L358 184"/>
+    <path d="M388 22Q433 20 484 22Q493 22 493 31L494 64Q494 73 484 72L388 73Q379 72 379 65L378 33Q377 22 388 22Z"/>
+    <path d="M389 152L482 151Q494 151 493 162L494 193Q495 202 483 202Q440 201 387 203Q379 202 379 194L378 161Q378 152 389 152Z"/>
+  </g>
+  <text x="436" y="54">Worker A</text>
+  <text x="436" y="119" fill="var(--home-muted)" font-style="italic">or</text>
+  <text x="436" y="184">Worker B</text>
+</svg>

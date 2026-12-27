@@ -58,6 +58,15 @@
       action: Try the game
       extra: /projects/lemmings/#six-squares-down
       extra_label: Trace a fall
+    - title: CarCompare
+      id: carcompare
+      visual: carcompare
+      meta: Flask · MySQL · Team project
+      summary: "Our team built a site for comparing cars and reading owner reviews. I worked on the Community section. What happens if someone posts a fifth review while you’re loading the first four?"
+      url: /projects/carcompare/
+      action: Watch the demo
+      extra: /blog/concurrency/carcompare/#snapshot-lab
+      extra_label: Try the test
 - heading: Applied maths
   anchor: research--mathematical-computing
   projects:

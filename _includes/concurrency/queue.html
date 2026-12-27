@@ -1,0 +1,15 @@
+<div class="lab" id="queue-lab" role="group" aria-label="Email jobs and connection permits" hidden>
+  <div class="lab-top">
+    <label>Connection limit
+      <select aria-label="Connection limit, restarts this example"><option>1</option><option selected>2</option><option>3</option></select>
+    </label>
+    <button data-reset>Reset</button>
+  </div>
+  <div class="job-line"><strong>Queue</strong><span data-jobs></span></div>
+  <ol class="workers">
+    {% for worker in (1..3) %}<li><span>Worker {{ worker }}</span><strong></strong></li>{% endfor %}
+  </ol>
+  <div class="job-line"><span data-permits></span><span data-sent></span></div>
+  <div class="lab-actions"><button class="primary" data-add>Add email</button><button data-finish>Finish one send</button></div>
+  <p class="lab-note" role="status"></p>
+</div>

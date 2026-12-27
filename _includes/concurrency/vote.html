@@ -1,0 +1,22 @@
+<div class="lab" id="vote-lab" role="group" aria-label="Run two votes" hidden>
+  <div class="lab-top">
+    <div class="modes" role="group" aria-label="How to increment the counter">
+      <button data-mode="split" aria-pressed="true">Read / write</button>
+      <button data-mode="atomic" aria-pressed="false">Atomic</button>
+      <button data-mode="mutex" aria-pressed="false">Mutex</button>
+    </div>
+    <button data-reset>Reset</button>
+  </div>
+  <div class="vote-tally"><div><span>Shared votes</span> <b data-count>7</b></div><span>Goal <strong>9</strong></span></div>
+  <div class="trace" aria-hidden="true">
+    <div class="ticks"><span>Step</span><i>1</i><i>2</i><i>3</i><i>4</i></div>
+    <div class="lane lane-a"><strong>A</strong><span></span><span></span><span></span><span></span></div>
+    <div class="lane lane-b"><strong>B</strong><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div class="threads">
+    <div class="lane-a"><span data-local>Local copy —</span><button data-thread="A">A · Read</button></div>
+    <div class="lane-b"><span data-local>Local copy —</span><button data-thread="B">B · Read</button></div>
+  </div>
+  <div class="lab-actions"><button data-example>Show A, B, A, B</button><button data-back>Undo step</button></div>
+  <p class="lab-note" role="status"></p>
+</div>

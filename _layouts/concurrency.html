@@ -1,0 +1,66 @@
+---
+layout: default
+---
+{% assign chapters = site.data.concurrency %}
+{% for item in chapters %}{% if item.id == page.chapter %}
+  {% assign chapter_number = forloop.index %}{% assign chapter_name = item.name %}
+  {% unless forloop.first %}{% assign prior_index = forloop.index0 | minus: 1 %}{% assign prior = chapters[prior_index] %}{% endunless %}
+  {% unless forloop.last %}{% assign following = chapters[chapter_number] %}{% endunless %}
+{% endif %}{% endfor %}
+<main id="main" class="home-page nb-page" tabindex="-1">
+<article class="notebook" data-chapter="{{ page.chapter }}">
+  <aside class="nb-library">
+    <a class="nb-back" href="{{ '/blog/' | relative_url }}">← All posts</a>
+    <button class="nb-menu" aria-controls="nb-index" aria-expanded="false" hidden>Chapters</button>
+    <div class="nb-library-label">Interview notes</div>
+    <div class="nb-index" id="nb-index">
+    <details open>
+    <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 2-10 12h7l-1 8 10-13h-7l1-7Z"/></svg>Concurrency</summary>
+    <nav aria-label="Concurrency chapters" class="nb-chapters" id="chapters">
+      {% for item in chapters %}<a data-chapter-link="{{ item.id }}" href="{{ item.url | relative_url }}"{% if item.id == page.chapter %} aria-current="page"{% endif %}><span aria-hidden="true">{{ forloop.index }}</span>{{ item.name }}</a>{% endfor %}
+    </nav>
+    </details>
+    <details open>
+      <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6m-5 0v7l-6 9q-.5 2 2 2h12q2.5 0 2-2l-6-9V3M7 15h10"/></svg>Experiments</summary>
+      <nav class="nb-jumps" aria-label="Experiments">
+        <a href="{{ '/blog/concurrency/correctness/#vote-lab' | relative_url }}">Two votes</a>
+        <a href="{{ '/blog/concurrency/coordination/#handoff-lab' | relative_url }}">A full queue</a>
+        <a href="{{ '/blog/concurrency/scarcity/#queue-lab' | relative_url }}">Connection limits</a>
+        <a href="{{ '/blog/concurrency/carcompare/#snapshot-lab' | relative_url }}">The fifth review</a>
+      </nav>
+    </details>
+    <p data-finished hidden></p>
+    </div>
+  </aside>
+  <div class="nb-body">
+    <header class="nb-heading">
+      <div class="nb-kicker">Concurrency{% if page.chapter == 'carcompare' %} · Case study{% endif %}</div>
+      <h1>{{ page.heading | default: page.title | escape }}</h1>
+      <p>{{ page.deck | escape }}</p>
+    </header>
+    <div class="nb-article">
+      {{ content }}
+      <h2 id="quiz">Check your understanding</h2>
+      {% include concurrency/quiz.html %}
+    </div>
+    {% include concurrency/reading-tools.html %}
+    <footer>
+      <div class="nb-done" hidden><button data-mark aria-pressed="false">Mark as read</button><span data-read-status role="status"></span></div>
+      <nav aria-label="Continue reading" class="nb-neighbours">
+        {% if prior %}<a href="{{ prior.url | relative_url }}"><small>Previous</small>← {{ prior.name }}</a>{% else %}<a href="{{ '/blog/' | relative_url }}"><small>Back to</small>← Blog</a>{% endif %}
+        {% if following %}<a href="{{ following.url | relative_url }}"><small>Next chapter</small>{{ following.name }} →</a>{% else %}<a href="{{ '/projects/carcompare/' | relative_url }}"><small>Project demo</small>CarCompare →</a>{% endif %}
+      </nav>
+      <p class="nb-source">{% if page.chapter == 'carcompare' %}This case study follows the Community integration test in our HKU database project. The experiment simulates the queries in your browser.{% else %}I used <a href="https://www.hellointerview.com/learn/low-level-design/concurrency/{{ page.chapter }}">Hello Interview’s {{ chapter_name | downcase }} lesson</a> as a starting point. The review examples and experiments are my own study notes.{% endif %}</p>
+    </footer>
+  </div>
+  <aside class="nb-outline" aria-label="Chapter navigation">
+    <div class="nb-meter" hidden><label for="chapter-progress">Reading progress <span>0%</span></label><progress id="chapter-progress" max="100" value="0"></progress></div>
+    <strong>On this page</strong>
+    <nav aria-label="On this page">
+      {% assign parts = content | split: '<h' %}
+      {% for part in parts offset:1 %}{% assign heading_type = part | slice: 0, 6 %}{% if heading_type == '2 id="' or heading_type == '3 id="' %}<a {% if heading_type == '3 id="' %}class="nb-subhead" {% endif %}href="#{{ part | split: '"' | slice: 1 | first }}">{{ part | split: '</h' | first | split: '">' | last | strip_html }}</a>{% endif %}{% endfor %}
+      <a href="#quiz">Check your understanding</a>
+    </nav>
+  </aside>
+</article>
+</main>

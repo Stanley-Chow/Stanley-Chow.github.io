@@ -231,3 +231,11 @@
     th:nth-child(2) {width:28%;}
   }
 }
+.home-page#main .portfolio-prose .car-demo {
+  display: block;
+  margin: 0 0 30px;
+  video {display: block; width: 100%; height: auto; border-radius: 10px;}
+  figcaption {margin: 10px 0; font-size: 15px; color: var(--home-muted);}
+  summary {cursor: pointer; color: var(--global-link-color);}
+  details p {margin: 12px 0;}
+}

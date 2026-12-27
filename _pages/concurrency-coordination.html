@@ -1,0 +1,65 @@
+---
+layout: concurrency
+portfolio_shell: true
+notebook: true
+chapter: coordination
+title: "Concurrency · Coordination"
+heading: "Coordination"
+deck: "How do you give a worker a job when it might already be asleep?"
+description: "How do you give a worker a job when it might already be asleep?"
+lang: en
+author_profile: false
+permalink: /blog/concurrency/coordination/
+---
+<div class="nb-note">You submit a review. A hundred people follow that car. <strong>Should you have to wait for a hundred emails to go out before you can see what you posted?</strong></div>
+<p>We can put the email jobs in a queue and return the page. The request that adds jobs is the <strong>producer</strong>. The workers that take jobs off the queue are the <strong>consumers</strong>.</p>
+<figure class="lesson-sketch">{% include concurrency/handoff.svg %}<figcaption>The next available worker takes the oldest waiting job. Two workers may finish in a different order.</figcaption></figure>
+<h2 id="queue">What happens at 3 a.m.?</h2>
+<p>For an hour, nobody posts anything. One way to write the worker is to keep checking whether the queue is empty. That loop uses CPU for an hour to discover nothing happened.</p>
+<p>We could check once a second instead. That saves work but adds nearly a second of delay to any job that arrives just after a check. Can we sleep until there’s actually work to do?</p>
+<h2 id="wait">The wake-up we missed</h2>
+<p>Try the obvious version on paper. The worker checks the queue under a lock, finds it empty, releases the lock and then goes to sleep.</p>
+<ol>
+  <li>The worker unlocks the empty queue.</li>
+  <li>The producer puts in job 1 and signals. Nobody is asleep yet.</li>
+  <li>The worker goes to sleep. Job 1 is still sitting there.</li>
+</ol>
+<p>What if the worker keeps the lock while it sleeps? Now the producer can’t put the job in. We need to release the lock and start waiting in one step.</p>
+<h3 id="condition">Wait for a condition</h3>
+<p>A <strong>condition variable</strong> lets the worker release the lock and start waiting in one step. When the worker wakes, it takes the lock again and asks “Is there a job in the queue?”</p>
+{% include concurrency/code.html id="waiting" %}
+<p>Two details matter. First, the worker <a href="https://eel.is/c++draft/thread.condition.condvar">checks the condition under the lock</a> before sleeping. Second, it takes the job while it still holds the lock. When <code>take()</code> returns, the lock is free. The slow email send happens after that.</p>
+<details><summary>Why check again after waking?</summary><p>Say worker A wakes and worker B gets to the queue first. B takes the only job. By the time A has the lock again, the queue is empty. A may also wake without a signal. The predicate in the example handles both cases by checking again before continuing.</p></details>
+<h2 id="backpressure">What if the queue fills up?</h2>
+<p>Now a popular review arrives. Jobs enter much faster than we can send emails. An unlimited queue buys us time, but the backlog keeps consuming memory.</p>
+<p>Give the queue space for just <strong>two waiting jobs</strong>. For this exercise we have one worker. Add four emails without finishing a send. Where is email 4?</p>
+<div id="handoff-lab" class="lab" role="group" aria-label="One worker and a bounded email queue" hidden>
+  <div class="lab-top"><strong>Two waiting places</strong><button data-reset>Reset</button></div>
+  <div class="handoff">
+    <div><span>Producer</span><b data-producer></b></div>
+    <div><span>Waiting in order</span><b data-waiting></b></div>
+    <div><span>Worker</span><b data-worker></b></div>
+  </div>
+  <div class="lab-actions"><button class="primary" data-submit>Add email</button><button data-send>Finish one send</button></div>
+  <p class="lab-note" role="status"></p>
+</div>
+<p>The worker is sending email 1. Emails 2 and 3 are in the queue. The producer still holds email 4 because it can’t put it down anywhere. As soon as the worker takes email 2, a space opens up. That’s when the producer can finish submitting email 4.</p>
+<h3 id="two-conditions">Two reasons to wait</h3>
+<p>Making a fast producer slow down when the consumer falls behind is called <strong>backpressure</strong>. A bounded blocking queue lets each side wait for exactly what it needs. A worker waits for a job. A producer waits for an empty place.</p>
+{% include concurrency/code.html id="bounded" %}
+<p>In C++, one condition variable signals that there’s work and the other signals that there’s room. In Python, <a href="https://docs.python.org/3/library/queue.html"><code>Queue</code></a> already handles both.</p>
+
+<h2 id="mailbox">What if the order matters?</h2>
+<p>Now add two buttons to the page, <strong>Follow</strong> and <strong>Unfollow</strong>. I click Follow by mistake, then immediately undo it. The server queues the two requests in the order I clicked them.</p>
+<p>Worker A takes Follow and pauses. Worker B takes Unfollow and sees I’m already off the list. It finishes. A resumes and adds me to the list. Why am I still getting email?</p>
+<p>The queue did its job. It handed the requests out in order. Two workers were still free to <em>finish</em> them in the opposite order.</p>
+<h3 id="actor">Give the list an owner</h3>
+<p>One solution is an <strong>actor</strong>. Imagine each car has a private list of followers and a mailbox. We send it messages, and it finishes handling one message before it starts the next. A single worker can serve many such mailboxes as long as two workers never handle the same one at once.</p>
+<p>With Follow and Unfollow already in that order in the Honda’s mailbox, I end up off the list. A Toyota update can still run alongside them. The actor can hand independent email jobs to our shared queue so one slow send won’t hold up new subscriptions.</p>
+<details><summary>What if Unfollow reaches the server first?</summary><p>The mailbox only knows the order in which messages arrived. If the client’s latest choice must win, one option is for that client to attach a sequence number to each change. The owner can remember the latest number per subscription and ignore older changes from the same client.</p></details>
+
+<h2 id="tradeoffs">Should a web request wait?</h2>
+<p>Remember why we added a queue. We wanted to give the author a quick response. If we let a request wait forever for queue space, the author is waiting for email again.</p>
+<p>I’d ask whether an occasional missed alert is acceptable. For an optional notification we might combine several alerts into a digest. For a receipt we can’t lose, I’d save the pending work durably with the order and have a worker retry it. An in-memory queue disappears if the process crashes.</p>
+<details><summary>How would you stop a worker waiting on an empty queue?</summary><p>Protect a closing flag with the same lock. Wait until either work arrives or the queue closes. When closing, wake all waiters. Let consumers drain the remaining work and exit once the queue is closed and empty. Producers waiting for space also need to wake and stop accepting new jobs.</p></details>
+<blockquote><strong>How I’d answer in an interview</strong>“Independent emails can go to any available worker. For changes to one subscription, I’d first ask which order matters. If it’s the order we receive them, I’d route them to one owner who handles them one at a time.”</blockquote>

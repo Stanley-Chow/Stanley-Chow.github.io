@@ -1,4 +1,6 @@
 {% case include.preview %}
+{% when 'concurrency' %}
+  <img class="report-art concurrency-plot" width="520" height="210" src="{{ '/assets/images/vote-timeline.svg' | relative_url }}" alt="Threads A and B both read seven votes before either writes back eight.">
 {% when 'zoo' %}
   <a class="book-plot" href="{{ '/blog/numerical-zoo/systems.html#experiment' | relative_url }}" aria-label="Try the orbit experiment in Chapter 18">
     {% include numerical-orbit.svg %}

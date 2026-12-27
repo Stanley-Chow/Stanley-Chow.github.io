@@ -20,7 +20,7 @@ sections:
 {% for section in site.data.portfolio_projects %}
 <section class="works" id="{{ section.anchor }}">
   <h2>{{ section.heading | escape }}</h2>
-  <div class="works-grid{% if forloop.first %} works-grid--lead{% endif %}">
+  <div class="works-grid{% if section.projects.size >= 3 %} works-grid--lead{% endif %}">
     {% for item in section.projects %}
     <article id="{{ item.id }}" class="work-item{% if item.results %} work-item--lead{% endif %}">
       {% if item.legacy_anchor %}<span class="work-anchor" id="{{ item.legacy_anchor }}"></span>{% endif %}

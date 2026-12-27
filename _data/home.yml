@@ -36,7 +36,7 @@ en:
     meta: Faculty of Science · Supervised by Prof. Zhang, Zhiwen
     title: Finding a hidden heat source
     question: "I used a letter A as a heat source. Could I cut the number of unknowns from 961 to 14 and still recover the outline of the letter?"
-    explanation: "I was selected as one of the best poster presenters and invited to present at the HKU Science Undergraduate Research Colloquium."
+    explanation: "I could still make out the A. The median time for an iterative solve fell from 5.56 seconds to 48 milliseconds."
     watch: Watch the 34-second demo
     image_alt: Three models reconstruct a letter-shaped heat source from temperature measurements
     badge: 34 seconds · No audio
@@ -53,7 +53,7 @@ en:
       - title: HKU Summer Research Fellowship (SRF)
         period: "2026"
         meta: Faculty of Science · Supervised by Prof. Zhang, Zhiwen
-        body: "I compared models for reconstructing a heat source from temperature measurements. In the letter A test, a reduced model trained on letters cut the solve time from 5.56 seconds to 48 milliseconds."
+        body: "I spent the summer studying how to reconstruct heat sources from temperature measurements. I was selected as one of the best poster presenters and invited to speak at the HKU Science Undergraduate Research Colloquium."
         link: Read the overview and poster
         url: /research/parabolic-inverse-source/
       - title: Urban rail network optimization
@@ -97,8 +97,12 @@ en:
     heading: Blog
     archive: All posts
     url: /blog/
+    featured:
+      - /blog/numerical-zoo/
+      - /blog/concurrency/
+      - /blog/finding-a-shape-after-heat-has-spread/
     eyebrow: Notes & observations
-    intro: "My notes on scientific computing and the questions behind my projects."
+    intro: "Interactive notes on computing and the questions behind my projects."
     empty_title: Nothing posted yet.
     empty_body: "I’ll share notes from my projects, things I’m reading, and ideas I’m working through here."
     formats_label: Topics for future posts

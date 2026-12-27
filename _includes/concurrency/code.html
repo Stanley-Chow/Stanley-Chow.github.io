@@ -1,0 +1,15 @@
+{% assign ex = site.data.concurrency_examples[include.id] %}
+<div class="nb-code{% if ex.broken %} nb-caution{% endif %}" role="group" aria-label="{{ ex.label | escape }}">
+  <div class="nb-code-head">
+    <strong>{{ ex.label | escape }}</strong>
+    {% if ex.python %}<label hidden><span class="visually-hidden">Code language for {{ ex.label | escape }}</span><select data-language><option value="cpp">C++{{ ex.version | default: 17 }}</option><option value="python">Python</option></select></label>{% endif %}
+    {% if ex.sql %}<span>SQL</span>{% endif %}
+    <button data-copy hidden>Copy</button><span class="visually-hidden" role="status"></span>
+  </div>
+  {% if ex.cpp %}
+  <div data-code="cpp"><small>C++{{ ex.version | default: 17 }}</small>{% highlight cpp %}{{ ex.cpp }}{% endhighlight %}</div>
+  <div data-code="python"><small>Python</small>{% highlight python %}{{ ex.python }}{% endhighlight %}</div>
+  {% else %}
+  <div data-code="sql">{% highlight sql %}{{ ex.sql }}{% endhighlight %}</div>
+  {% endif %}
+</div>

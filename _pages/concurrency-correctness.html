@@ -1,0 +1,56 @@
+---
+layout: concurrency
+portfolio_shell: true
+notebook: true
+chapter: correctness
+title: "Concurrency · Correctness"
+heading: "Correctness"
+deck: "How can two requests succeed and still leave the wrong answer?"
+description: "How can two requests succeed and still leave the wrong answer?"
+lang: en
+author_profile: false
+permalink: /blog/concurrency/correctness/
+---
+<div class="nb-note">A review has seven Helpful votes. Two new readers vote. Both see a success message, yet the count stops at eight. <strong>Can you explain exactly how that happened?</strong></div>
+<h2 id="votes">Two clicks, one vote</h2>
+<p>Here’s my first attempt at the Helpful button. Each request reads the count, adds one and saves the result. I’ve even protected the read and the write separately.</p>
+{% include concurrency/code.html id="split" %}
+<p>Suppose A gets as far as reading 7. Right then the computer switches to B. What number does B see?</p>
+<figure class="lesson-sketch">{% include concurrency/race.svg %}<figcaption>Both threads read 7 before either writes. A saves 8, then B writes its own 8 over A’s.</figcaption></figure>
+<p>That’s a <strong>lost update</strong>. The final count depends on the timing of the two requests, so we have a race condition.</p>
+<p>Replay <strong>A, B, A, B</strong> below. Then reset and try <strong>A, A, B, B</strong>. Look for the first step where the two runs differ.</p>
+{% include concurrency/vote.html %}
+<p>In the second run, A finishes before B reads. B sees 8 and writes 9. We need the count to reach nine in <em>every</em> order the computer can choose.</p>
+<details><summary>Is that the same as a C++ data race?</summary>
+<p>No. The C++ example deliberately uses an atomic counter. Its separate loads and stores are well defined. An unprotected ordinary integer, with concurrent conflicting accesses and no ordering between them, could give us a <a href="https://eel.is/c++draft/intro.races">data race and undefined behaviour</a>. We couldn’t explain all its possible outcomes with this timeline.</p></details>
+
+<h2 id="increment">What has to be atomic?</h2>
+<p>Reading a value, changing it and writing it back is called a <strong>read-modify-write</strong> operation. We want the whole increment to take effect as a single step from the other thread’s point of view. That’s what <strong>atomic</strong> means here.</p>
+<p>C++ gives us an <a href="https://eel.is/c++draft/atomics.types.int">atomic increment</a>. In Python we can hold the same lock from the read through the write.</p>
+{% include concurrency/code.html id="increment" %}
+<p>Try <a href="#vote-lab">Atomic and Mutex</a> in the experiment. In Atomic mode, each thread has one move. In Mutex mode, A can pause between its two moves, but B can’t enter until A releases the lock. Both routes leave us with nine votes.</p>
+
+<h2 id="duplicates">What if both clicks were mine?</h2>
+<p>Here’s the follow-up I’d ask. Are we counting requests or distinct readers? Suppose the first request worked, but the response got lost. My browser retries. If I get only one vote, the correct answer is eight.</p>
+<p>One tempting fix is to check whether my ID is on the list before counting the vote. But if both requests check before either adds my ID, both can decide I’m a new voter. This is a <strong>check-then-act</strong> race.</p>
+<p>I’d store a set of reader IDs on each review. A set can only contain my ID once. Its size gives us the count, so there’s one less number to keep in sync.</p>
+{% include concurrency/code.html id="reader" %}
+<p>A <strong>mutex</strong> lets one thread at a time enter the protected part of the code, called a critical section. Every path that uses this set, including a path that only reads the count, must follow the same rule.</p>
+
+<h2 id="locks">How much should we lock?</h2>
+<p>You vote for a review of the Honda. I vote for a review of the Toyota. Is there any reason for you to wait for me?</p>
+<h3 id="lock-size">One lock or many?</h3>
+<p>One lock around all the reviews is easy to reason about. It also makes us take turns. With <strong>one lock per review</strong>, as in the code above, we can vote independently. The catch is that everyone voting on the Honda review must reach the same review object. If each request creates its own lock, both threads can enter the critical section at once.</p>
+<h3 id="readers">What if most people only read?</h3>
+<p>A <a href="https://eel.is/c++draft/thread.sharedmutex.requirements">read-write lock</a> lets several readers hold a shared lock together. A writer needs exclusive access. That can help when a read involves scanning a long list. If a read just returns the size of a set, I’d measure before switching. Managing the extra readers has a cost too.</p>
+<h3 id="owner">One owner per review</h3>
+<p>Another option is to give one worker sole access to the set. Send that worker each vote and each request for the current count. It handles one message at a time. This makes a multi-step decision easy to follow, but even a quick read can get stuck behind a queue of votes.</p>
+<p>For a simple counter I’d stick with the atomic increment. If a vote also changes a list of readers and a score, making the counter atomic leaves the other changes exposed. One mutex covering all three values or a single owner can keep the whole update together.</p>
+
+<h2 id="deadlock">When two locks are worse than one</h2>
+<p>Imagine a moderator moving a review between cars. Each car has a lock. A takes the Honda lock first and B takes the Toyota lock first. Each needs the other car before it can finish.</p>
+<figure class="lesson-sketch">{% include concurrency/deadlock.svg %}<figcaption>Follow the arrows. Neither request can reach the instruction that releases its first lock.</figcaption></figure>
+<p>This cycle is a <strong>deadlock</strong>. Waiting longer won’t help. Instead, give each car a unique ID and always lock the lower ID first, even on the reverse trip. One thread will have to wait before it holds either lock. The other can finish.</p>
+<p>For two distinct mutexes, C++17 also provides <a href="https://eel.is/c++draft/thread.lock.scoped"><code>std::scoped_lock</code></a>, which can acquire both with deadlock avoidance.</p>
+<details><summary>Try it with a transfer between two accounts</summary><p>Account 4 sends money to account 9 just as account 9 sends money to account 4. Which lock comes first? Both transfers should take 4, then 9. Once both locks are held, check the source balance and update both accounts before releasing either lock.</p></details>
+<blockquote><strong>How I’d answer in an interview</strong>“Are we counting requests or readers? For requests, I’d use an atomic increment. For readers, I’d put the IDs in a set and protect it with one mutex per review. That assumes all requests for the review reach the same object.”</blockquote>

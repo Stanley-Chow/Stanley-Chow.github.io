@@ -1,0 +1,44 @@
+---
+layout: concurrency
+portfolio_shell: true
+notebook: true
+chapter: carcompare
+title: "Concurrency · CarCompare"
+heading: "Four reviews or five?"
+deck: "A concurrency test from CarCompare, our database course project at HKU."
+description: "A concurrency test from CarCompare, our database course project at HKU."
+lang: en
+author_profile: false
+permalink: /blog/concurrency/carcompare/
+---
+<p>On a car’s page, the heading says <strong>4 reviews</strong>. Count the cards underneath and you find five. Which query got it wrong?</p>
+<p>I worked on the Community section of <a href="{{ '/projects/carcompare/' | relative_url }}">CarCompare</a>. This example comes from a test that deliberately saves a new review while a page is loading. You can make the count and list disagree even when both queries return exactly what you asked for.</p>
+
+<h2 id="queries">What happens during one page load?</h2>
+<p>We need four reads for the review section. First we calculate the count and average scores. Then we fetch the review cards, their scores and their comments.</p>
+<p>Suppose there are four reviews when the first query runs. Right after it finishes, a second database connection saves review 5 and all its scores. It <strong>commits</strong> the transaction, making those changes available to new readers.</p>
+<div class="nb-note"><strong>Make a prediction.</strong> If I refresh the page once everything has finished, I expect to see five. But what should the page that’s already loading show?</div>
+
+<h2 id="carcompare">Pause between queries</h2>
+<p>Step through <strong>Fresh reads</strong>. Watch the three numbers after the third step. Then switch to <strong>One snapshot</strong> and repeat the same sequence.</p>
+{% include concurrency/snapshot.html %}
+<p>With fresh reads, the count sees four and the list sees five. Both were right when we asked. The page is answering two questions about the same car at two different moments.</p>
+<p>We could try asking for the count last. That only moves the gap. A concurrent insert could now leave us with four cards under a heading that says five.</p>
+
+<h2 id="snapshot">What does a snapshot buy us?</h2>
+<p>Imagine taking a photo of the reviews when the first query runs. A <strong>snapshot</strong> lets us consult that same view for the rest of the page, while the other connection still gets to commit.</p>
+<p>In our test the car has <code>variant_id = 2</code>. Here’s a shorter version of the reader’s transaction, showing the count and list. The test uses MySQL’s InnoDB engine.</p>
+{% include concurrency/code.html id="snapshot" %}
+<p>At <code>REPEATABLE READ</code>, the first ordinary consistent read establishes the view for the rest of these reads. At <code>READ COMMITTED</code>, each consistent read gets a fresh view. Starting a transaction alone doesn’t tell us which behaviour we’ll get.</p>
+<details><summary>Does this apply to every SQL statement?</summary><p>We’re talking about ordinary nonlocking reads in a transaction that only reads. Locking reads and updates follow different rules. The <a href="https://dev.mysql.com/doc/refman/8.0/en/innodb-consistent-read.html">MySQL manual on consistent reads</a> also explains what happens if the transaction makes its own changes.</p></details>
+
+<h2 id="test">Why the test expects 4, 4, 5</h2>
+<p>We could start two requests at once and hope the second one lands between queries. That might pass simply because the writer was a little too slow.</p>
+<p>Instead, the test intercepts the first query. After it runs, the test commits the new review through another connection before the page can fetch the list. Then it checks three things.</p>
+<ul>
+  <li>The heading says <strong>4</strong>.</li>
+  <li>The rendered page contains <strong>4</strong> review cards.</li>
+  <li>A new database query finds <strong>5</strong> reviews.</li>
+</ul>
+<p>The third check is my favourite. Without it, a broken writer that never saved anything could give us four and four for exactly the wrong reason.</p>
+<blockquote><strong>How I’d answer in an interview</strong>“I’d use one consistent snapshot for the whole page. A mutex in one server can’t stop another connection from committing. To test it, I’d force a commit between the first two reads, then check both the page and a fresh query.”</blockquote>

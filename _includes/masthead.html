@@ -17,7 +17,13 @@
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
       <nav class="portfolio-nav" aria-label="{{ nav_copy.ui.primary | escape }}">
-        <a class="portfolio-nav__title {% if page.url == '/' or page.url == '/zh/' %}selected{% endif %}" href="{{ nav_copy.nav.first.url | relative_url }}">{{ nav_copy.ui.brand | escape }}</a>
+        <a class="portfolio-nav__title {% if page.url == '/' or page.url == '/zh/' %}selected{% endif %}" href="{{ nav_copy.nav.first.url | relative_url }}">{% if page.notebook %}<svg viewBox="0 0 31 28" width="29" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 24C12 21 7 20 2 20V3q9 0 13.5 4Q20 3 29 3v17c-5 0-10 1-13.5 4Zm0 0V7"/><path d="M6 9q3 0 6 1.7M6 13q3 0 6 1.7M25 9q-3 0-6 1.7M25 13q-3 0-6 1.7"/></svg>{% endif %}{{ nav_copy.ui.brand | escape }}</a>
+        {% if page.notebook %}
+        <button class="nb-search-open" data-search-open aria-haspopup="dialog" aria-label="Search the notebook" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="19" height="19" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg>
+          <span>Search</span><kbd>Ctrl K</kbd>
+        </button>
+        {% endif %}
         <ul class="portfolio-nav__links">{{ nav_items }}</ul>
         <button type="button" id="theme-toggle" class="portfolio-nav__theme" aria-label="{{ nav_copy.ui.theme | escape }}" title="{{ nav_copy.ui.theme | escape }}"><span id="theme-icon" aria-hidden="true">◐</span></button>
         <details class="portfolio-nav__mobile">

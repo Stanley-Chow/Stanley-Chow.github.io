@@ -1,0 +1,29 @@
+<div class="nb-tools" role="group" aria-label="Reading tools" hidden>
+  <button data-narrate hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg>
+    <span>Listen</span>
+  </button>
+  <button data-stop hidden aria-label="Stop reading"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1"/></svg></button>
+  <button data-focus hidden aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>
+    <span>Focus</span>
+  </button>
+  <a href="#quiz" data-quiz-link>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="var(--paper)"/><path d="m8 14 3 3 5-6"/></svg>
+    Quiz
+  </a>
+  <span data-speech-status role="status"></span>
+</div>
+<dialog class="nb-search" aria-label="Search all chapters">
+  <div class="nb-search-head">
+    <input type="search" autocomplete="off" aria-label="Search terms" placeholder="Search all five chapters" autofocus>
+    <button data-search-close>Close</button>
+  </div>
+  <p role="status"></p>
+  <nav aria-label="Search results"></nav>
+</dialog>
+<dialog class="nb-viewer" aria-label="Enlarged diagram">
+  <div><button type="button" autofocus>Close</button></div>
+  <div class="nb-stage" role="region" aria-label="Diagram" tabindex="0"></div>
+  <p></p>
+</dialog>

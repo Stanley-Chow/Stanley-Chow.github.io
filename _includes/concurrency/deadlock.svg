@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 256" role="img"
+     aria-labelledby="deadlock-title deadlock-desc" fill="var(--ink)" stroke-linecap="round"
+     stroke-linejoin="round" font-family="'Segoe Print', 'Chalkboard SE', 'Comic Sans MS', monospace"
+     font-size="20" text-anchor="middle">
+  <title id="deadlock-title">Two threads in a circular wait</title>
+  <desc id="deadlock-desc">Thread A holds the Honda lock and waits for the Toyota lock held by thread B. Thread B holds the Toyota lock and waits for the Honda lock held by thread A. Neither can proceed.</desc>
+  <defs>
+    <g id="deadlock-key" fill="none" stroke="currentColor" stroke-width="2.4">
+      <path d="M4 12L4 8C4 -3 18 -3 18 8L18 12"/>
+      <path d="M2 12L19 11Q22 11 22 14L22 25Q22 28 19 28L3 29Q0 29 0 26L0 15Q0 12 2 12Z"/>
+      <path d="M11 19L11 23" stroke-width="3"/>
+    </g>
+  </defs>
+  <g fill="none" stroke-width="2.3">
+    <path d="M104 73C145 23 347 21 395 74M378 67L396 75L391 57" stroke="var(--blue)"/>
+    <path d="M396 183C351 235 146 233 105 182M110 199L104 181L122 188" stroke="var(--rust)"/>
+  </g>
+  <text x="250" y="24" fill="var(--blue)">waits for Toyota</text>
+  <text x="250" y="247" fill="var(--rust)">waits for Honda</text>
+  <g stroke-width="2.2">
+    <path d="M27 85Q80 87 187 84Q202 84 201 98L202 158Q201 171 190 171Q102 169 25 172Q10 171 11 159L10 99Q10 84 27 85Z"
+          stroke="var(--blue)" fill="var(--home-tint)"/>
+    <path d="M311 84Q391 87 474 84Q489 84 489 99L490 156Q490 172 476 171Q394 170 313 172Q298 171 299 158L298 99Q298 83 311 84Z"
+          stroke="var(--rust)" fill="var(--apricot)"/>
+  </g>
+  <g font-weight="bold" font-size="21">
+    <text x="106" y="116" fill="var(--blue)">Thread A</text>
+    <text x="394" y="116" fill="var(--rust)">Thread B</text>
+  </g>
+  <use href="#deadlock-key" x="26" y="127" color="var(--blue)"/>
+  <use href="#deadlock-key" x="314" y="127" color="var(--rust)"/>
+  <text x="123" y="151">holds Honda</text>
+  <text x="411" y="151">holds Toyota</text>
+</svg>

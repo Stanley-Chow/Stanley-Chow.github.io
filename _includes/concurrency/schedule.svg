@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 246" role="img"
+     aria-labelledby="schedule-title schedule-desc" fill="var(--ink)" stroke-linecap="round"
+     stroke-linejoin="round" font-family="'Segoe Print', 'Chalkboard SE', 'Comic Sans MS', monospace"
+     font-size="19" text-anchor="middle">
+  <title id="schedule-title">The same two threads on one core and on two</title>
+  <desc id="schedule-desc">Time runs from left to right. One core alternates between A, B, A and B. With two cores, A runs twice on one core while B runs twice on the other. Both finish at the second time marker in this example.</desc>
+  <defs>
+    <pattern id="schedule-blue" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="var(--home-tint)"/>
+      <path d="M-1 10L10 -1M-1 1L1 -1M8 10L10 8" stroke="var(--blue)" stroke-opacity=".17" stroke-width="1.3"/>
+    </pattern>
+    <pattern id="schedule-rust" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="var(--apricot)"/>
+      <path d="M-1 -1L10 10M-1 8L1 10M8 -1L10 1" stroke="var(--rust)" stroke-opacity=".18" stroke-width="1.3"/>
+    </pattern>
+    <g id="schedule-a" fill="var(--blue)">
+      <path d="M7 1Q39 -1 77 1Q84 1 83 9L84 35Q83 42 77 42L7 43Q0 43 0 36L1 7Q1 0 8 1Z"
+            fill="url(#schedule-blue)" stroke="var(--blue)" stroke-width="2"/>
+      <text x="42" y="30" font-size="23" font-weight="bold">A</text>
+    </g>
+    <g id="schedule-b" fill="var(--rust)">
+      <path d="M8 1L75 0Q84 0 83 8L84 36Q83 43 77 42Q46 43 7 42Q1 42 1 36L0 8Q0 0 8 1Z"
+            fill="url(#schedule-rust)" stroke="var(--rust)" stroke-width="2"/>
+      <text x="42" y="30" font-size="23" font-weight="bold">B</text>
+    </g>
+  </defs>
+  <text x="51" y="28" fill="var(--home-muted)">time</text>
+  <g fill="none" stroke="var(--home-muted)">
+    <path d="M101 20Q266 18 489 21M477 14L490 21L476 27" stroke-width="2"/>
+    <path d="M119 16V26M211 15V25M303 16V26M395 16V26" stroke-width="2"/>
+    <path d="M119 32V235M211 32V235M303 32V235M395 32V108M487 32V108"
+          stroke-dasharray="3 6" stroke-opacity=".46"/>
+  </g>
+  <text x="49" y="81">1 core</text>
+  <use href="#schedule-a" x="123" y="52"/>
+  <use href="#schedule-b" x="215" y="52"/>
+  <use href="#schedule-a" x="307" y="52"/>
+  <use href="#schedule-b" x="399" y="52"/>
+  <text x="49" y="185">2 cores</text>
+  <path d="M107 131Q97 130 98 142L98 165Q99 177 90 178Q99 178 98 189L97 214Q98 226 107 226"
+        fill="none" stroke="var(--ink)" stroke-width="2"/>
+  <use href="#schedule-a" x="123" y="130"/>
+  <use href="#schedule-a" x="215" y="130"/>
+  <use href="#schedule-b" x="123" y="184"/>
+  <use href="#schedule-b" x="215" y="184"/>
+  <path d="M361 178Q341 189 310 179M321 176L310 179L318 187" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+  <text x="420" y="173" transform="rotate(-4 420 173)">both</text>
+  <text x="420" y="198" transform="rotate(-4 420 198)">done</text>
+</svg>

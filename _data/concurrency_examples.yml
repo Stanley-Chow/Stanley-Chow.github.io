@@ -1,0 +1,300 @@
+shared:
+  label: What does each request see?
+  cpp: |
+    #include <atomic>
+
+    std::atomic<int> votes{7};
+
+    int read_count() {
+        int seen = votes.load();
+        return seen;
+    }
+  python: |
+    from threading import Lock
+
+    votes = 7
+    gate = Lock()
+
+    def read_count():
+        with gate:
+            seen = votes
+        return seen
+split:
+  label: A gap between reading and writing
+  broken: true
+  cpp: |
+    #include <atomic>
+
+    std::atomic<int> votes{7};
+
+    void vote() {
+        int seen = votes.load();
+        votes.store(seen + 1);
+    }
+  python: |
+    from threading import Lock
+
+    gate = Lock()
+    votes = 7
+
+    def vote():
+        global votes
+        with gate:
+            seen = votes
+        # Another click can run here.
+        with gate:
+            votes = seen + 1
+increment:
+  label: Keep the increment together
+  cpp: |
+    #include <atomic>
+
+    std::atomic<int> votes{7};
+
+    void vote() {
+        votes.fetch_add(1);
+    }
+  python: |
+    from threading import Lock
+
+    gate = Lock()
+    votes = 7
+
+    def vote():
+        global votes
+        with gate:
+            votes += 1
+reader:
+  label: One set of readers per review
+  cpp: |
+    #include <mutex>
+    #include <set>
+
+    class Review {
+        std::mutex gate;
+        std::set<int> readers;
+
+    public:
+        std::size_t vote(int id) {
+            std::lock_guard hold(gate);
+            readers.insert(id);
+            return readers.size();
+        }
+    };
+  python: |
+    from threading import Lock
+
+    class Review:
+        def __init__(self):
+            self.gate = Lock()
+            self.readers = set()
+
+        def vote(self, reader_id):
+            with self.gate:
+                self.readers.add(reader_id)
+                return len(self.readers)
+waiting:
+  label: Wait for a job, then claim it
+  cpp: |
+    #include <condition_variable>
+    #include <mutex>
+    #include <queue>
+
+    std::mutex gate;
+    std::condition_variable ready;
+    std::queue<int> jobs;
+
+    void submit(int id) {
+        {
+            std::lock_guard hold(gate);
+            jobs.push(id);
+        }
+        ready.notify_one();
+    }
+
+    int take() {
+        std::unique_lock lock(gate);
+        ready.wait(lock, [] {
+            return !jobs.empty();
+        });
+        int id = jobs.front();
+        jobs.pop();
+        return id;
+    }
+  python: |
+    from collections import deque
+    from threading import Condition
+
+    ready = Condition()
+    jobs = deque()
+
+    def submit(job_id):
+        with ready:
+            jobs.append(job_id)
+            ready.notify()
+
+    def take():
+        with ready:
+            ready.wait_for(lambda: bool(jobs))
+            return jobs.popleft()
+bounded:
+  label: Leave room for just two waiting jobs
+  cpp: |
+    #include <condition_variable>
+    #include <mutex>
+    #include <queue>
+
+    std::mutex gate;
+    std::condition_variable room, ready;
+    std::queue<int> jobs;
+
+    void submit(int id) {
+        std::unique_lock lock(gate);
+        room.wait(lock, [] {
+            return jobs.size() < 2;
+        });
+        jobs.push(id);
+        ready.notify_one();
+    }
+
+    int take() {
+        std::unique_lock lock(gate);
+        ready.wait(lock, [] {
+            return !jobs.empty();
+        });
+        int id = jobs.front();
+        jobs.pop();
+        room.notify_one();
+        return id;
+    }
+  python: |
+    from queue import Queue
+
+    jobs = Queue(maxsize=2)
+
+    def submit(job_id):
+        jobs.put(job_id)
+
+    def take():
+        return jobs.get()
+leak:
+  label: A failed send loses a permit
+  broken: true
+  version: 20
+  cpp: |
+    #include <semaphore>
+
+    std::counting_semaphore<2> slots{2};
+
+    void deliver(int id) {
+        slots.acquire();
+        send_email(id);  // Can throw
+        slots.release();
+    }
+  python: |
+    from threading import BoundedSemaphore
+
+    slots = BoundedSemaphore(2)
+
+    def deliver(job_id):
+        slots.acquire()
+        send_email(job_id)  # Can raise
+        slots.release()
+safe:
+  label: Return the permit on every exit
+  version: 20
+  cpp: |
+    #include <semaphore>
+
+    std::counting_semaphore<2> slots{2};
+
+    struct Permit {
+        Permit() { slots.acquire(); }
+        ~Permit() { slots.release(); }
+        Permit(const Permit&) = delete;
+        Permit& operator=(const Permit&) = delete;
+    };
+
+    void deliver(int id) {
+        Permit guard;
+        send_email(id);
+    }
+  python: |
+    from threading import BoundedSemaphore
+
+    slots = BoundedSemaphore(2)
+
+    def deliver(job_id):
+        with slots:
+            send_email(job_id)
+snapshot:
+  label: One page request
+  sql: |
+    SET TRANSACTION ISOLATION LEVEL
+      REPEATABLE READ;
+    START TRANSACTION;
+
+    SELECT COUNT(*) FROM reviews
+    WHERE variant_id = 2;
+
+    -- Another connection commits here.
+
+    SELECT id FROM reviews
+    WHERE variant_id = 2;
+    -- Read scores and comments for this car.
+
+    COMMIT;
+
+views:
+  label: Count each page opening
+  cpp: |
+    #include <atomic>
+
+    std::atomic<int> opens{0};
+
+    void opened() {
+        opens.fetch_add(1);
+    }
+  python: |
+    from threading import Lock
+
+    gate = Lock()
+    opens = 0
+
+    def opened():
+        global opens
+        with gate:
+            opens += 1
+rating:
+  label: Keep the total and count together
+  cpp: |
+    #include <mutex>
+
+    std::mutex gate;
+    int total = 0, count = 0;
+
+    void rate(int stars) {
+        std::lock_guard hold(gate);
+        total += stars;
+        ++count;
+    }
+
+    double average() {
+        std::lock_guard hold(gate);
+        return count ? double(total) / count : 0.0;
+    }
+  python: |
+    from threading import Lock
+
+    gate = Lock()
+    total = count = 0
+
+    def rate(stars):
+        global total, count
+        with gate:
+            total += stars
+            count += 1
+
+    def average():
+        with gate:
+            return total / count if count else 0.0

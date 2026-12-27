@@ -3,7 +3,7 @@ title: "Heat Source Reconstruction: Can You Still See the A?"
 date: 2026-10-01
 lang: en
 kind: "HKU SRF · Research brief"
-summary: "Heat blurs the outline of its source. In my HKU summer research, I tested how much of that outline a smaller model could recover from one noisy image."
+summary: "I trained one model on letters and another on circles. From the same temperature map, one recovered an A and the other a ring."
 topic: "Applied maths"
 feature_order: 3
 preview: heat

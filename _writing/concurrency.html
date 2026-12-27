@@ -1,0 +1,98 @@
+---
+layout: concurrency
+portfolio_shell: true
+notebook: true
+chapter: intro
+permalink: /blog/concurrency/
+title: "Concurrency, one step at a time"
+heading: "Introduction"
+deck: "How to spot a concurrency problem and explain your solution in an interview."
+date: 2026-12-27
+lang: en
+author_profile: false
+kind: Interactive notebook
+topic: Software
+feature_order: 1.5
+preview: concurrency
+summary: "What if two people click at the same time? Five short lessons on concurrency, from a missing vote to a database test in CarCompare."
+description: "Learn concurrency through everyday interview questions, C++ and Python examples, interactive experiments and a database test in CarCompare."
+published: true
+---
+<p>When I practise for software engineering interviews, I keep running into the same follow-up. <em>What happens if two people do that at the same time?</em></p>
+<p>It comes up in everyday software, from booking a seat to posting a review. Yet very few of the courses I’ve taken at HKU have covered concurrency in depth. I wrote this notebook to practise working through these problems and explaining my reasoning out loud.</p>
+
+<p>Sometimes the question starts with a perfectly ordinary feature. You design a review page, add a Helpful button, then the interviewer asks about two simultaneous votes. Other times the whole problem is about concurrency. You might be asked to design a pool of workers that shares a handful of database connections.</p>
+<div class="nb-note"><strong>Where do we start?</strong> For the first four lessons, assume a single running program. In the <a href="{{ '/blog/concurrency/carcompare/' | relative_url }}">CarCompare case study</a> we’ll let a separate database connection change the data under our feet.</div>
+
+<h2 id="threads">How threads run</h2>
+<p>One running instance of a program is a <strong>process</strong>. Inside it, a <strong>thread</strong> is a sequence of instructions that the computer can pause and resume. If my click is handled by A and yours by B, the computer can pause A halfway through, run B, then come back to A.</p>
+<p>Our requests overlap in time. That’s <strong>concurrency</strong>. When the computer actually runs both at the same instant, we also have <strong>parallelism</strong>.</p>
+<figure class="lesson-sketch">{% include concurrency/schedule.svg %}<figcaption>Each thread has two pieces of work. On a single core they take turns.</figcaption></figure>
+<h3 id="first-question">Where did the vote go?</h3>
+<p>A review has seven helpful votes. We both click Helpful, and the server accepts both clicks. We refresh the page and see eight. Could that happen on a single core?</p>
+<p>Imagine 7 written on a board. I copy the number onto a piece of paper. Before I can change the board, you copy it too. We each add one to our own number and take turns writing our answers on the board.</p>
+<p>I write 8. You write 8 over it. We’ve just lost a vote without ever touching the board at the same instant.</p>
+<h3 id="memory">Shared state and local copies</h3>
+<p>Two threads in a process can access the same objects in memory. Each also has its own stack of function calls. In the example below, <code>votes</code> is the board. Each call has its own piece of paper, <code>seen</code>.</p>
+{% include concurrency/code.html id="shared" %}
+<p>The read itself is protected. Once A has copied 7, a change to <code>votes</code> won’t update A’s copy. We’ll use that gap to reproduce the bug in the <a href="{{ '/blog/concurrency/correctness/#vote-lab' | relative_url }}">two-thread experiment</a>.</p>
+<details><summary>Is a local variable always private?</summary><p>A variable can be local while the object it points to is shared. Copying an integer gives us two values. Copying a pointer gives us two ways to reach the same object.</p></details>
+
+<h2 id="tools">Five tools worth knowing</h2>
+<p>For each tool, I like to ask what promise it makes. If you already use these in your own code, jump to the <a href="#reference">language reference</a> or try <a href="#choose">identifying the problem</a>.</p>
+<h3 id="atomics">Atomic operations</h3>
+<p>Suppose we only want to count the number of times a review is opened. We don’t need the readers’ names. We just need each open to add one, no matter when the next thread runs.</p>
+{% include concurrency/code.html id="views" %}
+<p>In C++, <code>fetch_add</code> makes the increment appear to other threads as one indivisible operation. That’s what <strong>atomic</strong> means. In Python we can keep the same promise by holding a lock across the increment.</p>
+
+<h3 id="mutex">Mutexes</h3>
+<p>Now the page shows the average rating. A new rating changes both the total score and the number of ratings. Reading the new total with the old count could give us an average above five stars.</p>
+{% include concurrency/code.html id="rating" %}
+<p>Only one thread can hold this mutex at a time. We use it for both the update and the read. That way anyone calculating the average sees two numbers that belong together.</p>
+
+<h3 id="semaphore">Semaphores</h3>
+<p>We have ten workers but only two connections to an email service. A mutex would make one worker wait even when the second connection is free. A <strong>semaphore</strong> starts with two permits instead. Each sender borrows one, and a third sender waits until someone gives one back.</p>
+<p>It’s worth asking what happens when the send fails. In <a href="{{ '/blog/concurrency/scarcity/#failures' | relative_url }}">Scarcity</a>, we’ll break the service with two exceptions and fix it by changing when we return the permits.</p>
+
+<h3 id="condition">Condition variables</h3>
+<p>What should an email worker do when there’s nothing to send? A <strong>condition variable</strong> lets it sleep until it has a reason to check again. The worker gives up the lock as it starts waiting so the producer can add a job.</p>
+<div class="nb-note"><strong>A signal is a reason to look.</strong> Another worker might have taken the job before we got the lock back. The test that matters is still “Is there a job in the queue?”</div>
+
+<h3 id="blocking-queue">Blocking queues</h3>
+<p>Put that lock and wait logic behind two operations, adding a job and taking one. Now the web request can submit an email and move on. If the queue is empty, the next worker waits. A bounded queue can also make the producer wait when it’s full.</p>
+<p>Python provides <code>queue.Queue</code>. With C++ we can build the same behaviour from a queue, a mutex and condition variables. You can <a href="{{ '/blog/concurrency/coordination/#backpressure' | relative_url }}">fill a two-place queue</a> to see exactly where the next job ends up.</p>
+
+<h2 id="reference">Language reference</h2>
+<p>I use this table after I can describe the failure. Each row gives one way to keep a particular promise.</p>
+<div class="nb-table" tabindex="0" role="region" aria-label="Concurrency tools in C++ and Python"><table>
+  <thead><tr><th>What needs to happen?</th><th>C++</th><th>Python</th></tr></thead>
+  <tbody>
+    <tr><th><a href="{{ '/blog/concurrency/correctness/#increment' | relative_url }}">Count every increment</a></th><td><code>atomic::fetch_add</code></td><td>Lock the increment</td></tr>
+    <tr><th><a href="{{ '/blog/concurrency/correctness/#duplicates' | relative_url }}">Keep a decision together</a></th><td><code>std::mutex</code></td><td><code>threading.Lock</code></td></tr>
+    <tr><th><a href="{{ '/blog/concurrency/coordination/#wait' | relative_url }}">Wait until a condition holds</a></th><td><code>condition_variable</code></td><td><code>threading.Condition</code></td></tr>
+    <tr><th><a href="{{ '/blog/concurrency/coordination/#backpressure' | relative_url }}">Hand off jobs in order</a></th><td>Queue with a mutex and conditions</td><td><code>queue.Queue</code></td></tr>
+    <tr><th><a href="{{ '/blog/concurrency/scarcity/#permits' | relative_url }}">Limit simultaneous sends</a></th><td><code>counting_semaphore</code> (C++20)</td><td><code>BoundedSemaphore</code></td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="choose">Three kinds of interview questions</h2>
+<p>Take the same review page and change one detail of the question. Notice how quickly the tool we need changes.</p>
+<div class="nb-map">
+  <a href="{{ '/blog/concurrency/correctness/' | relative_url }}"><b>Correctness</b><span>Two votes arrived. Why did only one count?</span></a>
+  <a href="{{ '/blog/concurrency/coordination/' | relative_url }}"><b>Coordination</b><span>A review was posted. How does a sleeping worker find out?</span></a>
+  <a href="{{ '/blog/concurrency/scarcity/' | relative_url }}"><b>Scarcity</b><span>Three workers are ready. Who gets the two connections?</span></a>
+</div>
+<p>One feature can have all three problems. A queue can pass a job to a worker, but it can’t tell us whether that reader already voted. A connection limit can protect the email service while the queue keeps growing.</p>
+
+<h2 id="next">Where to start</h2>
+<p>Start with <a href="{{ '/blog/concurrency/correctness/' | relative_url }}">Correctness</a>. Try to lose a vote on purpose, then change the question. If both clicks came from the same reader, is eight still the wrong answer?</p>
+<div class="nb-legacy" hidden>
+  <a id="votes" href="{{ '/blog/concurrency/correctness/#votes' | relative_url }}">Votes</a>
+  <a id="vote-lab" href="{{ '/blog/concurrency/correctness/#vote-lab' | relative_url }}">Voting experiment</a>
+  <a id="locks" href="{{ '/blog/concurrency/correctness/#locks' | relative_url }}">Locks</a>
+  <a id="queue" href="{{ '/blog/concurrency/coordination/#queue' | relative_url }}">Queue</a>
+  <a id="queue-lab" href="{{ '/blog/concurrency/scarcity/#queue-lab' | relative_url }}">Permits</a>
+  <a id="carcompare" href="{{ '/blog/concurrency/carcompare/' | relative_url }}">CarCompare</a>
+  <a id="snapshot-lab" href="{{ '/blog/concurrency/carcompare/#snapshot-lab' | relative_url }}">Snapshot</a>
+  <a id="practice" href="#quiz">Practice</a>
+</div>

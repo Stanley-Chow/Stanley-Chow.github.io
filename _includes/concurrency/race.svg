@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 356" role="img"
+     aria-labelledby="race-title race-desc" fill="var(--ink)" stroke-linecap="round"
+     stroke-linejoin="round" font-family="'Segoe Print', 'Chalkboard SE', 'Comic Sans MS', monospace"
+     font-size="20" text-anchor="middle">
+  <title id="race-title">Two votes leave the shared count at eight</title>
+  <desc id="race-desc">Time runs down the page. A reads 7 from the counter, then B also reads 7. Each adds one to its own copy. A writes 8 to the counter. B writes 8 over it, losing one vote.</desc>
+  <defs>
+    <pattern id="race-hatch" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect width="9" height="9" fill="var(--paper)"/>
+      <path d="M-1 10L10 -1M-1 1L1 -1M8 10L10 8" stroke="var(--home-muted)" stroke-opacity=".16" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+
+  <g font-weight="bold">
+    <text x="98" y="26" fill="var(--blue)">Thread A</text>
+    <text x="262" y="26">Shared count</text>
+    <text x="426" y="26" fill="var(--rust)">Thread B</text>
+  </g>
+  <g fill="none" stroke-width="2.1">
+    <path d="M50 36Q85 34 146 35" stroke="var(--blue)"/>
+    <path d="M194 35Q259 37 330 34" stroke="var(--ink)"/>
+    <path d="M377 35Q430 33 474 36" stroke="var(--rust)"/>
+  </g>
+  <g fill="none" stroke="var(--home-muted)" stroke-width="1.8">
+    <path d="M98 45Q96 171 99 306M426 45Q429 189 426 306" stroke-dasharray="4 6" stroke-opacity=".66"/>
+    <path d="M262 44Q260 166 263 286" stroke-opacity=".7"/>
+    <path d="M21 61Q19 93 20 141M20 209Q22 252 20 297M13 284L20 298L27 284"/>
+  </g>
+  <text x="20" y="182" transform="rotate(-90 20 175)" fill="var(--home-muted)">time</text>
+
+  <g stroke="var(--ink)" fill="url(#race-hatch)" stroke-width="2">
+    <path d="M242 57Q262 55 282 57Q289 57 288 65L289 91Q289 99 282 99L243 100Q235 100 235 92L236 65Q235 57 242 57Z"/>
+    <path d="M243 128L282 127Q290 128 289 136L288 162Q288 170 281 170Q261 169 243 171Q235 170 236 162L235 135Q235 128 243 128Z"/>
+    <path d="M242 198Q263 199 281 197Q288 197 289 205L288 232Q288 240 281 240L242 241Q235 240 235 232L236 205Q235 198 242 198Z"/>
+    <path d="M243 268L281 267Q290 268 288 277L289 303Q289 310 281 310L243 311Q235 311 236 303L235 276Q235 268 243 268Z"/>
+  </g>
+  <g font-size="24" font-weight="bold">
+    <text x="262" y="87">7</text>
+    <text x="262" y="158">7</text>
+    <text x="262" y="228">8</text>
+    <text x="262" y="298">8</text>
+  </g>
+
+  <g fill="var(--blue)">
+    <path d="M229 78Q167 80 99 78M114 71L99 78L114 85M99 220Q165 217 229 219M215 212L229 219L215 226"
+          fill="none" stroke="var(--blue)" stroke-width="2.3"/>
+    <text x="164" y="67">read 7</text>
+    <rect x="52" y="131" width="92" height="36" rx="8" fill="var(--home-tint)"/>
+    <text x="98" y="156">7 + 1</text>
+    <text x="164" y="208">write 8</text>
+  </g>
+  <g fill="var(--rust)">
+    <path d="M295 149Q363 147 426 149M412 142L426 149L412 156M426 289Q360 291 295 289M309 282L295 289L309 296"
+          fill="none" stroke="var(--rust)" stroke-width="2.3"/>
+    <text x="360" y="137">read 7</text>
+    <rect x="380" y="201" width="92" height="36" rx="8" fill="var(--apricot)"/>
+    <text x="426" y="226">7 + 1</text>
+    <text x="360" y="278">write 8</text>
+  </g>
+  <path d="M199 337Q234 337 251 317M239 320L251 317L250 328" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+  <text x="149" y="343" transform="rotate(-3 149 343)">still 8</text>
+</svg>

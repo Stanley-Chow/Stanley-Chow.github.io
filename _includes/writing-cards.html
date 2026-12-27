@@ -1,7 +1,14 @@
 {% assign writing_lang = page.lang | default: 'en' %}
 {% if writing_lang == 'zh-CN' %}{% assign writing_copy = site.data.home.zh.writing %}{% else %}{% assign writing_copy = site.data.home.en.writing %}{% endif %}
 {% assign writing_entries = site.writing | where: 'published', true | where: 'lang', writing_lang | where_exp: 'entry', 'entry.date <= site.time' | sort: 'date' | reverse %}
-{% if writing_lang == 'en' %}
+{% if include.compact and writing_copy.featured %}
+  {% assign selections = '' | split: ',' %}
+  {% for path in writing_copy.featured %}
+    {% assign match = writing_entries | where: 'url', path %}
+    {% assign selections = selections | concat: match %}
+  {% endfor %}
+  {% assign writing_entries = selections %}
+{% elsif writing_lang == 'en' %}
 {% assign featured = writing_entries | where_exp: 'entry', 'entry.feature_order != nil' | sort: 'feature_order' %}
 {% assign rest = writing_entries | where_exp: 'entry', 'entry.feature_order == nil' %}
 {% assign writing_entries = featured | concat: rest %}
