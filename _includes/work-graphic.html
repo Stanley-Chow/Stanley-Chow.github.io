@@ -10,7 +10,7 @@
     <small>22,225 test users · Mean of three runs</small>
   </figure>
 {% when 'flight' %}
-  <img src="/images/flight-prices-sunset.jpg" width="1280" height="852" alt="" class="flight-photo" loading="lazy">
+  <img src="{{ '/images/flight-prices-indigo.jpg' | relative_url }}" width="1400" height="933" alt="" class="flight-photo" loading="lazy">
 {% when 'heat' %}{% include post-art.html preview="heat" %}
 {% when 'rail' %}{% include rail-turns.html %}
 {% when 'personality' %}

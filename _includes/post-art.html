@@ -7,7 +7,7 @@
     <span>Ch. 18 &nbsp;·&nbsp; Try the orbit experiment ↗</span>
   </a>
 {% when 'flight' %}
-  <img class="report-art flight-photo" src="{{ '/images/flight-prices-sunset.jpg' | relative_url }}" alt="" width="1280" height="852">
+  <img class="report-art brand-photo" src="{{ include.image | prepend: '/images/' | relative_url }}" alt="" width="1400" height="933" loading="lazy" decoding="async">
 {% when 'heat' %}
   <div class="report-art heat-strip" aria-label="Letter A reconstructed using the full model, letter examples and circle examples" role="img">
     {% for label in site.data.heat_brief %}<div><i class="heat-tile heat-tile--{{ label.id }}"></i><span>{{ label.name }}</span></div>{% endfor %}

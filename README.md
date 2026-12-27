@@ -50,7 +50,7 @@ The public collection features Numerical Zoo, the flight price report, the HKU S
 
 The Numerical Zoo landing page lives in _writing/numerical-zoo.html and uses the standalone book layout. Its 23 HTML chapters, display assets, bundled KaTeX license and 153-page PDF live under blog/numerical-zoo/. Keep the handwritten scans, author’s editorial files and source archives out of the site. The orbit preview shows 32 forward Euler steps of length 0.2 starting at (1, 0) with velocity derivative −x.
 
-The flight report uses daily median fares grouped by cabin and days left from the 300,153-row Clean_Dataset.csv. The fare comparison uses the 18 estimates in [pricing_premiums.csv](https://github.com/Stanley-Chow/flight-price-prediction-and-pricing-analysis/blob/main/results/pricing_premiums.csv), rounded after calculating the difference. The flight photograph is Paul-Vincent Roll’s [Sunset from a plane](https://commons.wikimedia.org/wiki/File:Sunset_from_a_plane_(Unsplash).jpg) (CC0).
+The flight report uses daily median fares grouped by cabin and days left from the 300,153-row Clean_Dataset.csv. The fare comparison uses the 18 estimates in [pricing_premiums.csv](https://github.com/Stanley-Chow/flight-price-prediction-and-pricing-analysis/blob/main/results/pricing_premiums.csv), rounded after calculating the difference. The [IndiGo photograph](https://unsplash.com/photos/indigo-airplane-ascending-against-a-clear-blue-sky-Tiq5_bnYL1s) is by Tanvir Hasanat Rahat, under the [Unsplash License](https://unsplash.com/license).
 
 ## Research and project pages
 

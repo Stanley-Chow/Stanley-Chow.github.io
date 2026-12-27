@@ -7,7 +7,7 @@ topic: "Data"
 feature_order: 2
 preview: flight
 header:
-  image: flight-prices-sunset.jpg
+  image: flight-prices-indigo.jpg
 project: flight-price-prediction
 project_label: "Flight prices"
 next_post: hm-recommendation-system-writeup
@@ -84,4 +84,4 @@ For a passenger looking at a fare today, the harder question is whether to wait.
 
 I ran the first two experiments on cabin classification and booking time. The [notebook](https://github.com/Stanley-Chow/flight-price-prediction-and-pricing-analysis/blob/main/notebooks/flight_price_analysis.ipynb) includes the calculations. The [premium estimates](https://github.com/Stanley-Chow/flight-price-prediction-and-pricing-analysis/blob/main/results/pricing_premiums.csv) and [team benchmark](https://github.com/Stanley-Chow/flight-price-prediction-and-pricing-analysis/blob/main/results/model_comparison.csv) are available as CSV files.
 
-<p class="post-credit">Cover photograph by <a href="https://commons.wikimedia.org/wiki/File:Sunset_from_a_plane_(Unsplash).jpg">Paul-Vincent Roll</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></p>
+<p class="post-credit">Cover photograph by <a href="https://unsplash.com/photos/indigo-airplane-ascending-against-a-clear-blue-sky-Tiq5_bnYL1s">Tanvir Hasanat Rahat</a> on <a href="https://unsplash.com/license">Unsplash</a>.</p>

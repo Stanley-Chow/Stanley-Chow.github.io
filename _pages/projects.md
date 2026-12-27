@@ -68,7 +68,7 @@ sections:
   <summary>Photograph credits</summary>
   <ul>
     <li>H&amp;M storefront by <a href="https://commons.wikimedia.org/wiki/File:H_%26_M_-_Store_%2851396227419%29.jpg">ajay_suresh</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped for display.</li>
-    <li>Sunset from a plane by <a href="https://commons.wikimedia.org/wiki/File:Sunset_from_a_plane_(Unsplash).jpg">Paul-Vincent Roll</a>, CC0.</li>
+    <li>IndiGo aircraft by <a href="https://unsplash.com/photos/indigo-airplane-ascending-against-a-clear-blue-sky-Tiq5_bnYL1s">Tanvir Hasanat Rahat</a>, under the <a href="https://unsplash.com/license">Unsplash License</a>.</li>
     <li>Group in a Prague park by <a href="https://unsplash.com/photos/group-of-people-sitting-on-green-grass-field-during-daytime-mbND4xtrlVY">Beth Macdonald</a> and card catalogue in Milan by <a href="https://unsplash.com/photos/vintage-wooden-card-catalog-drawers-with-labels-kAQo6CJCPN4">Daniel</a>, both under the <a href="https://unsplash.com/license">Unsplash License</a>.</li>
   </ul>
 </details>
