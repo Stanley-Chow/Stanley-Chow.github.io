@@ -15,17 +15,7 @@
 {% when 'rail' %}{% include rail-turns.html %}
 {% when 'personality' %}
   <img src="/images/personality-cover.jpg" width="1400" height="933" loading="lazy" alt="">
-{% when 'drawing' %}
-  <div class="drawing-pair">
-    <figure>
-      <img src="{{ '/assets/images/drawing-fox-qwen.svg' | relative_url }}" width="400" height="400" loading="lazy" alt="A sleeping red fox curled into a circle, drawn from a scene plan">
-      <figcaption>1,064 bytes</figcaption>
-    </figure>
-    <figure>
-      <img src="{{ '/assets/images/drawing-fox-sd-turbo.svg' | relative_url }}" width="384" height="384" loading="lazy" alt="A sleeping red fox with detailed fur and a long tail, traced from a diffusion image">
-      <figcaption>9,800 bytes</figcaption>
-    </figure>
-  </div>
+{% when 'drawing' %}{% include post-art.html preview="drawing" %}
 {% when 'docuquest' %}
   <img src="/images/docuquest-cover.jpg" width="1500" height="1000" loading="lazy" alt="">
 {% when 'lemmings' %}
