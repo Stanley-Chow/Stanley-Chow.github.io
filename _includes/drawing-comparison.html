@@ -3,8 +3,26 @@
 {% assign samples = fox | concat: others %}
 {% assign first = samples.first %}
 <section id="compare" class="draw-compare" aria-label="Compare drawings" data-base="{{ site.baseurl | escape }}">
+  {% if site.drawing_api %}
+  <div class="draw-modes" role="group" aria-label="Prompt source" hidden>
+    <button type="button" aria-pressed="true" data-source="examples">Examples</button>
+    <button type="button" aria-pressed="false" data-source="write">Your prompt</button>
+    <span data-position></span>
+  </div>
+  <form class="draw-form" data-api="{{ site.drawing_api | escape }}" hidden>
+    <label for="draw-description">What should both models draw?</label>
+    <div>
+      <input id="draw-description" type="text" autocomplete="off" maxlength="160" required
+        aria-describedby="draw-hint" placeholder="A yellow umbrella beside a blue teapot">
+      <button type="submit">Compare</button>
+    </div>
+    <p id="draw-hint">Use up to 160 characters in English. {% if jekyll.environment == 'development' %}Both models run on this computer.{% else %}Your description goes to the drawing server.{% endif %} Allow about a minute.</p>
+    <p class="draw-suggestion">Try <button type="button" data-idea>a red rocket in a starry sky</button> or <button type="button" data-idea>a purple scarf with yellow stripes</button>.</p>
+    <p class="draw-status"><span role="status"></span><span aria-hidden="true" data-elapsed></span></p>
+  </form>
+  {% endif %}
   <fieldset class="draw-picker" hidden>
-    <legend>Choose a prompt <span data-position></span></legend>
+    <legend{% if site.drawing_api %} class="draw-sr"{% endif %}>Choose a prompt{% unless site.drawing_api %} <span data-position></span>{% endunless %}</legend>
     <div class="draw-thumbs">
     {% for sample in samples %}
       <label title="{{ sample.prompt | escape }}">

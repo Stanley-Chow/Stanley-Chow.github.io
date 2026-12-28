@@ -38,37 +38,37 @@ z
     <g id="xtick_1">
      <g id="line2d_1"/>
      <g id="text_1">
-      <text style="font-size: 20px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5e76" x="71.896411" y="273.711625" transform="rotate(-0 71.896411 273.711625)">90%</text>
+      <text style="font-size: 20px; font-family: 'Times New Roman', Times, serif; text-anchor: middle; fill: #4b5e76" x="71.896411" y="273.711625" transform="rotate(-0 71.896411 273.711625)">90%</text>
      </g>
     </g>
     <g id="xtick_2">
      <g id="line2d_2"/>
      <g id="text_2">
-      <text style="font-size: 20px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5e76" x="164.443447" y="273.711625" transform="rotate(-0 164.443447 273.711625)">92%</text>
+      <text style="font-size: 20px; font-family: 'Times New Roman', Times, serif; text-anchor: middle; fill: #4b5e76" x="164.443447" y="273.711625" transform="rotate(-0 164.443447 273.711625)">92%</text>
      </g>
     </g>
     <g id="xtick_3">
      <g id="line2d_3"/>
      <g id="text_3">
-      <text style="font-size: 20px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5e76" x="256.990482" y="273.711625" transform="rotate(-0 256.990482 273.711625)">94%</text>
+      <text style="font-size: 20px; font-family: 'Times New Roman', Times, serif; text-anchor: middle; fill: #4b5e76" x="256.990482" y="273.711625" transform="rotate(-0 256.990482 273.711625)">94%</text>
      </g>
     </g>
     <g id="xtick_4">
      <g id="line2d_4"/>
      <g id="text_4">
-      <text style="font-size: 20px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5e76" x="349.537518" y="273.711625" transform="rotate(-0 349.537518 273.711625)">96%</text>
+      <text style="font-size: 20px; font-family: 'Times New Roman', Times, serif; text-anchor: middle; fill: #4b5e76" x="349.537518" y="273.711625" transform="rotate(-0 349.537518 273.711625)">96%</text>
      </g>
     </g>
     <g id="xtick_5">
      <g id="line2d_5"/>
      <g id="text_5">
-      <text style="font-size: 20px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5e76" x="442.084553" y="273.711625" transform="rotate(-0 442.084553 273.711625)">98%</text>
+      <text style="font-size: 20px; font-family: 'Times New Roman', Times, serif; text-anchor: middle; fill: #4b5e76" x="442.084553" y="273.711625" transform="rotate(-0 442.084553 273.711625)">98%</text>
      </g>
     </g>
     <g id="xtick_6">
      <g id="line2d_6"/>
      <g id="text_6">
-      <text style="font-size: 20px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #4b5e76" x="534.631589" y="273.711625" transform="rotate(-0 534.631589 273.711625)">100%</text>
+      <text style="font-size: 20px; font-family: 'Times New Roman', Times, serif; text-anchor: middle; fill: #4b5e76" x="534.631589" y="273.711625" transform="rotate(-0 534.631589 273.711625)">100%</text>
      </g>
     </g>
    </g>
@@ -81,7 +81,7 @@ L 537.408 227.560887
      </g>
      <g id="line2d_8"/>
      <g id="text_7">
-      <text style="font-size: 20px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4b5e76" x="62.12" y="234.718699" transform="rotate(-0 62.12 234.718699)">0%</text>
+      <text style="font-size: 20px; font-family: 'Times New Roman', Times, serif; text-anchor: end; fill: #4b5e76" x="62.12" y="234.718699" transform="rotate(-0 62.12 234.718699)">0%</text>
      </g>
     </g>
     <g id="ytick_2">
@@ -92,7 +92,7 @@ L 537.408 192.082154
      </g>
      <g id="line2d_10"/>
      <g id="text_8">
-      <text style="font-size: 20px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4b5e76" x="62.12" y="199.239966" transform="rotate(-0 62.12 199.239966)">2%</text>
+      <text style="font-size: 20px; font-family: 'Times New Roman', Times, serif; text-anchor: end; fill: #4b5e76" x="62.12" y="199.239966" transform="rotate(-0 62.12 199.239966)">2%</text>
      </g>
     </g>
     <g id="ytick_3">
@@ -103,7 +103,7 @@ L 537.408 156.603421
      </g>
      <g id="line2d_12"/>
      <g id="text_9">
-      <text style="font-size: 20px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4b5e76" x="62.12" y="163.761233" transform="rotate(-0 62.12 163.761233)">4%</text>
+      <text style="font-size: 20px; font-family: 'Times New Roman', Times, serif; text-anchor: end; fill: #4b5e76" x="62.12" y="163.761233" transform="rotate(-0 62.12 163.761233)">4%</text>
      </g>
     </g>
     <g id="ytick_4">
@@ -114,7 +114,7 @@ L 537.408 121.124688
      </g>
      <g id="line2d_14"/>
      <g id="text_10">
-      <text style="font-size: 20px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4b5e76" x="62.12" y="128.2825" transform="rotate(-0 62.12 128.2825)">6%</text>
+      <text style="font-size: 20px; font-family: 'Times New Roman', Times, serif; text-anchor: end; fill: #4b5e76" x="62.12" y="128.2825" transform="rotate(-0 62.12 128.2825)">6%</text>
      </g>
     </g>
     <g id="ytick_5">
@@ -125,7 +125,7 @@ L 537.408 85.645955
      </g>
      <g id="line2d_16"/>
      <g id="text_11">
-      <text style="font-size: 20px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #4b5e76" x="62.12" y="92.803767" transform="rotate(-0 62.12 92.803767)">8%</text>
+      <text style="font-size: 20px; font-family: 'Times New Roman', Times, serif; text-anchor: end; fill: #4b5e76" x="62.12" y="92.803767" transform="rotate(-0 62.12 92.803767)">8%</text>
      </g>
     </g>
    </g>
@@ -291,14 +291,14 @@ L 231.180327 95.801945
 z
 " style="fill: #ffffff"/>
     </g>
-    <text style="font-weight: 700; font-size: 20px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1d56c7" x="347.686577" y="112.11757" transform="rotate(-0 347.686577 112.11757)">6.3% at 97%</text>
+    <text style="font-weight: 700; font-size: 20px; font-family: 'Times New Roman', Times, serif; text-anchor: end; fill: #1d56c7" x="347.686577" y="112.11757" transform="rotate(-0 347.686577 112.11757)">6.3% at 97%</text>
    </g>
   </g>
   <g id="text_13">
-   <text style="font-weight: 700; font-size: 21px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #253044" x="293.76" y="35.88975" transform="rotate(-0 293.76 35.88975)">Sensitivity reduction vs. gradient descent</text>
+   <text style="font-weight: 700; font-size: 21px; font-family: 'Times New Roman', Times, serif; text-anchor: middle; fill: #253044" x="293.76" y="35.88975" transform="rotate(-0 293.76 35.88975)">Sensitivity reduction vs. gradient descent</text>
   </g>
   <g id="text_14">
-   <text style="font-size: 20px; font-family: 'Arial', 'Helvetica', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #253044" x="299.52" y="310.707" transform="rotate(-0 299.52 310.707)">Signal in the two steeper directions</text>
+   <text style="font-size: 20px; font-family: 'Times New Roman', Times, serif; text-anchor: middle; fill: #253044" x="299.52" y="310.707" transform="rotate(-0 299.52 310.707)">Signal in the two steeper directions</text>
   </g>
  </g>
  <defs>

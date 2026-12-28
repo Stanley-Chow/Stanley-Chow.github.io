@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 246" role="img"
      aria-labelledby="schedule-title schedule-desc" fill="var(--ink)" stroke-linecap="round"
-     stroke-linejoin="round" font-family="'Segoe Print', 'Chalkboard SE', 'Comic Sans MS', monospace"
+     stroke-linejoin="round" font-family="'Times New Roman', Times, serif"
      font-size="19" text-anchor="middle">
   <title id="schedule-title">The same two threads on one core and on two</title>
   <desc id="schedule-desc">Time runs from left to right. One core alternates between A, B, A and B. With two cores, A runs twice on one core while B runs twice on the other. Both finish at the second time marker in this example.</desc>

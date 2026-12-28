@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 356" role="img"
      aria-labelledby="race-title race-desc" fill="var(--ink)" stroke-linecap="round"
-     stroke-linejoin="round" font-family="'Segoe Print', 'Chalkboard SE', 'Comic Sans MS', monospace"
+     stroke-linejoin="round" font-family="'Times New Roman', Times, serif"
      font-size="20" text-anchor="middle">
   <title id="race-title">Two votes leave the shared count at eight</title>
   <desc id="race-desc">Time runs down the page. A reads 7 from the counter, then B also reads 7. Each adds one to its own copy. A writes 8 to the counter. B writes 8 over it, losing one vote.</desc>

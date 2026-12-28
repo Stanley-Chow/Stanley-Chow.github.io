@@ -3,7 +3,6 @@
 /* Chapter-only stylesheet. Keep the site masthead, but line it up with the
    notebook columns and use the same serif face throughout the reader. */
 body.portfolio-shell {
-  --portfolio-sans: var(--portfolio-serif);
   --nb-width: 1480px;
   --nb-rail: clamp(208px, 18vw, 258px);
   --nb-top: 58px;

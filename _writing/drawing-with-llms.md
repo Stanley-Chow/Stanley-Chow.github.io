@@ -42,6 +42,8 @@ The word *three* is different. My scoring model could pick the right caption out
 
 ## How I ran the comparison
 
-These are saved outputs from one development run. I used the same Qwen checkpoint for both language-model settings. For each diffusion example I used four steps and seed 42, then ran all three tracers. The bars measure the size of the final SVG file. They say nothing about the time it took to draw it.
+I saved the twelve examples from one development run. I used the same Qwen checkpoint for both language-model settings. For each diffusion example I used four steps and seed 42, then ran all three tracers. The bars measure the size of the final SVG file. They say nothing about the time it took to draw it.
+
+{% if site.drawing_api %}Try a subject I didn’t draw by hand. Under *Your prompt*, ask for a violin and look at the subject Qwen picks. The planner has to choose from a short list, so it may give you an entirely different object. SD-Turbo can draw a wider range of things, but the tracer may lose details like the strings.{% endif %}
 
 I used these prompts while developing the drawing rules, so they show how the methods behave on familiar examples. The [experiment notes](https://github.com/Stanley-Chow/drawing-with-llm/blob/main/results/v2/README.md) explain the limits of the comparison. You can also check the [measurements for each drawing](https://github.com/Stanley-Chow/drawing-with-llm/blob/main/results/v2/benchmark.csv) or [run the project locally](https://github.com/Stanley-Chow/drawing-with-llm).

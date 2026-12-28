@@ -35,8 +35,8 @@
     gap:16px 24px;padding:clamp(24px,3.6vw,40px);border-radius:18px;background:var(--z-paper);color:var(--z-ink);
     .post-blurb {grid-area:1/1;}
     .post-meta,.post-meta span,.post-summary,.book-links a,.book-plot {color:var(--z-teal);}
-    h3 {font:normal clamp(39px,5vw,56px)/1.06 Georgia,serif;letter-spacing:-2px;color:var(--z-ink);margin:10px 0 5px;}
-    .book-subject {font:normal 20px/1.35 Georgia,serif;margin:0 0 15px;color:var(--z-ink);}
+    h3 {font:normal clamp(39px,5vw,56px)/1.06 var(--portfolio-serif);letter-spacing:-2px;color:var(--z-ink);margin:10px 0 5px;}
+    .book-subject {font:normal 20px/1.35 var(--portfolio-serif);margin:0 0 15px;color:var(--z-ink);}
     .post-summary {color:var(--z-ink);max-width:495px;}
     .book-links {display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-top:22px;font-size:15px;font-weight:600;}
     .book-links a:first-child {padding:9px 16px;color:var(--z-paper);background:var(--z-teal);border-radius:8px;}
@@ -184,7 +184,7 @@ html[data-theme="dark"] .home-page#main .post-list .book-feature {--z-teal:#7bdb
 .home-page#main .file-samples {
   list-style: none; padding: 0; margin: 16px 0;
   li { margin: 6px 0; display: flex; align-items: center; gap: 4px 18px; flex-wrap: wrap; padding: 10px 14px; border-left: 3px solid var(--global-border-color); }
-  span { min-width: 122px; font: 14px monospace; }
+  span { min-width: 122px; font: 15px var(--portfolio-serif); }
   .is-match { background: var(--home-tint); border-color: var(--home-accent); }
 }
 .home-page#main .example-answer p { margin: 0; font-size: 15px; }

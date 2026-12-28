@@ -7,7 +7,7 @@
     <path id="landscape" d="M64 215 C83 165 108 174 124 207 S152 251 177 189 C194 133 221 129 240 206 C250 244 252 322 264 322 C276 322 278 244 288 206 C305 136 324 139 340 166 S372 244 392 212 C411 188 420 123 450 137 C476 148 484 236 504 276 C519 305 543 301 566 302 C587 303 607 300 626 278 C645 247 650 204 674 220 C696 248 708 169 736 166"/>
   </defs>
   <rect width="800" height="450" fill="url(#bg)"/>
-  <g font-family="Arial, Helvetica, sans-serif" fill="#273142">
+  <g font-family="'Times New Roman', Times, serif" fill="#273142">
     <text x="40" y="46" font-size="26">Sharp minimum or broad basin?</text>
     <text x="40" y="77" font-size="18" fill="#596577">SAM looks for low loss nearby, not just at one point.</text>
     <path d="M64 113 V346 H736" fill="none" stroke="#b5c5dc" stroke-width="2"/>

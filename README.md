@@ -21,6 +21,21 @@ bundle exec jekyll build
 
 The site uses the Academic Pages / Minimal Mistakes Jekyll foundation and deploys from the repository's `master` branch through GitHub Pages.
 
+### Preview custom drawings
+
+The twelve examples at `/blog/drawing-with-llms/` work without a backend. The optional **Your prompt** view uses the [Drawing with LLMs project](https://github.com/Stanley-Chow/drawing-with-llm) with its direct-generation dependencies and offline models. Its [model setup guide](https://github.com/Stanley-Chow/drawing-with-llm/blob/main/docs/models.md) covers the Qwen2.5 Coder 0.5B GGUF, SD-Turbo GGUF, sd-cli and TAESD decoder.
+
+From the site root, run each command in a separate terminal. Use the drawing project's Python environment for the first command and supply its models directory.
+
+```sh
+python -B _drawing_service/app.py --models /path/to/kaggle_drawing_llm/models
+bundle exec jekyll serve --config _config.yml,_drawing_service/preview.yml --host 127.0.0.1 --port 4062
+```
+
+Open [Your prompt](http://127.0.0.1:4062/blog/drawing-with-llms/?mode=write#compare). One comparison uses the two Qwen decoders and three traces of a single SD-Turbo image. Results stream as each method finishes. The browser keeps the latest run in memory and never adds the prompt text to a link. Run `python -B -m unittest _drawing_service.test_app` to check the API with fake models.
+
+The preview server listens on loopback only. Leave `drawing_api` unset in the public site until a separate HTTPS host runs the service. On that host, serve `create_app(Models(Path(model_dir)), {"https://stanley-chow.github.io"})` from `_drawing_service.app` with a production WSGI server. Start with one worker, disable response buffering, allow five minutes per request and apply request limits at the proxy. Each process holds its own model and accepts one generation at a time. CORS only limits browser origins. Set `drawing_api` to the HTTPS URL ending in `/compare` after testing. Keep the model files outside the site repository.
+
 ## Homepage and blog
 
 The Education panel reads each school’s `logo` filename from `_data/home.yml`. Local copies in `images/education/` come from the universities’ own sites — [HKU shield](https://www.hku.hk/etc.clientlibs/hkucms/clientlibs/clientlib-site/resources/icon-192x192.png), [UCLA campus wordmark](https://www.ucla.edu/img/logo-ucla.svg) and [Stanford block S with tree](https://identity.stanford.edu/wp-content/uploads/sites/3/2020/07/block-s-right.png). The UCLA wordmark is white and uses the blue background from [UCLA’s homepage](https://www.ucla.edu/).

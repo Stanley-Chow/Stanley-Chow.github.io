@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 210" font-family="Calibri,Arial,sans-serif" font-size="18" text-anchor="middle">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 210" font-family="'Times New Roman', Times, serif" font-size="18" text-anchor="middle">
   <title>Two threads count votes</title>
   <desc>Both read seven. Each writes eight. Time goes from left to right.</desc>
   <path d="M95 72H476M95 141H476" fill="none" stroke="#bacbd7" stroke-width="1.5"/>

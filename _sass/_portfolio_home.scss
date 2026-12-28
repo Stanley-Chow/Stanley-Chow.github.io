@@ -14,10 +14,10 @@ body.portfolio-shell {
   --home-panel: #f8fafc;
   --home-tint: #edf4ff;
   min-height: 100vh;
-  --portfolio-sans: Calibri, "Segoe UI", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --portfolio-serif: "Times New Roman", Times, Georgia, serif;
-  font-family: var(--portfolio-sans);
-  .portfolio-nav, .page__footer, .home-button {font-family: var(--portfolio-sans);}
+  --portfolio-serif: #{$serif};
+  --portfolio-sans: var(--portfolio-serif);
+  font-family: var(--portfolio-serif);
+  .portfolio-nav, .page__footer, .home-button, button, input, select, textarea, kbd {font-family: var(--portfolio-serif);}
   /* Keep the layout still when the viewport passes a breakpoint. */
   header, img, h1, h2, p, a, figure { transition-property: color, background-color, border-color; }
   .masthead, .page__footer { animation: none; }

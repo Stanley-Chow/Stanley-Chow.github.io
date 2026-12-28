@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 256" role="img"
      aria-labelledby="deadlock-title deadlock-desc" fill="var(--ink)" stroke-linecap="round"
-     stroke-linejoin="round" font-family="'Segoe Print', 'Chalkboard SE', 'Comic Sans MS', monospace"
+     stroke-linejoin="round" font-family="'Times New Roman', Times, serif"
      font-size="20" text-anchor="middle">
   <title id="deadlock-title">Two threads in a circular wait</title>
   <desc id="deadlock-desc">Thread A holds the Honda lock and waits for the Toyota lock held by thread B. Thread B holds the Toyota lock and waits for the Honda lock held by thread A. Neither can proceed.</desc>
