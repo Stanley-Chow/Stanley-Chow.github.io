@@ -1,0 +1,21 @@
+<figure class="draw-output" data-side="{{ include.side }}">
+  <figcaption>
+    <span><strong>{{ include.model }}</strong> <small>{{ include.family }}</small></span>
+    <select aria-label="{{ include.model }} method" hidden>
+    {% if include.side == "llm" %}
+      <option value="qwen">Scene plan</option>
+      <option value="direct">Direct SVG</option>
+    {% else %}
+      <option value="refined">Refined trace</option>
+      <option value="contours">Contours</option>
+      <option value="primitives">Primitives</option>
+    {% endif %}
+    </select>
+  </figcaption>
+  <img width="360" height="360" src="{{ include.image.src | relative_url }}" alt="{{ include.model }} drawing for “{{ include.sample.prompt | escape }}”">
+  <div class="draw-size">
+    <span data-bytes aria-live="polite" aria-atomic="true">{% if include.side == 'llm' %}1,064{% else %}9,800{% endif %} bytes</span>
+    <a download href="{{ include.image.src | relative_url }}" aria-label="Download {{ include.model }} SVG">SVG ↓</a>
+  </div>
+  <div class="draw-meter" aria-hidden="true"><span style="width:{{ include.image.bytes | divided_by: 100.0 }}%"></span></div>
+</figure>

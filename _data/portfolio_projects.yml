@@ -44,7 +44,7 @@
       visual: drawing
       meta: Kaggle · LLMs · Diffusion
       summary: "I compared two ways to turn a prompt into an SVG under 10,000 bytes. Qwen writes a scene plan for my renderer. SD-Turbo generates an image that my code traces into vector paths."
-      url: https://github.com/Stanley-Chow/drawing-with-llm/blob/main/results/v2/README.md
+      url: /blog/drawing-with-llms/
       action: Compare methods
       code: drawing-with-llm
 - heading: Search & software

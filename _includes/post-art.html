@@ -1,4 +1,9 @@
 {% case include.preview %}
+{% when 'drawing' %}
+  <div class="report-art drawing-preview" role="img" aria-label="Two drawings of a sleeping fox. Qwen’s fox curls up and SD-Turbo’s fox sits upright.">
+    <img src="{{ '/assets/images/drawing-fox-qwen.svg' | relative_url }}" alt="" width="400" height="400" loading="lazy">
+    <img src="{{ '/assets/images/drawing-fox-sd-turbo.svg' | relative_url }}" alt="" width="384" height="384" loading="lazy">
+  </div>
 {% when 'concurrency' %}
   <img class="report-art concurrency-plot" width="520" height="210" src="{{ '/assets/images/vote-timeline.svg' | relative_url }}" alt="Threads A and B both read seven votes before either writes back eight.">
 {% when 'zoo' %}

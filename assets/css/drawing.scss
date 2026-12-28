@@ -1,0 +1,107 @@
+---
+---
+.home-page#main .drawing-article {
+  margin-top: 24px;
+  header { margin: 16px 0 20px; padding: 0; border: none; }
+  header h1 { margin: 3px 0 9px; }
+  header .home-eyebrow { margin: 0; }
+  header .home-section-intro { max-width: none; line-height: 1.45; }
+  .home-article__body > ul { margin: 0 0 24px; padding-left: 1.25em; }
+  .home-article__body > ul li { margin-bottom: .5em; }
+}
+
+.home-page#main .draw-compare {
+  --ink: var(--global-text-color);
+  --rule: var(--global-border-color);
+  --accent: var(--global-link-color);
+  --meter: var(--news-teal);
+  font: 16px/1.4 var(--portfolio-sans);
+  color: var(--ink);
+  padding: 16px 0 20px;
+  border-block: 1px solid var(--rule);
+  [hidden] { display: none !important; }
+  button, select { margin: 0; cursor: pointer; color: var(--ink); }
+  button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .draw-picker { min-width: 0; margin: 0; padding: 0; border: none; }
+  legend {
+    float: none;
+    width: 100%;
+    font: 600 15px/1.4 var(--portfolio-sans);
+    color: var(--ink);
+    padding: 0; margin: 0 0 10px;
+    border: none;
+    span { float: right; font-weight: 400; font-variant-numeric: tabular-nums; color: var(--home-muted); }
+  }
+  .draw-thumbs { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 10px; }
+  .draw-thumbs label {
+    position: relative;
+    margin: 0;
+    cursor: pointer;
+    input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+    img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 5px; margin: 0; }
+    &:hover img { outline: 1px solid var(--home-muted); outline-offset: 2px; }
+    input:checked + img { outline: 2px solid var(--accent); outline-offset: 2px; }
+    input:focus-visible + img { outline: 3px solid var(--ink); outline-offset: 3px; }
+  }
+  .draw-prompt {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin: 14px 0;
+    button {
+      flex: 0 0 38px; height: 38px; border: 1px solid var(--rule); border-radius: 50%;
+      padding: 0; background: transparent; font: 22px/1 var(--portfolio-serif);
+      &:hover { color: var(--accent); border-color: currentColor; }
+    }
+    [data-prompt] { flex: 1; text-align: center; text-wrap: balance; font: italic 25px/1.18 var(--portfolio-serif); }
+  }
+  .draw-outputs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; }
+  .draw-output {
+    display: block; width: 100%; min-width: 0; margin: 0; padding: 0;
+    &[data-side="trace"] { --meter: var(--news-red); }
+    figcaption {
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      margin: 0 0 9px; padding: 0; color: var(--ink);
+      font: 18px/1.25 var(--portfolio-serif);
+    }
+    strong { font-size: 21px; letter-spacing: -.35px; }
+    small { color: var(--home-muted); font: 14px/1.3 var(--portfolio-sans); margin-left: 3px; }
+    select {
+      width: auto; max-width: 100%; min-height: 34px; padding: 4px 7px;
+      border: 1px solid var(--rule); border-radius: 5px; background-color: var(--global-bg-color);
+      font: 15px/1.3 var(--portfolio-sans);
+    }
+    img { display: block; width: 100%; height: auto; margin: 0; border-radius: 5px; aspect-ratio: 1; }
+  }
+  .draw-size {
+    display: flex; align-items: center; justify-content: space-between; gap: 3px;
+    margin: 7px 0; font-variant-numeric: tabular-nums;
+    a { font-size: 15px; padding: 3px 0 3px 3px; }
+  }
+  .draw-meter { height: 5px; background: var(--rule); }
+  .draw-meter span { display: block; height: 100%; background: var(--meter); }
+  [data-cue-text] { margin: 18px 0 0; font: italic 19px/1.4 var(--portfolio-serif); text-wrap: pretty; }
+  details { margin-top: 16px; }
+  summary { color: var(--accent); cursor: pointer; }
+
+  @media(max-width: 680px) {
+    padding: 12px 0 16px;
+    .draw-thumbs { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 9px; }
+    .draw-prompt [data-prompt] { font-size: 21px; }
+    .draw-outputs { gap: 12px; }
+    .draw-output figcaption { flex-direction: column; align-items: start; gap: 6px; }
+    .draw-output select { width: 100%; font-size: 16px; }
+    .draw-output strong { font-size: 19px; }
+    .draw-output small { font-size: 13px; }
+    .draw-size, .draw-size a { font-size: 14px; }
+    [data-cue-text] { font-size: 18px; }
+  }
+  @media(max-width: 370px) {
+    .draw-output small { display: none; }
+    .draw-size, .draw-size a { font-size: 13px; }
+    .draw-prompt [data-prompt] { font-size: 19px; }
+  }
+  @media print {
+    .draw-picker, .draw-prompt button, .draw-size a { display: none; }
+    .draw-outputs { break-inside: avoid; }
+  }
+}

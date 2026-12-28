@@ -46,7 +46,7 @@ The public site is English-only. The Chinese homepage and writing page are retai
 
 For replications, include the original paper citation, reproduction setup, code link, results, and discrepancies. Keep conclusions clearly separate from the paper's claims.
 
-The public collection features Numerical Zoo, the flight price report, the HKU SRF research brief and two recommendation case studies, followed by the Chinese study notes on Wang Shusen’s lectures. Retired articles remain unpublished in the writing collection. Their previous URLs redirect to the relevant project, research or blog index.
+The public collection features Numerical Zoo, the concurrency notebook, Drawing with LLMs, the flight price report, the HKU SRF research brief and two recommendation case studies, followed by the Chinese study notes on Wang Shusen’s lectures. Retired articles remain unpublished in the writing collection. Their previous URLs redirect to the relevant project, research or blog index.
 
 The Numerical Zoo landing page lives in _writing/numerical-zoo.html and uses the standalone book layout. Its 23 HTML chapters, display assets, bundled KaTeX license and 153-page PDF live under blog/numerical-zoo/. Keep the handwritten scans, author’s editorial files and source archives out of the site. The orbit preview shows 32 forward Euler steps of length 0.2 starting at (1, 0) with velocity derivative −x.
 
@@ -59,6 +59,8 @@ The flight report uses daily median fares grouped by cabin and days left from th
 The Projects page uses `_data/portfolio_projects.yml`. Keep the H&M entry with its two results first. The English homepage selects projects by ID from this file and uses its own short descriptions in `_data/home.yml`. Preserve the project IDs and legacy anchors when editing. Software examples live on separate pages. The game-engine page walks through three examples of the C++ movement logic. Edit the “Next up” entries in `_pages/projects.md`. Hull Tactical is in progress and the limit order book project is planned. Keep unpublished materials private.
 
 The Drawing with LLMs card shows two outputs for “a red fox curled up asleep” from [the second benchmark](https://github.com/Stanley-Chow/drawing-with-llm/blob/main/results/v2/README.md). Row 11 of `results/v2/benchmark.csv` records 1,064 bytes for the Qwen scene planner (`qwen`) and 9,800 bytes for the refined trace of SD-Turbo’s image (`refined-42`). These sizes describe this prompt only.
+
+The interactive post at `/blog/drawing-with-llms/` uses five saved SVGs per prompt. The paths and byte counts live in `_data/drawing_samples.json`, and the questions below the drawings live in `_data/drawing_cues.yml`. Keep prompt IDs stable so shared links reopen the same examples. When replacing a drawing, check its file size against the benchmark and the 10,000-byte limit.
 
 The TIGER preview and article share the test Recall@100 values in `_data/tiger_recall.yml`, drawn from the [three-run Amazon Beauty comparison](https://github.com/Stanley-Chow/tiger-recommendation/blob/main/docs/m4_numeric_tables.md). The blog retains its illustrated cover. The DocuQuest and Personality photographs are [Daniel’s card catalogue](https://unsplash.com/photos/vintage-wooden-card-catalog-drawers-with-labels-kAQo6CJCPN4) and [Beth Macdonald’s park scene](https://unsplash.com/photos/group-of-people-sitting-on-green-grass-field-during-daytime-mbND4xtrlVY), used under the [Unsplash License](https://unsplash.com/license). The park photograph is illustrative. All personality-model data are synthetic.
 

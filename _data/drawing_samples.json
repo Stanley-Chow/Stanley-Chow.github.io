@@ -1,0 +1,326 @@
+[
+  {
+    "id": "01",
+    "prompt": "a lighthouse overlooking the ocean",
+    "category": "landscape",
+    "images": {
+      "qwen": {
+        "src": "/assets/images/drawing/01-qwen.svg",
+        "bytes": 1547
+      },
+      "direct": {
+        "src": "/assets/images/drawing/01-direct.svg",
+        "bytes": 398
+      },
+      "refined": {
+        "src": "/assets/images/drawing/01-refined-42.svg",
+        "bytes": 9795
+      },
+      "contours": {
+        "src": "/assets/images/drawing/01-contours-42.svg",
+        "bytes": 9793
+      },
+      "primitives": {
+        "src": "/assets/images/drawing/01-primitives-42.svg",
+        "bytes": 9650
+      }
+    }
+  },
+  {
+    "id": "02",
+    "prompt": "a purple forest at dusk",
+    "category": "landscape",
+    "images": {
+      "qwen": {
+        "src": "/assets/images/drawing/02-qwen.svg",
+        "bytes": 1582
+      },
+      "direct": {
+        "src": "/assets/images/drawing/02-direct.svg",
+        "bytes": 339
+      },
+      "refined": {
+        "src": "/assets/images/drawing/02-refined-42.svg",
+        "bytes": 9800
+      },
+      "contours": {
+        "src": "/assets/images/drawing/02-contours-42.svg",
+        "bytes": 9800
+      },
+      "primitives": {
+        "src": "/assets/images/drawing/02-primitives-42.svg",
+        "bytes": 9713
+      }
+    }
+  },
+  {
+    "id": "03",
+    "prompt": "snowy mountain peaks above a lake beneath a crescent moon",
+    "category": "landscape",
+    "images": {
+      "qwen": {
+        "src": "/assets/images/drawing/03-qwen.svg",
+        "bytes": 2708
+      },
+      "direct": {
+        "src": "/assets/images/drawing/03-direct.svg",
+        "bytes": 309
+      },
+      "refined": {
+        "src": "/assets/images/drawing/03-refined-42.svg",
+        "bytes": 9796
+      },
+      "contours": {
+        "src": "/assets/images/drawing/03-contours-42.svg",
+        "bytes": 9795
+      },
+      "primitives": {
+        "src": "/assets/images/drawing/03-primitives-42.svg",
+        "bytes": 9778
+      }
+    }
+  },
+  {
+    "id": "04",
+    "prompt": "a green cardigan with gold buttons",
+    "category": "fashion",
+    "images": {
+      "qwen": {
+        "src": "/assets/images/drawing/04-qwen.svg",
+        "bytes": 814
+      },
+      "direct": {
+        "src": "/assets/images/drawing/04-direct.svg",
+        "bytes": 397
+      },
+      "refined": {
+        "src": "/assets/images/drawing/04-refined-42.svg",
+        "bytes": 9788
+      },
+      "contours": {
+        "src": "/assets/images/drawing/04-contours-42.svg",
+        "bytes": 9798
+      },
+      "primitives": {
+        "src": "/assets/images/drawing/04-primitives-42.svg",
+        "bytes": 9625
+      }
+    }
+  },
+  {
+    "id": "05",
+    "prompt": "a long purple scarf with tassels",
+    "category": "fashion",
+    "images": {
+      "qwen": {
+        "src": "/assets/images/drawing/05-qwen.svg",
+        "bytes": 1415
+      },
+      "direct": {
+        "src": "/assets/images/drawing/05-direct.svg",
+        "bytes": 384
+      },
+      "refined": {
+        "src": "/assets/images/drawing/05-refined-42.svg",
+        "bytes": 9800
+      },
+      "contours": {
+        "src": "/assets/images/drawing/05-contours-42.svg",
+        "bytes": 9800
+      },
+      "primitives": {
+        "src": "/assets/images/drawing/05-primitives-42.svg",
+        "bytes": 9562
+      }
+    }
+  },
+  {
+    "id": "06",
+    "prompt": "orange overalls with a large front pocket",
+    "category": "fashion",
+    "images": {
+      "qwen": {
+        "src": "/assets/images/drawing/06-qwen.svg",
+        "bytes": 729
+      },
+      "direct": {
+        "src": "/assets/images/drawing/06-direct.svg",
+        "bytes": 253
+      },
+      "refined": {
+        "src": "/assets/images/drawing/06-refined-42.svg",
+        "bytes": 9799
+      },
+      "contours": {
+        "src": "/assets/images/drawing/06-contours-42.svg",
+        "bytes": 9798
+      },
+      "primitives": {
+        "src": "/assets/images/drawing/06-primitives-42.svg",
+        "bytes": 9644
+      }
+    }
+  },
+  {
+    "id": "07",
+    "prompt": "a red circle above a blue square",
+    "category": "abstract",
+    "images": {
+      "qwen": {
+        "src": "/assets/images/drawing/07-qwen.svg",
+        "bytes": 346
+      },
+      "direct": {
+        "src": "/assets/images/drawing/07-direct.svg",
+        "bytes": 343
+      },
+      "refined": {
+        "src": "/assets/images/drawing/07-refined-42.svg",
+        "bytes": 9798
+      },
+      "contours": {
+        "src": "/assets/images/drawing/07-contours-42.svg",
+        "bytes": 9790
+      },
+      "primitives": {
+        "src": "/assets/images/drawing/07-primitives-42.svg",
+        "bytes": 9466
+      }
+    }
+  },
+  {
+    "id": "08",
+    "prompt": "three yellow triangles on a black background",
+    "category": "abstract",
+    "images": {
+      "qwen": {
+        "src": "/assets/images/drawing/08-qwen.svg",
+        "bytes": 446
+      },
+      "direct": {
+        "src": "/assets/images/drawing/08-direct.svg",
+        "bytes": 449
+      },
+      "refined": {
+        "src": "/assets/images/drawing/08-refined-42.svg",
+        "bytes": 9785
+      },
+      "contours": {
+        "src": "/assets/images/drawing/08-contours-42.svg",
+        "bytes": 9792
+      },
+      "primitives": {
+        "src": "/assets/images/drawing/08-primitives-42.svg",
+        "bytes": 9678
+      }
+    }
+  },
+  {
+    "id": "09",
+    "prompt": "a blue sphere inside a gold ring",
+    "category": "abstract",
+    "images": {
+      "qwen": {
+        "src": "/assets/images/drawing/09-qwen.svg",
+        "bytes": 459
+      },
+      "direct": {
+        "src": "/assets/images/drawing/09-direct.svg",
+        "bytes": 365
+      },
+      "refined": {
+        "src": "/assets/images/drawing/09-refined-42.svg",
+        "bytes": 9799
+      },
+      "contours": {
+        "src": "/assets/images/drawing/09-contours-42.svg",
+        "bytes": 9790
+      },
+      "primitives": {
+        "src": "/assets/images/drawing/09-primitives-42.svg",
+        "bytes": 9741
+      }
+    }
+  },
+  {
+    "id": "10",
+    "prompt": "a yellow bicycle with a basket of flowers",
+    "category": "other",
+    "images": {
+      "qwen": {
+        "src": "/assets/images/drawing/10-qwen.svg",
+        "bytes": 1861
+      },
+      "direct": {
+        "src": "/assets/images/drawing/10-direct.svg",
+        "bytes": 451
+      },
+      "refined": {
+        "src": "/assets/images/drawing/10-refined-42.svg",
+        "bytes": 9798
+      },
+      "contours": {
+        "src": "/assets/images/drawing/10-contours-42.svg",
+        "bytes": 9800
+      },
+      "primitives": {
+        "src": "/assets/images/drawing/10-primitives-42.svg",
+        "bytes": 9764
+      }
+    }
+  },
+  {
+    "id": "11",
+    "prompt": "a red fox curled up asleep",
+    "category": "other",
+    "images": {
+      "qwen": {
+        "src": "/assets/images/drawing-fox-qwen.svg",
+        "bytes": 1064
+      },
+      "direct": {
+        "src": "/assets/images/drawing/11-direct.svg",
+        "bytes": 378
+      },
+      "refined": {
+        "src": "/assets/images/drawing-fox-sd-turbo.svg",
+        "bytes": 9800
+      },
+      "contours": {
+        "src": "/assets/images/drawing/11-contours-42.svg",
+        "bytes": 9788
+      },
+      "primitives": {
+        "src": "/assets/images/drawing/11-primitives-42.svg",
+        "bytes": 9681
+      }
+    }
+  },
+  {
+    "id": "12",
+    "prompt": "a blue teapot with white polka dots",
+    "category": "other",
+    "images": {
+      "qwen": {
+        "src": "/assets/images/drawing/12-qwen.svg",
+        "bytes": 1277
+      },
+      "direct": {
+        "src": "/assets/images/drawing/12-direct.svg",
+        "bytes": 450
+      },
+      "refined": {
+        "src": "/assets/images/drawing/12-refined-42.svg",
+        "bytes": 9789
+      },
+      "contours": {
+        "src": "/assets/images/drawing/12-contours-42.svg",
+        "bytes": 9800
+      },
+      "primitives": {
+        "src": "/assets/images/drawing/12-primitives-42.svg",
+        "bytes": 9776
+      }
+    }
+  }
+]

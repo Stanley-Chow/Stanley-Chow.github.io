@@ -1,0 +1,39 @@
+{% assign fox = site.data.drawing_samples | where: 'id', '11' %}
+{% assign others = site.data.drawing_samples | where_exp: 'row', 'row.id != "11"' %}
+{% assign samples = fox | concat: others %}
+{% assign first = samples.first %}
+<section id="compare" class="draw-compare" aria-label="Compare drawings" data-base="{{ site.baseurl | escape }}">
+  <fieldset class="draw-picker" hidden>
+    <legend>Choose a prompt <span data-position></span></legend>
+    <div class="draw-thumbs">
+    {% for sample in samples %}
+      <label title="{{ sample.prompt | escape }}">
+        <input type="radio" name="drawing-prompt" value="{{ sample.id }}" aria-label="{{ sample.prompt | escape }}" data-images="{{ sample.images | jsonify | escape }}" data-cue="{{ site.data.drawing_cues[sample.id] | escape }}"{% if forloop.first %} checked{% endif %}>
+        <img width="54" height="54" alt="" src="{{ sample.images.qwen.src | relative_url }}">
+      </label>
+    {% endfor %}
+    </div>
+  </fieldset>
+  <div class="draw-prompt">
+    <button type="button" data-step="-1" aria-label="Previous prompt" hidden>←</button>
+    <div aria-live="polite" aria-atomic="true" data-prompt>“{{ first.prompt | escape }}”</div>
+    <button type="button" data-step="1" aria-label="Next prompt" hidden>→</button>
+  </div>
+  <div class="draw-outputs">
+    {% include drawing-output.html model="Qwen" family="LLM" side="llm" sample=first image=first.images.qwen %}
+    {% include drawing-output.html model="SD-Turbo" family="Diffusion" side="trace" sample=first image=first.images.refined %}
+  </div>
+  <p data-cue-text>{{ site.data.drawing_cues[first.id] | escape }}</p>
+  <noscript>
+    <details>
+      <summary>Open all 12 comparisons as SVG files</summary>
+      <ol>
+        {% for sample in samples %}
+        <li>“{{ sample.prompt | escape }}”
+          <div><a href="{{ sample.images.qwen.src | relative_url }}">Scene plan</a> · <a href="{{ sample.images.direct.src | relative_url }}">Direct SVG</a> · <a href="{{ sample.images.refined.src | relative_url }}">Refined trace</a> · <a href="{{ sample.images.contours.src | relative_url }}">Contours</a> · <a href="{{ sample.images.primitives.src | relative_url }}">Primitives</a></div>
+        </li>
+        {% endfor %}
+      </ol>
+    </details>
+  </noscript>
+</section>
